@@ -1,0 +1,99 @@
+.vp-doc .steps {
+  --step-color: #d5caaa;
+  counter-reset: step;
+  margin: 24px 0;
+}
+
+.vp-doc .steps > h2 {
+  counter-increment: step;
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 52px;
+  margin: 36px 0 20px;
+  padding: 10px 32px 10px 62px;
+
+  border: none;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.vp-doc .steps > h2:first-child {
+  margin-top: 0;
+}
+
+/* 圆角矩形编号 */
+.vp-doc .steps > h2::before {
+  content: counter(step );
+
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+
+  background: var(--step-color);
+  color: #292316;
+
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 横向渐淡刷痕 */
+.vp-doc .steps > h2::after {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(214, 208, 192, 0.27),
+    rgba(228, 188, 80, 0.12) 65%,
+    transparent
+  );
+
+  clip-path: polygon(
+    0% 0%, 76% 4%, 87% 12%,
+    83% 20%, 96% 28%, 90% 36%,
+    100% 48%, 89% 58%, 97% 68%,
+    82% 80%, 87% 90%, 0% 100%
+  );
+}
+
+/* 标题锚点 */
+.vp-doc .steps > h2 > .header-anchor {
+  right: 10px;
+  left: auto;
+  margin-left: 0;
+}
+
+/* 保持子标题层级 */
+.vp-doc .steps > h3 {
+  margin-top: 28px;
+  font-size: 19px;
+}
+
+/* 安装成功提示框 */
+.vp-doc .custom-block.success {
+  border-color: transparent;
+  border-radius: 12px;
+  color: var(--vp-c-text-1);
+  background: rgba(66, 184, 131, 0.14);
+}
+
+.vp-doc .success .custom-block-title {
+  color: #42b883;
+}
