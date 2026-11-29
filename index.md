@@ -1,5 +1,6 @@
 ---
 layout: home
+banner: /images/banner.png
 
 hero:
   name: EastStar

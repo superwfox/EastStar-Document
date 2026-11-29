@@ -17,3 +17,19 @@
   --vp-button-brand-hover-text: #181818;
   --vp-button-brand-active-text: #181818;
 }
+
+/* 首页 Banner 后衔接 Hero，避免默认负边距与上方 Banner 重叠 */
+.pixel-banner + .VPHero {
+  margin-top: 0;
+  padding-top: 16px;
+}
+
+.pixel-banner + .VPHero .image {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .pixel-banner + .VPHero {
+    padding-top: 24px;
+  }
+}

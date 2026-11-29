@@ -23,8 +23,10 @@ export default {
       'home-hero-before': () =>
         frontmatter.value.banner
           ? h(PixelBanner, {
+              key: frontmatter.value.banner,
               src: frontmatter.value.banner,
-              alt: 'EastStar'
+              alt: 'EastStar',
+              contained: Boolean(frontmatter.value.hero)
             })
           : null
     })

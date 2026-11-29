@@ -83,6 +83,9 @@ export default defineConfig({
   title: 'EastStar 文档',
   description: 'EastStar 中文文档',
   srcExclude: ['README.md'],
+  head: [
+    ['link', { rel: 'icon', type: 'image/webp', href: '/favicon.webp' }]
+  ],
 
   markdown: {
     config: (md) => {
