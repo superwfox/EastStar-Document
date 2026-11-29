@@ -6,9 +6,6 @@ hero:
   name: EastStar
   text: 项目文档
   tagline: 泰坦陨落社区服务器维基百科
-  image:
-    src: /logo.png
-    alt: EastStar
   actions:
     - theme: brand
       text: 开始
