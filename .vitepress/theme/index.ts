@@ -6,6 +6,7 @@ import PixelBanner from './components/PixelBanner.vue'
 import SwitchGroup from './components/SwitchGroup.vue'
 import SwitchItem from './components/SwitchItem.vue'
 import './steps.css'
+import './style.css'
 
 export default {
   extends: DefaultTheme,
