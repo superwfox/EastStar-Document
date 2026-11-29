@@ -1,11 +1,19 @@
 import DefaultTheme from 'vitepress/theme'
+import type { Theme } from 'vitepress'
 import { useData } from 'vitepress'
 import { h } from 'vue'
 import PixelBanner from './components/PixelBanner.vue'
+import SwitchGroup from './components/SwitchGroup.vue'
+import SwitchItem from './components/SwitchItem.vue'
 import './steps.css'
 
 export default {
   extends: DefaultTheme,
+
+  enhanceApp({ app }) {
+    app.component('SwitchGroup', SwitchGroup)
+    app.component('SwitchItem', SwitchItem)
+  },
 
   Layout() {
     const { frontmatter } = useData()
@@ -20,4 +28,4 @@ export default {
           : null
     })
   }
-}
+} satisfies Theme

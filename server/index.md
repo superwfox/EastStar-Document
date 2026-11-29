@@ -1,0 +1,70 @@
+---
+layout: home
+title: 搭建 EastStar 服务器
+description: EastStar 专用服务器搭建与启动指南
+outline: [2, 3]
+---
+
+# - 开服
+
+你可以在任意高性能 PC 上搭建服务器，本质就是运行不渲染游戏界面的《泰坦陨落 2》。
+
+如果想要上架至 EastStar 服务器列表，请在 [QQ群](https://qm.qq.com/q/bg0fiK1Yl2) 联系维护者提交申请。\
+审核将在 10 分钟内进行（工作时间：7:30 - 22:00，美国作息的朋友请等我起床）。
+
+:::: steps
+
+## 制作专用服务器
+
+纯服务端无需渲染游戏画面，精简后的体积约为 **5 GiB**，方便直接上传到云主机。
+
+请先按 [安装教程](/install/) 准备好EastStar。
+
+::: tip 在泰坦陨落根目录打开终端执行以下命令
+在《泰坦陨落 2》游戏根目录 `Shift + 右键` → **在此处打开 PowerShell**：
+
+> ⚠ 请保证C盘留有足够空间；生成好的服务端文件夹 `EastStar-Dedicated-Slim` 会出现在桌面。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\EastStar\prepare-dedicated.ps1
+```
+
+:::
+
+## 启动专用服务器
+
+启动前请在防火墙 / 路由器放行对应的 **UDP 端口**（以开服码里的端口为准），并备好审核通过后拿到的开服码（格式为 `ID:端口:Key`）。
+
+开服码格式示例（仅展示格式，无法用于登记）：
+
+```text
+00000000000000000000000000000000:37015:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+```
+
+::: switch
+
+@tab 在 Windows 系统运行
+将桌面生成的 `EastStar-Dedicated-Slim` 放到目标机器，双击里面的 `EastStarDedicatedServerStart.bat` 启动：
+
+1. 首次启动按提示粘贴 `ID:端口:Key`（凭据会自动保存为同目录的 `token.json`，请勿外泄）。
+2. 日志出现 `Successfully registered the local server to the master server.` 即代表已上线。
+
+![EastStar 专用服终端](./image.png)
+
+@tab 在搭载 ARM 架构芯片的 Mac 上运行
+上述步骤生成的 `EastStar-Dedicated-Slim` 文件夹可直接复制到 Mac 上，配合 **Wine + GPTK** 双层转译启动 `NorthstarLauncher.exe -dedicated -port 37015`（将 `37015` 换成开服码里的端口。启动前设置环境变量 `EASTSTAR_SERVER_ID` 与 `EASTSTAR_SERVER_KEY`，对应开服码 `ID:端口:Key` 中的 ID 与 Key）。
+
+请放心，实测即使在最差劲的 A18 Pro 机器上也可以获得 **75 TPS** 的表现，已经超过 **60 TPS** 的性能基线。
+
+:::
+
+## 专用服务器食用方法
+
+- **常用操作**：`Tab` 补全命令、`：` 开头与游戏内玩家聊天、`/config` 配置模式、`Ctrl+C` 关服。
+- **同机游玩（调试模式）**：若在同一台电脑同时开客户端，请使用 `EastStarClient.exe` 启动（或为启动项追加 `-multiple`），否则会告知只允许一个实例存在。
+- 配置模式选项（默认是否启用）：
+   1. 低TPS自动重启（✔）： 最近 60 秒的平均 TPS 低于或等于 `90%最大游戏刻` 时预约重启，等本局结算后温和重启。
+   > 例如默认 60 tick的游戏，在平均值降至 54 TPS 时预约重启。
+
+
+::::

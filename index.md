@@ -19,6 +19,7 @@ features:
     link: /install
   - title: 开服
     details: 了解如何在你本地最快搭建EastStar服务器
+    link: /server
   - title: 原理
     details: 了解 EastStar 的模块和架构
   - title: 开发

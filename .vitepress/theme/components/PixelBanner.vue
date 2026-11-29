@@ -21,10 +21,12 @@ function project() {
     const minDepth = 40
     const maxDepth = 140
     const groupSize = 25
+    const overlap = 2
 
     const depth = maxDepth
+    const totalHeight = depth + overlap
 
-    output.style.height = `${depth}px`
+    output.style.height = `${totalHeight}px`
 
     const groupDepths = Array.from(
         { length: Math.ceil(w / groupSize) },
@@ -43,24 +45,25 @@ function project() {
     const ctx = source.getContext('2d')
     if (!ctx) return
 
+    ctx.imageSmoothingEnabled = false
     ctx.drawImage(img, 0, h - 1, w, 1, 0, 0, w, 1)
 
     const row = ctx.getImageData(0, 0, w, 1).data
 
     output.width = w
-    output.height = depth
+    output.height = totalHeight
 
     const out = output.getContext('2d')
     if (!out) return
 
-    const pixels = out.createImageData(w, depth)
+    const pixels = out.createImageData(w, totalHeight)
 
-    for (let y = 0; y < depth; y++) {
+    for (let y = 0; y < totalHeight; y++) {
+        const fadeY = y - overlap
         for (let x = 0; x < w; x++) {
-
-            const alpha = Math.max(
-                0, 1 - y / (columnDepths[x] - 1)
-            )
+            const alpha = fadeY < 0
+                ? 1
+                : Math.max(0, 1 - fadeY / (columnDepths[x] - 1))
 
             const src = x * 4
             const dst = (y * w + x) * 4
@@ -100,6 +103,8 @@ onMounted(() => {
 
 .pixel-banner>img {
     display: block;
+    position: relative;
+    z-index: 0;
     width: 100%;
     height: auto;
     margin: 0;
@@ -108,9 +113,11 @@ onMounted(() => {
 
 .projection {
     display: block;
+    position: relative;
+    z-index: 1;
     width: 100%;
-    height: 100px;
-    margin: 0;
+    height: 142px;
+    margin: -2px 0 0;
     padding: 0;
     border: none;
     background: transparent;
