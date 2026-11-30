@@ -3542,6 +3542,634 @@
             "target": "entity"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "DispatchSpawn",
+        "signature": "void DispatchSpawn( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 14,
+        "upstream": "Tells the specified entity to spawn. Should only be called once per entity.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_CreateByClassname",
+        "signature": "entity Entities_CreateByClassname( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 18,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_CreateByTemplate",
+        "signature": "entity Entities_CreateByTemplate( string template )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 22,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_CreateByTemplateMultiple",
+        "signature": "array Entities_CreateByTemplateMultiple( string template )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 24,
+        "upstream": "Create zero or more entities from templates that match the given string, and return them as an array. Wildcards allowed.\n\nAll array contents are entites but the array is not typed itself.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_CreateByPointTemplates",
+        "signature": "array Entities_CreateByPointTemplates( string matchingString , vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 30,
+        "upstream": "Create zero or more entities from point-templates that match the given string, and return them as an array. Wildcards allowed",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateTurretEnt",
+        "signature": "entity CreateTurretEnt( vector origin, vector angles, entity ownerEnt, asset turretModel, string turretSettingsName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 42,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateControlPanelEnt",
+        "signature": "entity CreateControlPanelEnt( vector origin, vector angles, entity ownerEnt, asset model )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 44,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateFragDrone",
+        "signature": "entity CreateFragDrone( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 67,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateFragDroneCan",
+        "signature": "entity CreateFragDroneCan( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 69,
+        "upstream": "Creates an unarmed drone",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateGenericDrone",
+        "signature": "entity CreateGenericDrone( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 73,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateRocketDrone",
+        "signature": "entity CreateRocketDrone( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 75,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateShieldDrone",
+        "signature": "entity CreateShieldDrone( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 77,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateSoldier",
+        "signature": "entity CreateSoldier( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 85,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateRocketDroneGrunt",
+        "signature": "entity CreateRocketDroneGrunt( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 87,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateShieldDroneGrunt",
+        "signature": "entity CreateShieldDroneGrunt( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 89,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateSpectre",
+        "signature": "entity CreateSpectre( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 91,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateStalker",
+        "signature": "entity CreateStalker( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 93,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateStryder",
+        "signature": "entity CreateStryder( int team, vector origin, vector angles, array<string> settingsMods = [] )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 95,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateSuperSpectre",
+        "signature": "entity CreateSuperSpectre( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 97,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateZombieStalker",
+        "signature": "entity CreateZombieStalker( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 99,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateZombieStalkerMossy",
+        "signature": "entity CreateZombieStalkerMossy( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 101,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateMarvin",
+        "signature": "entity CreateMarvin( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 103,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateWorkerDrone",
+        "signature": "entity CreateWorkerDrone( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 105,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateProwler",
+        "signature": "entity CreateProwler( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 107,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateGunship",
+        "signature": "entity CreateGunship( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 109,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateNPC",
+        "signature": "entity CreateNPC( string baseClass, int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 111,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateNPCFromAISettings",
+        "signature": "entity CreateNPCFromAISettings( string aiSettings, int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 113,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Entities_First",
+        "signature": "entity Entities_First()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 113,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_Next",
+        "signature": "entity Entities_Next( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 115,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByClassname",
+        "signature": "entity Entities_FindByClassname( entity ent, string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 117,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByName",
+        "signature": "entity Entities_FindByName( entity ent, string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 119,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindInSphere",
+        "signature": "entity Entities_FindInSphere( entity ent, vector sphereDir, float radius )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 121,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByTarget",
+        "signature": "entity Entities_FindByTarget( entity ent, string target )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 123,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByNameNearest",
+        "signature": "entity Entities_FindByNameNearest( string name, vector dir, float length )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 125,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByNameWithin",
+        "signature": "entity Entities_FindByNameWithin( entity ent, string name, vector v, float len )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 127,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByClassnameNearest",
+        "signature": "entity Entities_FindByClassnameNearest( string className, vector v, float f )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 129,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Entities_FindByClassnameWithin",
+        "signature": "entity Entities_FindByClassnameWithin( entity ent, string className, vector v, float f )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 131,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetEntByScriptName",
+        "signature": "entity GetEntByScriptName( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 133,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntByScriptNameInInstance",
+        "signature": "entity GetEntByScriptNameInInstance( string name, string instanceName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 135,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetTeamEnt",
+        "signature": "entity GetTeamEnt( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 137,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntArrayByName_Expensive",
+        "signature": "array<entity> GetEntArrayByName_Expensive( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 141,
+        "upstream": "Get array of entitites matching a name",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntArrayByNameWildCard_Expensive",
+        "signature": "array<entity> GetEntArrayByNameWildCard_Expensive( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 145,
+        "upstream": "Get array of entities matching a name with support for *",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntArrayByClass_Expensive",
+        "signature": "array<entity> GetEntArrayByClass_Expensive( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 149,
+        "upstream": "Get array of entities matching a class",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntArrayByClassWildCard_Expensive",
+        "signature": "array<entity> GetEntArrayByClassWildCard_Expensive( string classname )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 153,
+        "upstream": "Get array of entities matching a class with support for *",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntArrayByScriptName",
+        "signature": "array<entity> GetEntArrayByScriptName( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 157,
+        "upstream": "Get array of entities matching a script name",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetEntArrayByScriptNameInInstance",
+        "signature": "array<entity> GetEntArrayByScriptNameInInstance( string scriptName, string instanceName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 161,
+        "upstream": "Get array of entities matching a script name and instance",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DoEntFire",
+        "signature": "void DoEntFire( string target, string action, string value, number delay, entity activator, entity caller )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/entityio.md",
+        "line": 3,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "EntFireNow",
+        "signature": "void EntFireNow( string target, string action, string value, entity activator, entity caller )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/entityio.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "EntFireByHandle",
+        "signature": "void EntFireByHandle( entity ent, string action, string value, number delay, entity activator, entity caller )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/entityio.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "EntFireByHandleNow",
+        "signature": "void EntFireByHandleNow( entity ent, string action, string value, entity activator, entity caller )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/entityio.md",
+        "line": 9,
+        "refs": []
       }
     ]
   },
@@ -8544,7 +9172,7 @@
         "name": "GetPlayerArray",
         "kind": "function",
         "signature": "array<entity> function GetPlayerArray()",
-        "vm": "未注明",
+        "vm": "SERVER（原版分类）",
         "source": "northstar/usefulfuncs.md",
         "line": 147,
         "upstream": "!!! note\n    A cleaner way to get a player:",
@@ -8554,6 +9182,12 @@
             "label": "返回",
             "type": "array<entity>",
             "target": "player"
+          }
+        ],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/getent.md",
+            "line": 9
           }
         ]
       },
@@ -8576,7 +9210,7 @@
         "name": "GetPlayerArrayOfTeam",
         "kind": "function",
         "signature": "array<entity> function GetPlayerArrayOfTeam(int team)",
-        "vm": "未注明",
+        "vm": "SERVER（原版分类）",
         "source": "northstar/usefulfuncs.md",
         "line": 154,
         "refs": [
@@ -8585,7 +9219,14 @@
             "type": "array<entity>",
             "target": "player"
           }
-        ]
+        ],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/getent.md",
+            "line": 17
+          }
+        ],
+        "upstream": "Get array of all players that are in a team"
       },
       {
         "name": "NSGetLocalPlayerUID",
@@ -8661,6 +9302,270 @@
             "target": "player"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateElitePilot",
+        "signature": "entity CreateElitePilot( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 81,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateElitePilotAssassin",
+        "signature": "entity CreateElitePilotAssassin( int team, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 83,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayEx",
+        "signature": "array<entity> GetPlayerArrayEx( string classname, int onSameTeamAsNum, int enemiesOfTeamNum, vector origin, float maxdist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 13,
+        "upstream": "Get array of all players by class, team within dist. team -1 for any team, `\"any\"` for any class, otherwise `\"titan\"` or `\"pilot\"`, -1 for any dist",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfEnemies",
+        "signature": "array<entity> GetPlayerArrayOfEnemies( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 21,
+        "upstream": "Get array of all players that are not allied with the team",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArray_Alive",
+        "signature": "array<entity> GetPlayerArray_Alive()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 25,
+        "upstream": "Get array of all players that are alive",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfTeam_Alive",
+        "signature": "array<entity> GetPlayerArrayOfTeam_Alive( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 29,
+        "upstream": "Get array of all players in a team that are alive",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfEnemies_Alive",
+        "signature": "array<entity> GetPlayerArrayOfEnemies_Alive( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 33,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArray_Pilots",
+        "signature": "array<entity> GetPlayerArray_Pilots()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 35,
+        "upstream": "Get array of all players that are not titans",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfTeam_Pilots",
+        "signature": "array<entity> GetPlayerArrayOfTeam_Pilots( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 39,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfEnemies_Pilots",
+        "signature": "array<entity> GetPlayerArrayOfEnemies_Pilots( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 41,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArray_AlivePilots",
+        "signature": "array<entity> GetPlayerArray_AlivePilots()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 43,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfTeam_AlivePilots",
+        "signature": "array<entity> GetPlayerArrayOfTeam_AlivePilots( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 45,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArrayOfEnemies_AlivePilots",
+        "signature": "array<entity> GetPlayerArrayOfEnemies_AlivePilots( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 47,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerDecoryArray",
+        "signature": "array<entity> GetPlayerDecoryArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 49,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetConnectingAndConnectedPlayerArray",
+        "signature": "array<entity> GetConnectingAndConnectedPlayerArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 53,
+        "upstream": "Get array of all players, even ones who are connecting",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetPendingClientsCount",
+        "signature": "int GetPendingClientsCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 57,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetTeamPlayerCount",
+        "signature": "int GetTeamPlayerCount( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 73,
+        "refs": []
       }
     ]
   },
@@ -9992,6 +10897,82 @@
             "target": "weapon"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateWeaponEntityByName",
+        "signature": "entity CreateWeaponEntityByName( string weaponName, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 34,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateWeaponEntityByNameConstrained",
+        "signature": "entity CreateWeaponEntityByNameConstrained( string name, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 36,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateWeaponEntityByNameWithPhysics",
+        "signature": "entity CreateWeaponEntityByNameWithPhysics( string name, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 38,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetWeaponArray",
+        "signature": "array<entity> GetWeaponArray( bool onlyNotOwned )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 165,
+        "upstream": "Get weapons in the world",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -10008,6 +10989,26 @@
         "vm": "SERVER",
         "source": "respawn/entities.md",
         "line": 711
+      },
+      {
+        "kind": "function",
+        "name": "CreateProp",
+        "signature": "entity CreateProp( string type, vector origin, string s1, number n1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 11,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -10232,6 +11233,57 @@
             "label": "searchOrigin",
             "type": "vector",
             "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Entities_CreateProjectileByClassname",
+        "signature": "entity Entities_CreateProjectileByClassname( string entName, string weaponClassName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 20,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetProjectileArray",
+        "signature": "array<entity> GetProjectileArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 105,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetProjectileArrayEx",
+        "signature": "array<entity> GetProjectileArrayEx( string classname, int onSameTeamAsNum, int enemiesOfTeamNum, vector origin, float maxdist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 107,
+        "upstream": "Get array of all NPCs by class, team, within dist. team -1 for any team, `\"any\"` for any class, otherwise `\"titan\"` or `\"pilot\"`, -1 for any dist",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
           }
         ]
       }
@@ -11453,6 +12505,150 @@
         "vm": "未注明",
         "source": "northstar/usefulfuncs.md",
         "line": 215
+      },
+      {
+        "kind": "function",
+        "name": "GetSurfacePropForEntity",
+        "signature": "int GetSurfacePropForEntity( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 77,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetEntByIndex",
+        "signature": "entity GetEntByIndex( int index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 79,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCArray",
+        "signature": "array<entity> GetNPCArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 81,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCArrayOfTeam",
+        "signature": "array<entity> GetNPCArrayOfTeam( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 83,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCArrayOfEnemies",
+        "signature": "array<entity> GetNPCArrayOfEnemies( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 85,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCArrayEx",
+        "signature": "array<entity> GetNPCArrayEx( string classname, int onSameTeamAsNum, int enemiesOfTeamNum, vector origin, float maxdist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 87,
+        "upstream": "Get array of all NPCs by class, team, within dist. team -1 for any team, `\"any\"` for any class, otherwise `\"titan\"` or `\"pilot\"`, -1 for any dist",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCArrayWithSubclassEx",
+        "signature": "GetNPCArrayWithSubclassEx( string classname, int onSameTeamAsNum, int enemiesOfTeamNum, vector origin, float maxdist, array<int> subclasses )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 91,
+        "upstream": "Get array of all NPCs by class, team, and subclass (array), within dist. team -1 for any team, `\"'any\"` for any class, -1 for any dist",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCArrayByClass",
+        "signature": "array<entity> GetNPCArrayByClass( string classname )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 95,
+        "upstream": "Get array of all NPCs of class",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "ScriptGetNPCArrayByClassAndSubclass",
+        "signature": "array<entity> ScriptGetNPCArrayByClassAndSubclass( string classname, array<int> subclasses )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 99,
+        "upstream": "Get array of all NPCs of class and subclass",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -11959,6 +13155,169 @@
             "target": "entity"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateArcTitan",
+        "signature": "entity CreateArcTitan( int team, vector origin, vector angles, array<string> settingsMods = [] )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 54,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateAtlas",
+        "signature": "entity CreateAtlas( int team, vector origin, vector angles, array<string> settingsMods = [] )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 56,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateHenchTitan",
+        "signature": "entity CreateHenchTitan( string titanType, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 58,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateNPCTitan",
+        "signature": "entity CreateNPCTitan( string settings, int team, vector origin, vector angles, array<string> settingsMods = [] )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 60,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateOgre",
+        "signature": "entity CreateOgre( int team, vector origin, vector angles, array<string> settingsMods = [] )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/createent.md",
+        "line": 62,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetTitanArray",
+        "signature": "array<entity> GetTitanArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 63,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetTitanArrayOfTeam",
+        "signature": "array<entity> GetTitanArrayOfTeam( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 65,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetTitanArrayOfEnemies",
+        "signature": "array<entity> GetTitanArrayOfEnemies( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 67,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetTitanSoulArray",
+        "signature": "array<enitity> GetTitanSoulArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 69,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetTitanCountForTeam",
+        "signature": "int GetTitanCountForTeam( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/getent.md",
+        "line": 71,
+        "refs": []
       }
     ]
   },
@@ -13178,6 +14537,51 @@
         "vm": "SERVER",
         "source": "respawn/native_server/damageinfo.md",
         "line": 175
+      },
+      {
+        "kind": "function",
+        "name": "DamageDef_GetCount",
+        "signature": "int DamageDef_GetCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/damagedef.md",
+        "line": 3,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DamageDef_GetName",
+        "signature": "string DamageDef_GetName( int id )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/damagedef.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DamageDef_GetObituary",
+        "signature": "string DamageDef_GetObituary( int id )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/damagedef.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DamageDef_GetDeathProtection",
+        "signature": "bool DamageDef_GetDeathProtection( int id )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/damagedef.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_DamageDef_GetSettingByKeyField",
+        "signature": "var Dev_DamageDef_GetSettingByKeyField( int id, string key )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/damagedef.md",
+        "line": 11,
+        "refs": []
       }
     ],
     "types": [
@@ -14950,6 +16354,206 @@
         "vm": "未注明",
         "source": "northstar/usefulfuncs.md",
         "line": 196
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetGameMode",
+        "signature": "string GameRules_GetGameMode()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 3,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetTeamScore",
+        "signature": "int GameRules_GetTeamScore( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetTeamScore2",
+        "signature": "int GameRules_GetTeamScore2( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 7,
+        "upstream": "Used for round based game modes",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetTeamKills",
+        "signature": "int GameRules_GetTeamKills( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetTeamDeaths",
+        "signature": "int GameRules_GetTeamDeaths( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetTeamName",
+        "signature": "string GameRules_GetTeamName( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 15,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_TimeLimitEnabled",
+        "signature": "bool GameRules_TimeLimitEnabled()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 17,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_AllowMatchEnd",
+        "signature": "bool GameRules_AllowMatchEnd()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 19,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetClassMax",
+        "signature": "int GameRules_GetClassMax( string class )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_SetGameMode",
+        "signature": "void GameRules_SetGameMode( string gameMode )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 23,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_SetTeamScore",
+        "signature": "void GameRules_SetTeamScore( int team, int score )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_SetTeamScore2",
+        "signature": "void GameRules_SetTeamScore2( int team, int score )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 27,
+        "upstream": "Presumably used for round based game modes",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_EndMatch",
+        "signature": "void GameRules_EndMatch()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 31,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_MarkGameStatePrematchEnding",
+        "signature": "void GameRules_MarkGameStatePrematchEnding()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 33,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_MarkGameStateWinnerDetermined",
+        "signature": "void GameRules_MarkGameStateWinnerDetermined()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 35,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_ChangeMap",
+        "signature": "void GameRules_ChangeMap( string mapName, string gameMode )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetRecentMap",
+        "signature": "string GameRules_GetRecentMap( number unk1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetRecentGameMode",
+        "signature": "string GameRules_GetRecentGameMode( number unk1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetRecentTeamScore",
+        "signature": "int GameRules_GetRecentTeamScore( number unk1, int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_EnableGlobalChat",
+        "signature": "void GameRules_EnableGlobalChat( bool enabled )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 45,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_GetUniqueMatchID",
+        "signature": "string GameRules_GetUniqueMatchID()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 47,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GameRules_SetDeadPlayersCanOnlySpeakToDeadPlayersInHudChat",
+        "signature": "void GameRules_SetDeadPlayersCanOnlySpeakToDeadPlayersInHudChat( bool b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/gamerules.md",
+        "line": 49,
+        "refs": []
       }
     ]
   },
@@ -15077,6 +16681,42 @@
         "vm": "未注明",
         "source": "respawn/rui.md",
         "line": 119
+      },
+      {
+        "kind": "function",
+        "name": "SendHudMessage",
+        "signature": "void SendHudMessage( entity player, string text, int xPos, int yPos, int r1, int g1, int b1, number a1, number r2, number g2, number b2, number a2, number fadeTimeIn, number holdTime, number fadeTimeOut )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/hudmessages.md",
+        "line": 7,
+        "upstream": "Send a HUD message to the given player.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SendHudMessageToAll",
+        "signature": "void SendHudMessageToAll( string text, int xPos, int yPos, int r1, int g1, int b1, number a1, number r2, number g2, number b2, number a2, number fadeTimeIn, number holdTime, number fadeTimeOut )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/hudmessages.md",
+        "line": 11,
+        "upstream": "Send a HUD message to all players.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CenterPrintAll",
+        "signature": "void CenterPrintAll( string text )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/hudmessages.md",
+        "line": 15,
+        "upstream": "Prints white text in the center of the screen on all clients.",
+        "refs": []
       }
     ]
   },
@@ -15091,6 +16731,243 @@
         "vm": "未注明",
         "source": "northstar/callbacks.md",
         "line": 48
+      },
+      {
+        "kind": "function",
+        "name": "RegisterNetworkedVariable",
+        "signature": "void RegisterNetworkedVariable( string name, int SNDC_category, int SNVT_type, var defaultValue = 0, float rangemin = 0, float rangemax = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 5,
+        "upstream": "Registers a named networked variable.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetNetworkedVariableIndex",
+        "signature": "int GetNetworkedVariableIndex( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 9,
+        "upstream": "Gets the internal index used to reference a scripted network variable. For use with `FX_PATTACH_SCRIPT_NETWORK_VAR`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetGlobalNetBool",
+        "signature": "void SetGlobalNetBool( string name, bool value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetGlobalNetInt",
+        "signature": "void SetGlobalNetInt( string name, int value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 15,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetGlobalNetFloat",
+        "signature": "void SetGlobalNetFloat( string name, float value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 17,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetGlobalNetFloatOverTime",
+        "signature": "void SetGlobalNetFloatOverTime( string name, float value, float time )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 19,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetGlobalNetTime",
+        "signature": "void SetGlobalNetTime( string name, float value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetGlobalNetEnt",
+        "signature": "void SetGlobalNetEnt( string name, entity value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 23,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetGlobalNetBool",
+        "signature": "bool GetGlobalNetBool( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetGlobalNetInt",
+        "signature": "int GetGlobalNetInt( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetGlobalNetFloat",
+        "signature": "float GetGlobalNetFloat( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetGlobalNetTime",
+        "signature": "float GetGlobalNetTime( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 31,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetGlobalNetEnt",
+        "signature": "entity GetGlobalNetEnt( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 33,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Remote_BeginRegisteringFunctions",
+        "signature": "void Remote_BeginRegisteringFunctions()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 39,
+        "upstream": "Begin registration of remote functions.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Remote_EndRegisteringFunctions",
+        "signature": "void Remote_EndRegisteringFunctions()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 43,
+        "upstream": "Finish registration of remote functions.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddCallback_OnRegisteringCustomNetworkVars",
+        "signature": "void AddCallback_OnRegisteringCustomNetworkVars( void functionref() callback )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 47,
+        "upstream": "  !!! note\n\n      This function is not native. It's defined in [Northstar.CustomServers](https://github.com/R2Northstar/NorthstarMods/blob/main/Northstar.CustomServers/mod/scripts/vscripts/sh_remote_functions_mp_custom.gnut)\n\nRegisters a callback when Remote functions are being registered.\n\nTo register custom remote functions you are **required** to use this callback because functions can only be registered once.\n\n```squirrel",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Remote_RegisterFunction",
+        "signature": "void Remote_RegisterFunction( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 73,
+        "upstream": "Register a function name to be used in remote calls.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Remote_CallFunction_Replay",
+        "signature": "void Remote_CallFunction_Replay( entity player, string functionName, ... )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 78,
+        "upstream": "  !!! note\n\n      Allowed extra parameter types are null, bool, int, and float.\n\nGiven a player, function name, and optional parameters, call function in client script.\n\nThen call it again if we rewind and play a kill replay.\nThe command will not reach the client at all if called during a span of time the player skips because they were watching a replay.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Remote_CallFunction_NonReplay",
+        "signature": "void Remote_CallFunction_NonReplay( entity player, string functionName, ... )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 89,
+        "upstream": "  !!! note\n\n      Allowed extra parameter types are null, bool, int, and float.\n\nGiven a player, function name, and optional parameters, call function in client script.\n\nDoes not get called again in replays.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Remote_CallFunction_UI",
+        "signature": "void Remote_CallFunction_UI( entity player, string functionName, ... )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 99,
+        "upstream": "  !!! note\n\n      Allowed extra parameter types are null, bool, int, and float.\n\nGiven a player, function name and optional parameters, call function in UI script.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "ShouldDoReplayIsForcedByCode",
+        "signature": "bool ShouldDoReplayIsForcedByCode()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 111,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Replay_IsEnabled",
+        "signature": "bool Replay_IsEnabled()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/netvar.md",
+        "line": 113,
+        "refs": []
       }
     ]
   },
@@ -15788,6 +17665,95 @@
             "target": "vector"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "AngleNormalize",
+        "signature": "vector AngleNormalize( vector v )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 3,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CalcRelativeVector",
+        "signature": "vector CalcRelativeVector( vector a, vector b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CalcRelativeAngles",
+        "signature": "vector CalcRelativeAngles( vector a, vector b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "BoxIntersectsBox",
+        "signature": "bool BoxIntersectsBox( vector mins1, vector maxs1, vector mins2, vector maxs2 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "LerpVector",
+        "signature": "vector LerpVector( vector vecFrom, vector vecTo, float percent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 17,
+        "upstream": "Lineraly interpolate between two vectors",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetRandom3DPointIn2DCircle",
+        "signature": "vector GetRandom3DPointIn2DCircle( number radius, var base3D_or_null )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 21,
+        "upstream": "Get a random 2d point in a circle, as a 3d point, with optional 3d base",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GraphCappedVector",
+        "signature": "vector GraphCappedVector( number a, number b, number c, vector d, vector e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SmoothCDVector",
+        "signature": "var SmoothCDVector( vector a, vector b, vector c, number d, number e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 35,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetApproxClosestHitboxToRay",
+        "signature": "vector GetApproxClosestHitboxToRay( entity ent, vector v1, vector v2 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 37,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -16234,6 +18200,92 @@
         "source": "northstar/usefulfuncs.md",
         "line": 340,
         "upstream": "!!! note\n    Returns a section of the array as new array. Copies from start to the end (not included). If start is negative the index is calculated as length + start, if end is negative the index is calculated as length + end. If end is omitted end is equal to the array length."
+      },
+      {
+        "kind": "function",
+        "name": "CreateScriptManagedEntArray",
+        "signature": "int CreateScriptManagedEntArray()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/managedarrays.md",
+        "line": 3,
+        "upstream": "Returns the index of the new array",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddToScriptManagedEntArray",
+        "signature": "void AddToScriptManagedEntArray( int index, entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/managedarrays.md",
+        "line": 7,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RemoveFromScriptManagedEntArray",
+        "signature": "void RemoveFromScriptManagedEntArray( int index, entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/managedarrays.md",
+        "line": 9,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetScriptManagedEntArrayLen",
+        "signature": "int GetScriptManagedEntArrayLen( int index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/managedarrays.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetScriptManagedEntArray",
+        "signature": "array<entity> GetScriptManagedEntArray( int index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/managedarrays.md",
+        "line": 13,
+        "upstream": "Get the script managed ent array for the given index",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetScriptManagedEntArrayWithinCenter",
+        "signature": "array<entity> GetScriptManagedEntArrayWithinCenter( int index, int notTeam, vector origin, float dist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/managedarrays.md",
+        "line": 17,
+        "upstream": "Get the script managed ent array for the given index within distance of a point",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -16382,6 +18434,61 @@
         "vm": "未注明",
         "source": "northstar/usefulfuncs.md",
         "line": 398
+      },
+      {
+        "kind": "function",
+        "name": "clamp",
+        "signature": "float clamp( number a, number b, number c )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Interpolate",
+        "signature": "float Interpolate( number startTime, number moveTime, number easeIn, number easeOut )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 13,
+        "upstream": "Interpolate with cubic hermite during ease-in and ease-out times",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Graph",
+        "signature": "float Graph( number a, number b, number c, number d, number e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GraphCapped",
+        "signature": "float GraphCapped( number a, number b, number c, number d, number e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Smooth01",
+        "signature": "float Smooth01( float f, int i )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 31,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SmoothCD",
+        "signature": "var SmoothCD( number a, number b, number c, number d, number e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/math.md",
+        "line": 33,
+        "refs": []
       }
     ]
   },
@@ -16640,5 +18747,1592 @@
       }
     ],
     "parent": "entity"
+  },
+  "trace": {
+    "name": "TraceResults",
+    "description": "碰撞检测和射线追踪相关接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "AABBIntersectsAABB",
+        "signature": "bool AABBIntersectsAABB( vector a1, vector a2, vector a3, vector b1, vector b2, vector b3, number c1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 3,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "OBBIntersectsOBB",
+        "signature": "bool OBBIntersectsOBB( vector a1, vector a2, vector a3, vector a4, vector b1, vector b2, vector b3, vector b4, number c1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 5,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceLOSMultiple",
+        "signature": "bool TraceLOSMultiple( array startsArray, array endsArray, entity ignoreEntity, int mask, int group )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 7,
+        "upstream": "Do muliple LOS checks, early out if any return true. Runs on multiple threads.\n\n`mask`: `TRACE_MASK_*`\n\n`group`: `TRACE_COLLISION_GROUP_*`",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceLine",
+        "signature": "TraceResults TraceLine( vector startPos, vector endPos, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 15,
+        "upstream": "Does a trace and returns struct of result values.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceLineHighDetail",
+        "signature": "TraceResults TraceLineHighDetail( vector startPos, vector endPos, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 19,
+        "upstream": "Does a high-detail (per poly on static models) trace and returns struct of result values.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceHull",
+        "signature": "TraceResults TraceHull( vector startPos, vector endPos, vector hullMins, vector hullMaxs, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 23,
+        "upstream": "Does a hull trace and returns table of result values.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceLineNoEnts",
+        "signature": "TraceResults TraceLineNoEnts( vector startPos, vector endPos, int traceMask = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 27,
+        "upstream": "Does a trace and returns table of result values.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceLineSimple",
+        "signature": "float TraceLineSimple( vector startPos, vector endPos, entity ignoreEnt )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 31,
+        "upstream": "Does a trace and returns the distance from `startPos` to hit.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TraceHullSimple",
+        "signature": "float TraceHullSimple( vector startPos, vector endPos, vector hullMins, vector hullMaxs, entity ignoreEnt )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 35,
+        "upstream": "Does a trace and returns the distance from `startPos` to hit.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DoTraceCoordCheck",
+        "signature": "void DoTraceCoordCheck( bool check )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "TraceGetEntsAlongLine",
+        "signature": "array<entity> TraceGetEntsAlongLine( vector startPos, vector endPos, int traceMask = 0, int collisionGroup = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 41,
+        "upstream": "Does a trace and returns all ents along a line.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CheckPassThroughDir",
+        "signature": "bool CheckPassThroughDir( entity ent, vector dir, vector endPos )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 45,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "IsPointInFrontofLine",
+        "signature": "bool IsPointInFrontofLine( vector point, vector startPos, vector endPos )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 47,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "FindVisibleEntitiesInCone",
+        "signature": "array<VisibleEntityInCone> FindVisibleEntitiesInCone( vector coneApex, vector coneAxis, float coneHeight, float coneAngleToAxis, array<entity> ignoredEntities, int traceMask, int flags, entity antilagPlayer, entity weapon = null )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 49,
+        "upstream": "Returns an array of entities that are inside of a cone and visible to the apex",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "VortexBulletHitCheck",
+        "signature": "VortexBulletHit ornull VortexBulletHitCheck( entity attacker, vector startPos, vector endPos )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/collision.md",
+        "line": 53,
+        "upstream": "Check for vortexSphere collisions between two points.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      }
+    ]
+  },
+  "convar": {
+    "name": "ConVar",
+    "description": "控制台变量的读取和设置。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "GetConVarString",
+        "signature": "string GetConVarString( string cv )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 5,
+        "upstream": "Gets the value of a convar as a string",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetConVarInt",
+        "signature": "int GetConVarInt( string cv )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 9,
+        "upstream": "Gets the value of a convar as an integer",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetConVarFloat",
+        "signature": "float GetConVarFloat( string cv )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 13,
+        "upstream": "Gets the value of a convar as a float",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetConVarBool",
+        "signature": "bool GetConVarBool( string cv )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 17,
+        "upstream": "Gets the value of a convar as a boolean",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "EverythingUnlockedConVarEnabled",
+        "signature": "bool EverythingUnlockedConVarEnabled()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetConVarString",
+        "signature": "void SetConVarString( string cv, string value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 25,
+        "upstream": "Sets the value of a convar with a string",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetConVarInt",
+        "signature": "void SetConVarInt( string cv, int value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 29,
+        "upstream": "Sets the value of a convar with an integer",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetConVarFloat",
+        "signature": "void SetConVarFloat( string cv, float value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 33,
+        "upstream": "Sets the value of a convar with a float",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetConVarBool",
+        "signature": "void SetConVarBool( string cv, bool value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 37,
+        "upstream": "Sets the value of a convar with a boolean",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetConVarToDefault",
+        "signature": "void SetConVarToDefault( string cv )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/convars.md",
+        "line": 41,
+        "upstream": "Sets the value of a convar to its internal default value",
+        "refs": []
+      }
+    ]
+  },
+  "datatable": {
+    "name": "DataTable",
+    "description": "数据表资源的查询和读取。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "GetDataTable",
+        "signature": "var GetDataTable( asset datatablepath )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 3,
+        "upstream": "Gets the given datable asset",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableColumnByName",
+        "signature": "var GetDataTableColumnByName( var datatable, string columnName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 7,
+        "upstream": "Finds the column in the datatable with the given name. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowCount",
+        "signature": "int GetDataTableRowCount( var dtatatable )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 11,
+        "upstream": "Returns the number of rows of a given datatable",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDatatableBool",
+        "signature": "bool GetDatatableBool( var dtatable, int row, int column )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 15,
+        "upstream": "Gets a bool from the given row/column of a datatable",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableInt",
+        "signature": "int GetDataTableInt( var datatable, int row, int column )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 19,
+        "upstream": "Gets an integer from the given row/column of a datatable",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableFloat",
+        "signature": "float GetDataTableFloat( var datatable, int row, int column )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 23,
+        "upstream": "Gets a float from the given row/column of a datatable",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableVector",
+        "signature": "vector GetDataTableVector( var datatable, int row, int column )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 27,
+        "upstream": "Gets a vector from the given row/column of a datatable",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableString",
+        "signature": "string GetDataTableString( var datatable, int row, int column )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 31,
+        "upstream": "Gets a string from the given row/column of a datatable",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableAsset",
+        "signature": "asset GetDataTableAsset( var datatable, int row, int column )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 35,
+        "upstream": "Gets an asset from the given row/column of a datatable",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowMatchingBoolValue",
+        "signature": "bool GetDataTableRowMatchingBoolValue( var datatable, int column, bool value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 39,
+        "upstream": "Finds and returns the first row of the datatable for which the bool in the given column matches the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowMatchingIntValue",
+        "signature": "int GetDataTableRowMatchingIntValue( var datatable, int column, int value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 43,
+        "upstream": "Finds and returns the first row of the datatable for which the int in the given column matches the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowLessThanOrEqualToIntValue",
+        "signature": "int GetDataTableRowLessThanOrEqualToIntValue( var datatable, int column, int value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 47,
+        "upstream": "Finds and returns the first row of the datatable for which the int in the given column is less than or equal to the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowGreaterThanOrEqualToIntValue",
+        "signature": "int GetDataTableRowGreaterThanOrEqualToIntValue( var datatable, int column, int value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 51,
+        "upstream": "Finds and returns the first row of the datatable for which the int in the given column is greater than or equal to the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowMatchingFloatValue",
+        "signature": "int GetDataTableRowMatchingFloatValue( var datatable, int column, float value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 55,
+        "upstream": "Finds and returns the first for of the datatable for which the float in the given colmn matches the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowLessThanOrEqualToFloatValue",
+        "signature": "int GetDataTableRowLessThanOrEqualToFloatValue( var datatable, int column, float value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 59,
+        "upstream": "Finds and returns the first row of the datatable for which the float in the given column is less than or equal to the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowGreaterThanOrEqualToFloatValue",
+        "signature": "int GetDataTableRowGreaterThanOrEqualToFloatValue( var datatable, int column, float value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 63,
+        "upstream": "Finds and returns the first row of the datatable for which the float in the given column is greater than or equal to the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowMatchingVectorValue",
+        "signature": "int GetDataTableRowMatchingVectorValue( var datatable, int column, vector value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 67,
+        "upstream": "Finds and returns the first row of the datatable for which the vector in the given column matches the given value. -1 if none.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowMatchingStringValue",
+        "signature": "int GetDataTableRowMatchingStringValue( var datatable, int column, string value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 71,
+        "upstream": "Finds and returns the first row of the datatable for which the string in the given column matches the given value. -1 if none.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDataTableRowMatchingAssetValue",
+        "signature": "int GetDataTableRowMatchingAssetValue( car datatable, int column, asset value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/datatables.md",
+        "line": 75,
+        "upstream": "Finds and returns the first row of the dtatable for which the asset in the given column matches the given value. -1 if none.",
+        "refs": []
+      }
+    ]
+  },
+  "debug": {
+    "name": "Debug",
+    "description": "调试绘制和开发辅助接口。原版指出许多 Dev 函数已被剥离；调试绘制需启用对应的开发选项。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "DebugDrawLine",
+        "signature": "void DebugDrawLine( vector start, vector end, int r, int b, int g, bool drawThroughObject, float time)",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 14,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawCylinder",
+        "signature": "void DebugDrawCylinder( vector origin, vector angles, float radius, float height, int r, int g, int b, bool throughGeo, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 16,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawCircle",
+        "signature": "array<vector> DebugDrawCircle( vector origin, vector angles, float radius, int r, int g, int b, bool throughGeo, float time, int segments = 16 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 18,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawMark",
+        "signature": "void DebugDrawMark( vector origin, float radius, array<int> color, bool alwaysDraw, float drawTime )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 20,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawSphere",
+        "signature": "void DebugDrawSphere( vector origin, float radius, int r, int g, int b, bool throughGeo, float time, int segments = 16 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 22,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawArrow",
+        "signature": "void DrawArrow( vector origin, vector angles = <0,0,0>, float time = 5.0, float scale = 50, vector rgb = <0,0,0> )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 24,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawStar",
+        "signature": "void DrawStar( vector origin, int size, float time = 1.0, bool throughWorld = false )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 26,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawBoxSimple",
+        "signature": "void DebugDrawBoxSimple( vector origin, vector min = < -4.0, -4.0, -4.0>, vector max = <4.0, 4.0, 4.0>, int r = 255, int g = 255, int b = 100, int alpha = 255, float time = 0.2 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 28,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawBox",
+        "signature": "void DrawBox( vector org, vector mins, vector maxs, int r, int g, int b, bool throughSolid, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 31,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawCube",
+        "signature": "void DebugDrawCube( vector cubeCenter, float cubeSize, int r, int g, int b, bool throughSolid, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 33,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawBox",
+        "signature": "void DebugDrawBox( vector org, vector min, vector max, int r, int g, int b, int a, float time)",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 35,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawAngledBox",
+        "signature": "void DrawAngledBox( vector org, vector ang, vector mins, vector maxs, int r, int g, int b, bool throughSolid, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 37,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawBoxFromEye",
+        "signature": "void DrawBoxFromEye( vector org, vector mins, vector maxs, int r, int g, int b, bool throughSolid, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 39,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetBoxCorners",
+        "signature": "vector[8] GetBoxCorners( vector org, vector ang, vector mins, vector maxs )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 41,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawRotatedBox",
+        "signature": "void DebugDrawRotatedBox( vector origin, vector mins, vector maxs, vector angles, int r, int g, int b, bool throughGeo, float duration )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 43,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawCircleTillSignal",
+        "signature": "void DebugDrawCircleTillSignal( entity ent, string signalName, vector origin, float radius, int r, int g, int b )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 45,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawOriginMovement",
+        "signature": "void DebugDrawOriginMovement( entity ent, int r, int g, int b, float time = 9999.0, float trailTime = 5.0 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 47,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawSpawnpoint",
+        "signature": "void DebugDrawSpawnpoint( entity spawnpoint, int r, int g, int b, bool throughSolid, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 49,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawArrowOnTag",
+        "signature": "void DrawArrowOnTag( entity ent, string ornull tag = null, float time = 5.0, float scale = 50, vector rgb = <0,0,0> )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 51,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawArrowOnTagThread",
+        "signature": "void DrawArrowOnTagThread( entity ent, string ornull tag, float time, float scale, vector rgb = <0,0,0> )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 53,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawTag",
+        "signature": "void DrawTag( entity ent, string tag )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 55,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawOrg",
+        "signature": "void DrawOrg( entity ent )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 57,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawAttachment",
+        "signature": "void DrawAttachment( entity pod, string attachment, float time = 0.1, vector ornull color = null )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 59,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawAttachmentForever",
+        "signature": "void DrawAttachmentForever( entity pod, string attachment )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 61,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawEntityOrigin",
+        "signature": "void DrawEntityOrigin( entity ent, float time = 0.1, vector ornull color = null )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 63,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawOrigin",
+        "signature": "void DrawOrigin( vector origin, float time = 0.1, vector ornull color = null )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 65,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawTrigger",
+        "signature": "vector[16] DebugDrawTrigger( vector origin, float radius, int r, int g, int b )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 67,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawCircleOnEnt",
+        "signature": "void DebugDrawCircleOnEnt( entity ent, float radius, int r, int g, int b, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 69,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawSphereOnEnt",
+        "signature": "void DebugDrawSphereOnEnt( entity ent, float radius, int r, int g, int b, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 71,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "_DebugThreadDrawCircleOnEnt",
+        "signature": "void _DebugThreadDrawCircleOnEnt( entity ent, float radius, int r, int g, int b, float time, vector anglesDelta = Vector( 0, 0, 0 ) )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 73,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawCircleOnTag",
+        "signature": "void DebugDrawCircleOnTag( entity ent, string tag, float radius, int r, int g, int b, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 75,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawSphereOnTag",
+        "signature": "void DebugDrawSphereOnTag( entity ent, string tag, float radius, int r, int g, int b, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 77,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "_DebugThreadDrawCircleOnTag",
+        "signature": "void _DebugThreadDrawCircleOnTag( entity ent, string tag, float radius, int r, int g, int b, float time, vector anglesDelta = Vector( 0, 0, 0 ) )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 79,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawTracerOverTime",
+        "signature": "void DrawTracerOverTime( vector origin, vector dir, float time )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 81,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawWeapon",
+        "signature": "void DebugDrawWeapon( entity weapon )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 83,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Weapon",
+            "type": "entity",
+            "target": "weapon"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugDrawAngles",
+        "signature": "void DebugDrawAngles( vector position, vector angles, float duration = 9999.0 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 85,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawAnglesForMovingEnt",
+        "signature": "void DrawAnglesForMovingEnt( entity ent, float duration, string optionalTag = \"\" )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 87,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawLineFromEntToEntForTime",
+        "signature": "void DrawLineFromEntToEntForTime( entity ent1, entity ent2, float duration, int r = 255, int g = 255, int b = 0 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 89,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawLineFromVecToEntForTime",
+        "signature": "void DrawLineFromVecToEntForTime( vector vec, entity ent, float duration, int r = 255, int g = 255, int b = 0 )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 91,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DrawLineForPoints",
+        "signature": "void DrawLineForPoints( array<vector> points, vector color, float duration )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 93,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DebugScreenText",
+        "signature": "void DebugScreenText( float posX, float posY, string text )",
+        "vm": "SERVER / CLIENT",
+        "source": "respawn/native_server/debugdraw.md",
+        "line": 96,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_CommandLineHasParam",
+        "signature": "bool Dev_CommandLineHasParam( string param )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_CommandLineParmValue",
+        "signature": "string Dev_CommandLineParmValue( string param )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_CommandLineRemoveParam",
+        "signature": "void Dev_CommandLineRemoveParam( string param )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_CommandLineAddParm",
+        "signature": "void Dev_CommandLineAddParm( string param )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 15,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetModelViewerList",
+        "signature": "array<asset> GetModelViewerList()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 19,
+        "upstream": "Returns list of files in `scripts/model_view_list.txt`, which is written by reRun (respawn internal tool)",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NativeFuncTest",
+        "signature": "void NativeFuncTest( number a, bool b, number c )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 23,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetDeveloperLevel",
+        "signature": "int GetDeveloperLevel()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetBugReproNum",
+        "signature": "int GetBugReproNum()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DevLobbyIsFrozen",
+        "signature": "bool DevLobbyIsFrozen()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "TriggerBreakpoint",
+        "signature": "void TriggerBreakpoint()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 31,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpamLog",
+        "signature": "void SpamLog( string text )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 33,
+        "upstream": "Prints to the game's spam logfile (usually stored in DevNet).",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CodeWarning",
+        "signature": "void CodeWarning( string s )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PerfInitLabel",
+        "signature": "void PerfInitLabel( string s, int n )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PerfStart",
+        "signature": "void PerfStart( int n )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PerfEnd",
+        "signature": "void PerfEnd( int n)",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 45,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PerfClearAll",
+        "signature": "void PerfClearAll()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 47,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PerfReset",
+        "signature": "void PerfReset()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 49,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PerfDump",
+        "signature": "void PerfDump()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 51,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RProfStart",
+        "signature": "void RProfStart( string, int n )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 53,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RProfEnd",
+        "signature": "void RProfEnd( int n )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 55,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DevP4Checkout",
+        "signature": "void DevP4Checkout( string s )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 62,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DevP4Add",
+        "signature": "void DevP4Add( string s )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 64,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DevTextBufferWrite",
+        "signature": "void DevTextBufferWrite( string s )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 72,
+        "upstream": "Append string to a temp buffer. Dev only.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DevTextBufferClear",
+        "signature": "void DevTextBufferClear()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 76,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "DevTextBufferDumpToFile",
+        "signature": "void DevTextBufferDumpToFile( string file )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 78,
+        "upstream": "Dump temp buffer out to specified path/filename.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "LogPlayerMatchStat_KilledAPilot",
+        "signature": "void LogPlayerMatchStat_KilledAPilot( entity e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 84,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "LogPlayerMatchStat_Death",
+        "signature": "void LogPlayerMatchStat_Death( entity e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 86,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "LogPlayerMatchStat_EarnedXP",
+        "signature": "void LogPlayerMatchStat_EarnedXP( entity e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 88,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "LogPlayerMatchStat_UsedBurncard",
+        "signature": "void LogPlayerMatchStat_UsedBurncard( entity e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 90,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "LogPlayerMatchStat_HappyHourMeritsGiven",
+        "signature": "void LogPlayerMatchStat_HappyHourMeritsGiven( entity e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 92,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "LogPlayerStat_BurncardDiscard",
+        "signature": "void LogPlayerStat_BurncardDiscard( entity e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/dev.md",
+        "line": 94,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      }
+    ]
   }
 }

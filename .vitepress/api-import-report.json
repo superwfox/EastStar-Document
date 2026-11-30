@@ -47,6 +47,62 @@
     "respawn/rui.md": {
       "declarations": 10,
       "sha": "10dd8e7ef3ada3a367ac5ed6fb2a18db1e8dab5c"
+    },
+    "respawn/native_server/collision.md": {
+      "declarations": 15,
+      "sha": "635622d68e903a38f0e5076743950c460900648d"
+    },
+    "respawn/native_server/createent.md": {
+      "declarations": 39,
+      "sha": "5871d093ee1d79cfc8b032b7c9cf70da0e66032e"
+    },
+    "respawn/native_server/getent.md": {
+      "declarations": 53,
+      "sha": "01aff715630e7d3cf229a7ec7955297a33a68cd9"
+    },
+    "respawn/native_server/convars.md": {
+      "declarations": 10,
+      "sha": "9a94e7e9303fefac75e2fab32431b733fbc8310a"
+    },
+    "respawn/native_server/entityio.md": {
+      "declarations": 4,
+      "sha": "90320ba621f48f822ef1feb8c6559404e19b75b1"
+    },
+    "respawn/native_server/gamerules.md": {
+      "declarations": 22,
+      "sha": "806a58bc5355b606500531a7a455b5e2f91028da"
+    },
+    "respawn/native_server/netvar.md": {
+      "declarations": 22,
+      "sha": "7aedd41443d45eaf21361bf83335fc819210e539"
+    },
+    "respawn/native_server/damagedef.md": {
+      "declarations": 5,
+      "sha": "751dc6b2f9d072d24de83f0120a59908cfa4fc64"
+    },
+    "respawn/native_server/datatables.md": {
+      "declarations": 19,
+      "sha": "8380631d6d19b1c032a5fd602d84fedde0f23680"
+    },
+    "respawn/native_server/debugdraw.md": {
+      "declarations": 41,
+      "sha": "5aaefcc485c0c0633b7005c34ecbe4cce4bb9c27"
+    },
+    "respawn/native_server/dev.md": {
+      "declarations": 31,
+      "sha": "27661450a481a1129444c27565a265210d91ba81"
+    },
+    "respawn/native_server/hudmessages.md": {
+      "declarations": 3,
+      "sha": "4de39bcba48940b1483bf8211c142890809f680e"
+    },
+    "respawn/native_server/managedarrays.md": {
+      "declarations": 6,
+      "sha": "8bbb74a212aa0136fdd12b4621a352cbb7f3f3fb"
+    },
+    "respawn/native_server/math.md": {
+      "declarations": 15,
+      "sha": "b60fd78f60dbdf2be5df374011a2f986491cefd0"
     }
   },
   "unparsed": []
