@@ -10,7 +10,7 @@
 
 /* 深色模式 · 麦色 */
 .dark {
-  --vp-c-bg: var(--eaststar-dark-brown);
+  --vp-c-bg: #2A1A0E;
   --vp-c-brand-1: #f5deb3;
   --vp-c-brand-2: #ffe8c2;
   --vp-c-brand-3: #dfc398;
