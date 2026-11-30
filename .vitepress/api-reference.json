@@ -683,7 +683,9 @@
         "source": "respawn/entities.md",
         "line": 199,
         "upstream": "The same as `GetValueForKey`",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取实体指定键的值，与 GetValueForKey 相同。",
+        "editorial": "translated"
       },
       {
         "name": "SetValueForKey",
@@ -702,7 +704,9 @@
         "source": "respawn/entities.md",
         "line": 205,
         "upstream": "The same as `SetValueForKey`",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置实体指定键的值，与 SetValueForKey 相同。",
+        "editorial": "translated"
       },
       {
         "name": "GetVelocity",
@@ -1782,7 +1786,9 @@
         "line": 453,
         "upstream": "Returns `false` if this entity is solid",
         "compact": "bool value = ent.NotSolid()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断实体是否非实体碰撞状态；实体为 solid 时返回 false。",
+        "editorial": "translated"
       },
       {
         "name": "MoveTo",
@@ -2474,7 +2480,9 @@
         "line": 597,
         "upstream": "Remove boss player reference from this entity.",
         "compact": "ent.ClearBossPlayer()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "清除实体关联的 boss 玩家引用。",
+        "editorial": "translated"
       },
       {
         "name": "Minimap_DisplayDefault",
@@ -2501,7 +2509,9 @@
         "line": 603,
         "upstream": "Prints ent index, classname and target name of this entity to the console.",
         "compact": "ent._typeof()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将实体索引、类名及目标名称输出到控制台。",
+        "editorial": "translated"
       },
       {
         "name": "CreateStringForFunction",
@@ -2511,7 +2521,9 @@
         "source": "respawn/entities.md",
         "line": 615,
         "upstream": "this is a general purpose function that returns a string which, when executed, runs the given function on this entity.\n\nthe function must be called (or the entity deleted) at some point to avoid leaking the new slot we make in this Table.\n\ncompile with output with `compilestring`",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "生成一段可执行字符串，执行时会在该实体上调用给定函数。必须最终调用该函数或删除实体，否则新建的表槽位会泄漏；使用 compilestring 编译返回字符串。",
+        "editorial": "translated"
       },
       {
         "name": "GetSignifierName",
@@ -2551,7 +2563,9 @@
         "line": 633,
         "upstream": "Kill this client side prop.",
         "compact": "ent.clKill()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "销毁客户端侧的场景物体。",
+        "editorial": "translated"
       },
       {
         "name": "Highlight_GetNearFadeDist",
@@ -2645,7 +2659,9 @@
         "line": 655,
         "upstream": "Starts the highlight with the set configuration",
         "compact": "ent.Highlight_StartOn()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使用已设置的配置启动实体高亮。",
+        "editorial": "translated"
       },
       {
         "name": "DisableRenderWithViewModelsNoZoom",
@@ -2806,7 +2822,9 @@
         "line": 689,
         "upstream": "Hide HUD elements",
         "compact": "ent.HideHUD()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "隐藏 HUD 元素。",
+        "editorial": "translated"
       },
       {
         "name": "ShowHUD",
@@ -2817,7 +2835,9 @@
         "line": 693,
         "upstream": "Show HUD elements",
         "compact": "ent.ShowHUD()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "显示 HUD 元素。",
+        "editorial": "translated"
       },
       {
         "name": "IsHUDVisible",
@@ -2828,7 +2848,9 @@
         "line": 697,
         "upstream": "Return `true` if HUD is shown on this entity",
         "compact": "bool value = ent.IsHUDVisible()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断该实体的 HUD 是否正在显示。",
+        "editorial": "translated"
       },
       {
         "name": "AddDamageCallback",
@@ -3789,7 +3811,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "丢弃武器。原版明确说明只对 NPC 有效，不适用于玩家。",
+        "editorial": "translated"
       },
       {
         "name": "ClearDroppedWeapons",
@@ -3917,7 +3941,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从全部可用头部模型中随机选择。",
+        "editorial": "translated"
       },
       {
         "name": "RandomizeHeadByTeam",
@@ -3934,7 +3960,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从指定阵营可用的头部模型中随机选择；假定模型内 IMC 头部排在前面、Militia 头部排在后面。",
+        "editorial": "translated"
       },
       {
         "name": "CreateZipline",
@@ -3998,7 +4026,9 @@
         "line": 14,
         "upstream": "Tells the specified entity to spawn. Should only be called once per entity.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "正式生成已经创建的实体；同一实体只能调用一次。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4029,7 +4059,9 @@
         "line": 24,
         "upstream": "Create zero or more entities from templates that match the given string, and return them as an array. Wildcards allowed.\n\nAll array contents are entites but the array is not typed itself.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按名称模式匹配模板并生成零个或多个实体，支持通配符。返回未限定元素类型的数组，其中元素均为实体。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4046,7 +4078,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按名称模式匹配 point_template 并生成零个或多个实体，支持通配符，返回实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4111,7 +4145,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建未武装的无人机。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4570,7 +4606,9 @@
         "line": 141,
         "upstream": "Get array of entitites matching a name",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询指定目标名称的实体数组；属于成本较高的查询。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4581,7 +4619,9 @@
         "line": 145,
         "upstream": "Get array of entities matching a name with support for *",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使用支持 * 通配符的名称查询实体数组；成本较高。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4592,7 +4632,9 @@
         "line": 149,
         "upstream": "Get array of entities matching a class",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询指定类名的实体数组；成本较高。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4603,7 +4645,9 @@
         "line": 153,
         "upstream": "Get array of entities matching a class with support for *",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使用支持 * 通配符的类名查询实体数组；成本较高。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4614,7 +4658,9 @@
         "line": 157,
         "upstream": "Get array of entities matching a script name",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询匹配脚本名称的实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4625,7 +4671,9 @@
         "line": 161,
         "upstream": "Get array of entities matching a script name and instance",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询同时匹配脚本名称与实例的实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -4682,7 +4730,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在两个坐标点或实体之间创建绳索。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -5703,7 +5753,9 @@
           }
         ],
         "compact": "entity value = ent.GetFirstRodeoRider()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回找到的第一个骑乘攻击者；没有骑乘者时返回 null。",
+        "editorial": "translated"
       },
       {
         "name": "GetNumRodeoSlots",
@@ -5714,7 +5766,9 @@
         "line": 1806,
         "upstream": "Returns number of rodeo slots available on this entity.",
         "compact": "int value = ent.GetNumRodeoSlots()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取当前实体可用的骑乘攻击槽位数量。",
+        "editorial": "translated"
       },
       {
         "name": "GetRodeoRider",
@@ -5732,7 +5786,9 @@
           }
         ],
         "compact": "entity value = ent.GetRodeoRider()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定槽位上的骑乘者（若存在）。",
+        "editorial": "translated"
       },
       {
         "name": "PhaseShiftBegin",
@@ -5968,7 +6024,9 @@
         "line": 1858,
         "upstream": "Looks for \"headshotFX\" in an AI settings file or a player set file",
         "compact": "ent.GetSettingsHeadshotFX()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从 AI 或玩家设置文件中查找 headshotFX 爆头特效配置。",
+        "editorial": "translated"
       },
       {
         "name": "GiveOffhandWeapon",
@@ -6042,7 +6100,9 @@
         "source": "respawn/entities.md",
         "line": 1876,
         "upstream": "Sets the maximum number of rodeo slots available on this entity.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置该实体最多可容纳的骑乘槽位数。",
+        "editorial": "translated"
       },
       {
         "name": "SetRodeoRider",
@@ -6059,7 +6119,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置指定槽位的骑乘者。",
+        "editorial": "translated"
       },
       {
         "name": "SetNPCPriorityOverride_NoThreat",
@@ -6151,7 +6213,9 @@
         "line": 748,
         "upstream": "Returns the weapon description",
         "compact": "string value = ent.GetWeaponDescription()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取武器描述。",
+        "editorial": "translated"
       }
     ]
   },
@@ -9684,7 +9748,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "注册近战处决有效性检查回调，按下近战键后触发。只要有一个回调返回 false，就不会处决目标，而会执行普通近战。",
+        "editorial": "translated"
       },
       {
         "name": "SPMP_Callback_ForceAIMissPlayer",
@@ -10136,7 +10202,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断玩家能否传送至指定位置。原版开发者注释称其复制自单人模式 PlayerPosInSolid，后者未合并是为了避免修改单人模式。",
+        "editorial": "translated"
       },
       {
         "name": "PlayerSpawnpointIsValid",
@@ -10174,7 +10242,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "检查实体是否处于实心物体中。已知误判：玩家站在友方步兵内部或紧贴天花板时也会返回 true。",
+        "editorial": "translated"
       },
       {
         "name": "EntityInSpecifiedEnt",
@@ -10392,7 +10462,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 187,
         "upstream": "Returns the local player's UID, else `null`.\nAvailable on CLIENT, UI and SERVER VM.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "取得本地玩家 UID，没有时返回 null；CLIENT、UI、SERVER 均可用。",
+        "editorial": "translated"
       },
       {
         "name": "IsMultiplayer",
@@ -10584,7 +10656,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回指定阵营中所有存活玩家。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -10617,7 +10691,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回所有非泰坦形态玩家。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -10730,7 +10806,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回所有玩家，包括正在连接的玩家。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -10820,7 +10898,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "执行近战突进的圆锥追踪，返回最靠近屏幕中心的目标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -10837,7 +10917,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回位于指定圆锥范围内且玩家可见的实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -10854,7 +10936,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在玩家前方检测潜在近战目标，返回含 entity 和 position 键的表，分别代表命中实体与位置。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -10954,7 +11038,9 @@
           }
         ],
         "compact": "entity value = weapon.GetWeaponOwner()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取武器所属实体。",
+        "editorial": "translated"
       },
       {
         "name": "GetAllowHeadShots",
@@ -10965,7 +11051,9 @@
         "line": 772,
         "upstream": "Returns `true` if this weapon can deal crits",
         "compact": "bool value = weapon.GetAllowHeadShots()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断该武器能否造成暴击伤害。",
+        "editorial": "translated"
       },
       {
         "name": "GetMaxDamageFarDist",
@@ -10976,7 +11064,9 @@
         "line": 776,
         "upstream": "Returns the max damage at the maximum travel distance",
         "compact": "float value = weapon.GetMaxDamageFarDist()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取最大传播距离处的最大伤害值。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponSettingBool",
@@ -10986,7 +11076,9 @@
         "source": "respawn/entities.md",
         "line": 780,
         "upstream": "Get a weapon setting",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取指定武器设置的布尔值。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponSettingFloat",
@@ -10996,7 +11088,9 @@
         "source": "respawn/entities.md",
         "line": 784,
         "upstream": "Get a weapon setting",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取指定武器设置的浮点值。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponSettingInt",
@@ -11006,7 +11100,9 @@
         "source": "respawn/entities.md",
         "line": 788,
         "upstream": "Get a weapon setting",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取指定武器设置的整数值。",
+        "editorial": "translated"
       },
       {
         "name": "GetAttackDirection",
@@ -11051,7 +11147,9 @@
         "line": 796,
         "upstream": "Return the amount of ammo in a weapon",
         "compact": "int value = weapon.GetWeaponPrimaryAmmoCount()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取武器当前弹药数量。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponPrimaryClipCount",
@@ -11062,7 +11160,9 @@
         "line": 800,
         "upstream": "Returns the amount of clips remaining in a weapon",
         "compact": "int value = weapon.GetWeaponPrimaryClipCount()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取武器当前弹匣弹药相关计数；原文称剩余 clips，具体是弹匣内弹数还是弹匣数量需源码确认。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponPrimaryClipCountMax",
@@ -11073,7 +11173,9 @@
         "line": 804,
         "upstream": "Returns the maximum ammo in a clip of a primary weapon",
         "compact": "int value = weapon.GetWeaponPrimaryClipCountMax()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取主武器弹匣的最大弹药容量。",
+        "editorial": "translated"
       },
       {
         "name": "IsChargeWeapon",
@@ -11084,7 +11186,9 @@
         "line": 808,
         "upstream": "Returns `true` if this weapon is a charge weapon",
         "compact": "bool value = weapon.IsChargeWeapon()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断该武器是否属于蓄力武器。",
+        "editorial": "translated"
       },
       {
         "name": "SetNextAttackAllowedTime",
@@ -11094,7 +11198,9 @@
         "source": "respawn/entities.md",
         "line": 812,
         "upstream": "You need to set a game time as time.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置允许下一次攻击的时间，必须传入游戏时间值，而非现实时间戳。",
+        "editorial": "translated"
       },
       {
         "name": "SetWeaponChargeFractionForced",
@@ -11123,7 +11229,9 @@
         "line": 820,
         "upstream": "Returns the weapon class name",
         "compact": "string value = weapon.GetWeaponClassName()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取武器内部类名。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponInfoFileKeyField",
@@ -11162,7 +11270,9 @@
         "source": "respawn/entities.md",
         "line": 830,
         "upstream": "Get all mods of this weapon",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取该武器已装备的全部模组。",
+        "editorial": "translated"
       },
       {
         "name": "IsWeaponOffhand",
@@ -11173,7 +11283,9 @@
         "line": 834,
         "upstream": "Returns `true` if this weapon is equipped as a offhand weapon",
         "compact": "bool value = weapon.IsWeaponOffhand()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断该武器是否装备在副手槽位。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponChargeFraction",
@@ -11184,7 +11296,9 @@
         "line": 838,
         "upstream": "Returns the percent this weapon has been charged",
         "compact": "float value = weapon.GetWeaponChargeFraction()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取武器当前蓄力比例。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponChargeTime",
@@ -11195,7 +11309,9 @@
         "line": 842,
         "upstream": "Returns the time this weapon needs to be charged",
         "compact": "float value = weapon.GetWeaponChargeTime()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取武器蓄力所需时间。",
+        "editorial": "translated"
       },
       {
         "name": "HasMod",
@@ -11205,7 +11321,9 @@
         "source": "respawn/entities.md",
         "line": 846,
         "upstream": "Check if the array of mods for this weapon contains `mod`",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断武器模组数组是否包含指定 mod。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponCurrentEnergyCost",
@@ -11216,7 +11334,9 @@
         "line": 850,
         "upstream": "Returns the amount of energy consumed per use.",
         "compact": "int value = weapon.GetWeaponCurrentEnergyCost()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取武器每次使用所消耗的能量。",
+        "editorial": "translated"
       },
       {
         "name": "GetMeleeCanHitHumanSized",
@@ -11293,7 +11413,9 @@
         "source": "respawn/entities.md",
         "line": 868,
         "upstream": "Set the mods this weapon.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置该武器的模组列表。",
+        "editorial": "translated"
       },
       {
         "name": "EmitWeaponNpcSound",
@@ -11313,7 +11435,9 @@
         "line": 874,
         "upstream": "Returns a bitflag of damage types this weapon has.",
         "compact": "int value = weapon.GetWeaponDamageFlags()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取武器伤害类型的位标志组合。",
+        "editorial": "translated"
       },
       {
         "name": "SmartAmmo_IsEnabled",
@@ -11431,7 +11555,9 @@
         "line": 892,
         "upstream": "Returns script flags of this weapon.",
         "compact": "int value = weapon.GetScriptFlags0()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取武器的脚本标志。",
+        "editorial": "translated"
       },
       {
         "name": "ShouldPredictProjectiles",
@@ -11442,7 +11568,9 @@
         "line": 896,
         "upstream": "Returns `true` if clients should be predicting the projectiles fired from this weapon.",
         "compact": "bool value = weapon.ShouldPredictProjectiles()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断客户端是否应预测该武器发射的投射物。",
+        "editorial": "translated"
       },
       {
         "name": "GetScriptTime0",
@@ -11453,7 +11581,9 @@
         "line": 900,
         "upstream": "Returns the script time of this weapon.",
         "compact": "float value = weapon.GetScriptTime0()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取武器保存的脚本时间值。",
+        "editorial": "translated"
       },
       {
         "name": "SetScriptTime0",
@@ -11463,7 +11593,9 @@
         "source": "respawn/entities.md",
         "line": 904,
         "upstream": "`gameTime` needs to be game time. The current game time can be retrieved with `Time()`",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置武器脚本时间。gameTime 必须为游戏时间，可通过 Time() 取得当前游戏时间。",
+        "editorial": "translated"
       },
       {
         "name": "IsReloading",
@@ -11474,7 +11606,9 @@
         "line": 908,
         "upstream": "Returns `true` if this weapon is currently being reloaded.",
         "compact": "bool value = weapon.IsReloading()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断武器是否正在换弹。",
+        "editorial": "translated"
       },
       {
         "name": "SetForcedADS",
@@ -11485,7 +11619,9 @@
         "line": 912,
         "upstream": "Force the holder to ADS this weapon.",
         "compact": "weapon.SetForcedADS()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "强制武器持有者进入瞄准状态。",
+        "editorial": "translated"
       },
       {
         "name": "ClearForcedADS",
@@ -11496,7 +11632,9 @@
         "line": 916,
         "upstream": "Allow the holder to hipfire.",
         "compact": "weapon.ClearForcedADS()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "解除强制瞄准，使持有者可以腰射。",
+        "editorial": "translated"
       },
       {
         "name": "EmitWeaponSound_1p3p",
@@ -11553,7 +11691,9 @@
         "source": "respawn/entities.md",
         "line": 930,
         "upstream": "Set the ammo of a primary weapon.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置主武器弹药数量。",
+        "editorial": "translated"
       },
       {
         "name": "StopWeaponEffect",
@@ -11563,7 +11703,9 @@
         "source": "respawn/entities.md",
         "line": 934,
         "upstream": "Stops the effects.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "停止武器特效。",
+        "editorial": "translated"
       },
       {
         "name": "GetReloadMilestoneIndex",
@@ -11574,7 +11716,9 @@
         "line": 938,
         "upstream": "Reload progress. Reloading continues from there.",
         "compact": "int value = weapon.GetReloadMilestoneIndex()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取换弹进度节点索引；换弹会从该节点继续。",
+        "editorial": "translated"
       },
       {
         "name": "GetAmmoPerShot",
@@ -11585,7 +11729,9 @@
         "line": 942,
         "upstream": "Returns the amount of ammo that is being used per shot.",
         "compact": "int value = weapon.GetAmmoPerShot()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取每次射击消耗的弹药数量。",
+        "editorial": "translated"
       },
       {
         "name": "IsBurstFireInProgress",
@@ -11679,7 +11825,9 @@
         "line": 960,
         "upstream": "Allow entities to use the weapon.",
         "compact": "bool value = weapon.AllowUse()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "允许实体使用该武器。",
+        "editorial": "translated"
       },
       {
         "name": "RemoveMod",
@@ -11689,7 +11837,9 @@
         "source": "respawn/entities.md",
         "line": 964,
         "upstream": "Remove the passed mod from this weapon.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "移除武器指定模组。",
+        "editorial": "translated"
       },
       {
         "name": "SmartAmmo_GetTargets",
@@ -11731,7 +11881,9 @@
         "source": "respawn/entities.md",
         "line": 972,
         "upstream": "Play a sound on this weapon.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在武器上播放指定声音。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponChargeLevel",
@@ -11827,7 +11979,9 @@
         "line": 990,
         "upstream": "Returns `true` if this weapon is in ADS.",
         "compact": "bool value = weapon.IsWeaponInAds()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断武器是否处于瞄准状态。",
+        "editorial": "translated"
       },
       {
         "name": "ResetWeaponToDefaultEnergyCost",
@@ -11838,7 +11992,9 @@
         "line": 994,
         "upstream": "Reset the amount of energy consumed per use",
         "compact": "weapon.ResetWeaponToDefaultEnergyCost()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将每次使用的能量消耗恢复为默认值。",
+        "editorial": "translated"
       },
       {
         "name": "SetWeaponEnergyCost",
@@ -11848,7 +12004,9 @@
         "source": "respawn/entities.md",
         "line": 998,
         "upstream": "Set the amount of energy consumed per use.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置武器每次使用消耗的能量。",
+        "editorial": "translated"
       },
       {
         "name": "FireWeaponBullet",
@@ -11875,7 +12033,9 @@
             "target": "weapon"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从武器发射即时命中的射线子弹。",
+        "editorial": "translated"
       },
       {
         "name": "IsWeaponAdsButtonPressed",
@@ -11886,7 +12046,9 @@
         "line": 1006,
         "upstream": "Returns `true` while the ADS button is pressed.",
         "compact": "bool value = weapon.IsWeaponAdsButtonPressed()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断瞄准键当前是否按下。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponChargeLevelMax",
@@ -11907,7 +12069,9 @@
         "line": 1012,
         "upstream": "Returns `true` if the weapon can be fired.",
         "compact": "bool value = weapon.IsReadyToFire()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断武器是否可以开火。",
+        "editorial": "translated"
       },
       {
         "name": "SetAttackKickRollScale",
@@ -11936,7 +12100,9 @@
         "source": "respawn/entities.md",
         "line": 1020,
         "upstream": "Add a mod to this weapon",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "给武器添加指定模组。",
+        "editorial": "translated"
       },
       {
         "name": "FireWeaponBullet_Special",
@@ -11993,7 +12159,9 @@
         "line": 1030,
         "upstream": "Check if weaponType is valid: `Assert( weaponType in VALID_WEAPON_TYPES )`",
         "compact": "string value = weapon.GetSmartAmmoWeaponType()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取智能弹药武器类型；原文建议通过 VALID_WEAPON_TYPES 检查类型合法性。",
+        "editorial": "translated"
       },
       {
         "name": "GetWeaponBurstFireCount",
@@ -12090,7 +12258,9 @@
         "line": 1048,
         "upstream": "Note that fuse time of 0 means the grenade won't explode on its own, instead it depends on OnProjectileCollision() functions to be defined and explode there.",
         "compact": "float value = weapon.GetGrenadeFuseTime()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取手雷引信时长。若为零，手雷不会自行爆炸，需要在 OnProjectileCollision 等碰撞处理函数中触发。",
+        "editorial": "translated"
       },
       {
         "name": "SetWeaponPrimaryClipCountAbsolute",
@@ -12172,7 +12342,9 @@
         "line": 1068,
         "upstream": "Force this weapon to dry fire",
         "compact": "weapon.ForceDryfireEvent()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "强制触发武器空击发事件。",
+        "editorial": "translated"
       },
       {
         "name": "PlayWeaponEffectOnOwner",
@@ -12182,7 +12354,9 @@
         "source": "respawn/entities.md",
         "line": 1072,
         "upstream": "Play an effect on the weapon owner",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在武器持有者身上播放特效。",
+        "editorial": "translated"
       },
       {
         "name": "ForceReleaseFromServer",
@@ -12193,7 +12367,9 @@
         "line": 1076,
         "upstream": "Will eventually result in `Grenade_OnWeaponToss_()` or equivalent function",
         "compact": "weapon.ForceReleaseFromServer()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从服务端强制释放武器操作，最终会触发 Grenade_OnWeaponToss_ 或同类处理函数。",
+        "editorial": "translated"
       },
       {
         "name": "IsForceReleaseFromServer",
@@ -12204,7 +12380,9 @@
         "line": 1080,
         "upstream": "returns `true` if this weapon has been forced to be released",
         "compact": "bool value = weapon.IsForceReleaseFromServer()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断武器是否已被服务端强制释放。",
+        "editorial": "translated"
       },
       {
         "name": "PlayWeaponEffectReturnViewEffectHandle",
@@ -12214,7 +12392,9 @@
         "source": "respawn/entities.md",
         "line": 1088,
         "upstream": "the second asset is probably the third person effect played.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "播放武器特效并返回视角特效句柄；第二个 asset 可能是第三人称特效，原版对此不确定。",
+        "editorial": "translated"
       },
       {
         "name": "SetViewmodelAmmoModelIndex",
@@ -12224,7 +12404,9 @@
         "source": "respawn/entities.md",
         "line": 1092,
         "upstream": "`index` may be the number of rounds in the clip etc.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置第一人称武器弹药模型索引；原文推测 index 可能表示弹匣剩余弹数，尚未确认。",
+        "editorial": "translated"
       },
       {
         "name": "ClientDestroyCallback_GrenadeDestroyed",
@@ -12459,7 +12641,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取游戏世界中的武器实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12695,7 +12879,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建爆炸，造成范围伤害、推动物理对象并播放效果。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12717,7 +12903,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "依据伤害定义创建爆炸，包含范围伤害、物理反应与特效。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12739,7 +12927,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "与 Explosion_DamageDefSimple 类似，但可指定伤害数值及范围。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12761,7 +12951,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在球形范围内造成伤害，不播放可见特效或声音。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12783,7 +12975,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "根据伤害定义在球形范围内造成无声、不可见的伤害。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12805,7 +12999,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "与 RadiusDamage_DamageDefSimple 类似，但可指定伤害数值与范围。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -12971,7 +13167,9 @@
         "source": "respawn/entities.md",
         "line": 1114,
         "upstream": "Returns an array of every mod this projectile has equipped",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回投射物装备的全部模组数组。",
+        "editorial": "translated"
       },
       {
         "name": "SetProjectilTrailEffectIndex",
@@ -12981,7 +13179,9 @@
         "source": "respawn/entities.md",
         "line": 1118,
         "upstream": "Set the projectile trail by index",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "通过索引设置投射物尾迹特效。",
+        "editorial": "translated"
       },
       {
         "name": "SetProjectileLifetime",
@@ -12991,7 +13191,9 @@
         "source": "respawn/entities.md",
         "line": 1122,
         "upstream": "Set the time after which this projectile gets destroyed programmatically",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置投射物在经过多久后由程序销毁。",
+        "editorial": "translated"
       },
       {
         "name": "ProjectileGetWeaponInfoFileKeyField",
@@ -13011,7 +13213,9 @@
         "line": 1128,
         "upstream": "Only use reduced effects for this projectile",
         "compact": "ent.SetReducedEffects()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使该投射物仅使用简化特效。",
+        "editorial": "translated"
       },
       {
         "name": "GetProjectileWeaponSettingAsset",
@@ -13030,7 +13234,9 @@
         "source": "respawn/entities.md",
         "line": 1134,
         "upstream": "Tells the code that the projectile was refired from the vortex so that it uses \"projectile_vortex_vscript\"",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "告知引擎该投射物由涡旋重新发射，使其使用 projectile_vortex_vscript。",
+        "editorial": "translated"
       },
       {
         "name": "GetProjectileCreationTime",
@@ -13041,7 +13247,9 @@
         "line": 1138,
         "upstream": "Get the gametime when this projectile has been created",
         "compact": "float value = ent.GetProjectileCreationTime()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取投射物创建时的游戏时间。",
+        "editorial": "translated"
       },
       {
         "name": "ProjectileGetWeaponInfoFileKeyFieldAsset",
@@ -13157,7 +13365,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按类、阵营、距离筛选投射物。原文描述误写为 NPC，并列出 titan/pilot 筛选值；这些条件对投射物的实际语义尚需核实。",
+        "editorial": "translated"
       }
     ]
   },
@@ -13176,7 +13386,9 @@
         "line": 1168,
         "upstream": "Get the damage radius",
         "compact": "float value = ent.GetDamageRadius()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取伤害作用半径。",
+        "editorial": "translated"
       },
       {
         "name": "GetExplosionRadius",
@@ -13187,7 +13399,9 @@
         "line": 1172,
         "upstream": "Get the explosion radius",
         "compact": "float value = ent.GetExplosionRadius()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取爆炸半径。",
+        "editorial": "translated"
       },
       {
         "name": "GrenadeExplode",
@@ -13204,7 +13418,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "立即引爆该手雷。",
+        "editorial": "translated"
       },
       {
         "name": "GetThrower",
@@ -13222,7 +13438,9 @@
           }
         ],
         "compact": "entity value = ent.GetThrower()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取投掷该手雷的实体。",
+        "editorial": "translated"
       },
       {
         "name": "GrenadeHasIgnited",
@@ -13233,7 +13451,9 @@
         "line": 1184,
         "upstream": "Returns `true` if this grenade has already been ignited",
         "compact": "bool value = ent.GrenadeHasIgnited()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断手雷是否已经点燃。",
+        "editorial": "translated"
       },
       {
         "name": "GrenadeIgnite",
@@ -13297,7 +13517,9 @@
         "source": "respawn/entities.md",
         "line": 1202,
         "upstream": "Set fuse time for this grenade",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置手雷引信时长。",
+        "editorial": "translated"
       },
       {
         "name": "SetGrenadeIgnitionDuration",
@@ -13307,7 +13529,9 @@
         "source": "respawn/entities.md",
         "line": 1206,
         "upstream": "Set the ignition duration for this grenade",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置手雷点燃阶段持续时间。",
+        "editorial": "translated"
       }
     ]
   },
@@ -13326,7 +13550,9 @@
         "line": 1220,
         "upstream": "Make this missile explode now",
         "compact": "ent.MissileExplode()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "立即引爆该导弹。",
+        "editorial": "translated"
       },
       {
         "name": "InitMissileForRandomDriftFromWeaponSettings",
@@ -13410,7 +13636,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "初始化导弹螺旋飞行；若 slowAndExpand 和 consistentSpacing 同时为 true，导弹将加速飞行，而非执行通常的减速扩散行为。",
+        "editorial": "translated"
       },
       {
         "name": "SetSpeed",
@@ -13529,7 +13757,9 @@
         "line": 1688,
         "upstream": "Returns `true` if this soul is in doomed state",
         "compact": "bool value = ent.IsDoomed()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断泰坦魂是否处于濒毁状态。",
+        "editorial": "translated"
       },
       {
         "name": "GetTitanSoulNetFloat",
@@ -13556,7 +13786,9 @@
           }
         ],
         "compact": "entity value = ent.GetInvalidHealthBarEnt()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "原文称返回 CNPC_Titan 实例；其具体用途和有效性条件尚未说明。",
+        "editorial": "translated"
       },
       {
         "name": "GetTitanSoulNetInt",
@@ -13846,7 +14078,9 @@
         "line": 1912,
         "upstream": "`AIC_SMALL_TURRET`, `AIC_MARVIN`, `AIC_SPECTRE`, `AIC_STALKER_CRAWLING`, `AIC_FRAG_DRONE`, `AIC_HUMAN`",
         "compact": "int value = ent.GetAIClass()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取 AI 类别标识，可对应 AIC_SMALL_TURRET、AIC_MARVIN、AIC_SPECTRE、AIC_STALKER_CRAWLING、AIC_FRAG_DRONE、AIC_HUMAN 等常量。",
+        "editorial": "translated"
       },
       {
         "name": "GetBodyType",
@@ -13893,7 +14127,9 @@
         "line": 1922,
         "upstream": "get the current flying speed of the npc.",
         "compact": "float value = ent.AISetting_MaxFlyingSpeed()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取 NPC 当前飞行速度设置。",
+        "editorial": "translated"
       },
       {
         "name": "AISetting_LeechAnimSet",
@@ -13948,7 +14184,9 @@
         "source": "respawn/entities.md",
         "line": 1938,
         "upstream": "Possible behaviours: `Follow`, `Assault`",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "禁用指定 NPC 行为，原文举例 Follow 和 Assault。",
+        "editorial": "translated"
       },
       {
         "name": "SetThinkEveryFrame",
@@ -13974,7 +14212,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "清除 NPC 当前敌人引用。",
+        "editorial": "translated"
       },
       {
         "name": "SetEnemy",
@@ -13991,7 +14231,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "指定该 NPC 要攻击的敌人。",
+        "editorial": "translated"
       },
       {
         "name": "Anim_ScriptedPlay",
@@ -14031,7 +14273,9 @@
         "line": 1958,
         "upstream": "Max pilot engagement distance",
         "compact": "float value = ent.GetMaxEnemyDist()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取与铁驭交战的最大距离。",
+        "editorial": "translated"
       },
       {
         "name": "GetMaxEnemyDistHeavyArmor",
@@ -14042,7 +14286,9 @@
         "line": 1962,
         "upstream": "Max titan engagement distance",
         "compact": "float value = ent.GetMaxEnemyDistHeavyArmor()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取与泰坦交战的最大距离。",
+        "editorial": "translated"
       },
       {
         "name": "GetMaxTurretYaw",
@@ -14105,7 +14351,9 @@
         "source": "respawn/entities.md",
         "line": 1976,
         "upstream": "Sets if a capability is available to the player",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置指定能力是否可用；原文称 player，实际适用对象以 NPC 签名为准。",
+        "editorial": "translated"
       },
       {
         "name": "Anim_ScriptedPlayActivityByName",
@@ -14148,7 +14396,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断 NPC 能否看见指定实体。",
+        "editorial": "translated"
       },
       {
         "name": "IsCrouching",
@@ -14230,7 +14480,9 @@
         "line": 2000,
         "upstream": "Freezes all animations and movement of this entity.",
         "compact": "ent.Freeze()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "冻结该实体全部动画和移动。",
+        "editorial": "translated"
       },
       {
         "name": "Unfreeze",
@@ -14241,7 +14493,9 @@
         "line": 2004,
         "upstream": "unfreezes all animations and movement of this entity.",
         "compact": "ent.Unfreeze()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "恢复该实体动画和移动。",
+        "editorial": "translated"
       },
       {
         "name": "HasXRaySupport",
@@ -14252,7 +14506,9 @@
         "line": 2008,
         "upstream": "Returns if `this.supportsXRay` not null.",
         "compact": "bool value = ent.HasXRaySupport()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "检查 this.supportsXRay 是否不为 null。",
+        "editorial": "translated"
       },
       {
         "name": "ForceCombat",
@@ -14263,7 +14519,9 @@
         "line": 2012,
         "upstream": "Force into combat state by updating NPC's memory of the player.",
         "compact": "ent.ForceCombat()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "通过更新 NPC 对玩家的记忆强制其进入战斗状态。",
+        "editorial": "translated"
       },
       {
         "name": "InCombat",
@@ -14274,7 +14532,9 @@
         "line": 2016,
         "upstream": "Returns true if NPC is in combat.",
         "compact": "bool value = ent.InCombat()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断 NPC 是否处于战斗状态。",
+        "editorial": "translated"
       },
       {
         "name": "AddCallback_OnNPCKilled",
@@ -14580,7 +14840,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按类、阵营和最大距离筛选 NPC；阵营 -1 表示不限，类可用 any、titan 或 pilot，距离 -1 表示不限。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14597,7 +14859,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按类、阵营、子类数组和距离筛选 NPC；阵营、距离 -1 表示不限，类 any 表示不限。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14614,7 +14878,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询指定类的 NPC 数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14631,7 +14897,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询同时匹配类和子类的 NPC 数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14690,7 +14958,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "控制 NPC 是否能够穿过指定实体。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14871,7 +15141,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回最靠近指定位置的导航节点索引。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14888,7 +15160,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回指定楔形区域内选出的导航节点索引；具体选择规则原文未说明。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14976,7 +15250,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将目标点约束到指定 AI 可用的导航网格，使用该 AI 的碰撞体积作为测试范围。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -14998,7 +15274,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将目标点约束到 AI 导航网格，指定搜索范围；范围越大可选位置越多，但结果可能远离原点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15015,7 +15293,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按给定碰撞体积将目标点约束到导航网格。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15032,7 +15312,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按碰撞体积及指定搜索范围约束导航网格位置；范围过大可能使结果远离原点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15049,7 +15331,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "沿导航网格图获取附近的地面位置。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15066,7 +15350,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在指定地点周围 minDist 至 maxDist 范围内随机获取 n 个地面位置，原文规定 n 小于 64。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15083,7 +15369,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在指定距离范围内获取最多 n 个地面位置，取随机导航多边形的中心。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15105,7 +15393,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断 NPC 能否沿导航图到达指定位置。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15169,7 +15459,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取场景演出节点，按接近玩家平均位置的程度排序，并带一定随机性。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15186,7 +15478,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取场景演出节点，按接近据点的程度排序，并带一定随机性。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15203,7 +15497,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取场景演出节点，按接近指定位置的程度排序，并带一定随机性。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15220,7 +15516,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 AI 必要时应避开的危险区域，危险区域的寿命与实体绑定。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15242,7 +15540,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建原点固定的 AI 危险区域，其余用途同 AI_CreateDangerousArea。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15259,7 +15559,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "依据伤害定义创建 AI 危险区域。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15306,7 +15608,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询匹配类名的生成器实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -15323,7 +15627,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询匹配脚本名的生成器实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -16160,7 +16466,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "通知引擎骑乘攻击者已完成攀爬动画，可以开始射击；属于动画流程通知，不应误用为普通事件注册。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -16310,7 +16618,9 @@
         "source": "respawn/entities.md",
         "line": 2062,
         "upstream": "Set to `false` to not attack enemies.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "控制无人机攻击模式；设为 false 时不攻击敌人。",
+        "editorial": "translated"
       }
     ]
   },
@@ -16381,7 +16691,9 @@
         "line": 2212,
         "upstream": "Dissolve this decoy. You might want to clear decoy fx with `CleanupFXAndSoundsForDecoy( entity decoy )` afterwards.",
         "compact": "ent.Decoy_Dissolve()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使诱饵消散；随后可能需要用 CleanupFXAndSoundsForDecoy 清除相关特效及声音。",
+        "editorial": "translated"
       },
       {
         "name": "SetTimeout",
@@ -16391,7 +16703,9 @@
         "source": "respawn/entities.md",
         "line": 2216,
         "upstream": "Set the time after which the decoy gets automatically dissolved.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置诱饵自动消散前的等待时间。",
+        "editorial": "translated"
       },
       {
         "name": "SetDecoyRandomPulseRateMax",
@@ -16410,7 +16724,9 @@
         "source": "respawn/entities.md",
         "line": 2222,
         "upstream": "Sets if friendly fire is enabled for this decoy.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "控制是否允许对该诱饵造成友军伤害。",
+        "editorial": "translated"
       },
       {
         "name": "SetKillOnCollision",
@@ -16420,7 +16736,9 @@
         "source": "respawn/entities.md",
         "line": 2226,
         "upstream": "Sets if this decoy gets killed when colliding with props or geometry.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "控制诱饵碰到场景物体或几何体时是否被销毁。",
+        "editorial": "translated"
       }
     ]
   },
@@ -16572,7 +16890,9 @@
         "line": 2252,
         "upstream": "Returns the total time of time spent in this cockpit.\n\nCockpit booting takes 1.3 seconds, so anything less than 1.3 seconds is still playing the booting animation. You can use `TitanCockpit_IsBooting( entity cockpit )` to determine this state.",
         "compact": "float value = ent.GetTimeInCockpit()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取在驾驶舱内经过的总时间。启动动画需要 1.3 秒，低于该值仍在启动；也可以使用 TitanCockpit_IsBooting 检查。",
+        "editorial": "translated"
       },
       {
         "name": "SetOpenViewmodelOffset",
@@ -17833,8 +18153,8 @@
             "target": "damageinfo"
           }
         ],
-        "description": "按名称推断判断重甲伤害是否要求暴击；原版仅明确 SERVER 可用，具体判定待核实。",
-        "editorial": "inferred",
+        "description": "判断重甲伤害是否要求暴击，具体规则待核实；原版明确仅 SERVER 可用。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -17852,8 +18172,8 @@
             "target": "damageinfo"
           }
         ],
-        "description": "按名称推断判断伤害记录是否涉及暴击武器；原版仅明确 SERVER 可用，具体规则待核实。",
-        "editorial": "inferred",
+        "description": "判断伤害记录是否涉及暴击武器，具体规则待核实；原版明确仅 SERVER 可用。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -17864,8 +18184,8 @@
         "source": "respawn/native_server/damageinfo.md",
         "line": 157,
         "upstream": "!!! note\n\n  SERVER only",
-        "description": "按名称推断用于计算实体对应的暴击倍率；原文参数缺类型，具体规则待核实。",
-        "editorial": "inferred",
+        "description": "计算暴击倍率相关值，具体参数和规则待核实；原版明确仅 SERVER 可用。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -18561,8 +18881,8 @@
             "target": "entity"
           }
         ],
-        "description": "按名称推断取得最近一次助攻相关的玩家、来源及时间信息；选择规则待核实。",
-        "editorial": "inferred",
+        "description": "查询最近助攻玩家相关信息；原文只有空白注释，选择条件尚未确认。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
