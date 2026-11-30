@@ -5,7 +5,7 @@ title: API Reference
 
 按对象查阅脚本接口。事件、对象方法和全局函数分区，继承方法自动展开。
 
-> 基于 Northstar 官方文档，尚未逐项进行 EastStar 游戏内验证。未标明 VM 不表示在所有环境可用；Native Server 分类不代表仅限 SERVER。原文无解释的接口仅列签名，部分说明保留英文。
+> 基于 Northstar 官方文档，尚未逐项进行 EastStar 游戏内验证。未标明 VM 不表示在所有环境可用；Native Server 分类不代表仅限 SERVER。原文无解释的接口仅列签名，部分说明保留英文。类型关联是文档导航提示，不替代真实运行时类型判断。
 
 ## 对象
 
@@ -121,3 +121,8 @@ title: API Reference
 - [respawn/hud_menus.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/hud_menus.md)
 - [respawn/hud_script.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/hud_script.md)
 - [respawn/topology.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/topology.md)
+- [respawn/titan.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/titan.md)
+- [respawn/hud_element_notation.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/hud_element_notation.md)
+- [northstar/dependencyconstants.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/dependencyconstants.md)
+
+RUI 资源的参数数据不是脚本函数声明，原版完整清单另见 [RUI Arguments Dump](https://docs.northstar.tf/Modding/reference/respawn/rui_args/)。

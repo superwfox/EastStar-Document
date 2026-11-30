@@ -7337,7 +7337,7 @@
         "name": "AddCallback_OnPlayerKilled",
         "kind": "event",
         "signature": "void AddCallback_OnPlayerKilled( void functionref( entity victim, entity attacker, var damageInfo ) callbackFunc )",
-        "vm": "未注明",
+        "vm": "SERVER（原版回调）",
         "source": "respawn/callbacks.md",
         "line": 27,
         "description": "注册玩家死亡回调，回调提供死亡玩家、攻击者和伤害记录。死亡通知不等于伤害结算前的修改入口。",
@@ -7345,7 +7345,7 @@
           {
             "label": "victim",
             "type": "entity",
-            "target": "entity"
+            "target": "player"
           },
           {
             "label": "attacker",
@@ -13974,7 +13974,7 @@
   },
   "titan": {
     "name": "Titan",
-    "description": "原生实体类：`CNPC_Titan`。脚本使用 `entity` 类型。",
+    "description": "原生实体类：`CNPC_Titan`。脚本使用 `entity` 类型。 泰坦魂对象的获取取决于玩家是否正在驾驶泰坦，另见 [TitanSoul](/development/titansoul.md)。",
     "native": "CNPC_Titan",
     "parent": "npc",
     "entries": [
@@ -14789,6 +14789,66 @@
             "target": "entity"
           }
         ]
+      },
+      {
+        "kind": "method",
+        "name": "GetTitanSoulNetFloat",
+        "signature": "float GetTitanSoulNetFloat( string )",
+        "vm": "未注明",
+        "source": "respawn/titan.md",
+        "line": 17,
+        "description": "原版 Titan 专页所列签名，可能不完整；待运行验证。",
+        "refs": []
+      },
+      {
+        "kind": "method",
+        "name": "HasSoul",
+        "signature": "bool HasSoul()",
+        "vm": "未注明",
+        "source": "respawn/titan.md",
+        "line": 23,
+        "description": "原版 Titan 专页所列签名，可能不完整；待运行验证。",
+        "refs": []
+      },
+      {
+        "kind": "method",
+        "name": "IsArcTitan",
+        "signature": "bool IsArcTitan()",
+        "vm": "未注明",
+        "source": "respawn/titan.md",
+        "line": 25,
+        "description": "原版 Titan 专页所列签名，可能不完整；待运行验证。",
+        "refs": []
+      },
+      {
+        "kind": "method",
+        "name": "IsDoomed",
+        "signature": "bool IsDoomed()",
+        "vm": "未注明",
+        "source": "respawn/titan.md",
+        "line": 27,
+        "description": "原版 Titan 专页所列签名，可能不完整；待运行验证。",
+        "refs": []
+      },
+      {
+        "kind": "method",
+        "name": "IsPetTitan",
+        "signature": "bool IsPetTitan()",
+        "vm": "未注明",
+        "source": "respawn/titan.md",
+        "line": 29,
+        "description": "原版 Titan 专页所列签名，可能不完整；待运行验证。",
+        "refs": []
+      },
+      {
+        "kind": "method",
+        "name": "IsTitanNPC",
+        "signature": "bool IsTitanNPC()",
+        "vm": "未注明",
+        "source": "respawn/titan.md",
+        "line": 33,
+        "description": "原版 Titan 专页所列签名，可能不完整；待运行验证。",
+        "refs": []
       }
     ]
   },
@@ -16494,6 +16554,94 @@
             "signature": "DF_NO_HITBEEP = 32"
           }
         ]
+      },
+      {
+        "kind": "enum",
+        "name": "damageTypes",
+        "signature": "global enum damageTypes",
+        "source": "respawn/native_server/damageinfo.md",
+        "fields": [
+          {
+            "signature": "gibs = (DF_GIB)",
+            "upstream": ""
+          },
+          {
+            "signature": "largeCaliberExp  = (DF_BULLET | DF_GIB | DF_EXPLOSION)",
+            "upstream": ""
+          },
+          {
+            "signature": "gibBullet = (DF_BULLET | DF_GIB)",
+            "upstream": ""
+          },
+          {
+            "signature": "instant = (DF_INSTANT)",
+            "upstream": ""
+          },
+          {
+            "signature": "dissolve = (DF_DISSOLVE)",
+            "upstream": ""
+          },
+          {
+            "signature": "projectileImpact = (DF_GIB)",
+            "upstream": ""
+          },
+          {
+            "signature": "pinkMist = (DF_GIB)",
+            "upstream": "If updated from DF_GIB, change the DF_GIB in Arc Cannon to match."
+          },
+          {
+            "signature": "ragdoll = (DF_RAGDOLL)",
+            "upstream": ""
+          },
+          {
+            "signature": "titanStepCrush = (DF_TITAN_STEP)",
+            "upstream": ""
+          },
+          {
+            "signature": "arcCannon = (DF_DISSOLVE | DF_GIB | DF_ELECTRICAL )",
+            "upstream": ""
+          },
+          {
+            "signature": "electric = (DF_ELECTRICAL)",
+            "upstream": "Only increases Vortex Shield decay for bullet weapons atm."
+          },
+          {
+            "signature": "explosive = (DF_RAGDOLL | DF_EXPLOSION )",
+            "upstream": ""
+          },
+          {
+            "signature": "bullet = (DF_BULLET)",
+            "upstream": ""
+          },
+          {
+            "signature": "largeCaliber = (DF_BULLET | DF_KNOCK_BACK)",
+            "upstream": ""
+          },
+          {
+            "signature": "shotgun = (DF_BULLET | DF_GIB | DF_SHOTGUN )",
+            "upstream": ""
+          },
+          {
+            "signature": "titanMelee = (DF_MELEE | DF_RAGDOLL)",
+            "upstream": ""
+          },
+          {
+            "signature": "titanBerserkerMelee = (DF_MELEE | DF_RAGDOLL)",
+            "upstream": ""
+          },
+          {
+            "signature": "titanEjectExplosion = (DF_GIB | DF_EXPLOSION)",
+            "upstream": ""
+          },
+          {
+            "signature": "dissolveForce = (DF_DISSOLVE | DF_KNOCK_BACK | DF_EXPLOSION)",
+            "upstream": ""
+          },
+          {
+            "signature": "rodeoBatteryRemoval = (DF_RODEO | DF_EXPLOSION | DF_STOPS_TITAN_REGEN )",
+            "upstream": ""
+          }
+        ]
       }
     ]
   },
@@ -16912,7 +17060,7 @@
   },
   "game": {
     "name": "Game",
-    "description": "游戏状态、规则及事件。",
+    "description": "游戏状态、规则及事件。 编译条件 `SERVER`、`CLIENT`、`UI`、`MP`、`SP`、`DEV` 可通过 `#if` 等指令组合；依赖常量由 mod.json 的 Dependencies 声明。",
     "entries": [
       {
         "name": "RunHeldCallbackAfterTimePasses",
@@ -19606,6 +19754,242 @@
             "target": "player"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "RuiCreate",
+        "signature": "rui = RuiCreate( $\"ui/assetname.rpak\", topology, drawGroup, sortKey )",
+        "vm": "未注明",
+        "source": "respawn/rui.md",
+        "line": 7,
+        "description": "原文仅提供调用示例，完整类型签名未注明。",
+        "refs": [
+          {
+            "label": "topology",
+            "type": "var",
+            "target": "topology"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RuiDestroy",
+        "signature": "RuiDestroy( rui )",
+        "vm": "未注明",
+        "source": "respawn/rui.md",
+        "line": 20,
+        "description": "原文仅提供调用示例，完整类型签名未注明。",
+        "refs": []
+      }
+    ],
+    "types": [
+      {
+        "kind": "constants",
+        "name": "RUI Draw Groups",
+        "signature": "RUI Draw Groups",
+        "source": "respawn/rui.md",
+        "fields": [
+          {
+            "signature": "RUI_DRAW_WORLD",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_DRAW_HUD",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_DRAW_COCKPIT",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_DRAW_NONE",
+            "upstream": ""
+          }
+        ]
+      },
+      {
+        "kind": "constants",
+        "name": "RUI Trackers",
+        "signature": "RUI Trackers",
+        "source": "respawn/rui.md",
+        "fields": [
+          {
+            "signature": "RUI_TRACK_ABSORIGIN_FOLLOW",
+            "upstream": "Create at absorigin, and update to follow the entity"
+          },
+          {
+            "signature": "RUI_TRACK_POINT_FOLLOW",
+            "upstream": "Create on attachment point, and update to follow the entity"
+          },
+          {
+            "signature": "RUI_TRACK_OVERHEAD_FOLLOW",
+            "upstream": "Create at the top of the entity's bbox"
+          },
+          {
+            "signature": "RUI_TRACK_EYEANGLES_FOLLOW",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_HEALTH",
+            "upstream": "Health as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_FRIENDLINESS",
+            "upstream": "0 if ent is enemy, 1 if it's friendly"
+          },
+          {
+            "signature": "RUI_TRACK_PLAYER_SUIT_POWER",
+            "upstream": "Player's suit power from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_PLAYER_GRAPPLE_POWER",
+            "upstream": "Player's grapple power from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_PLAYER_SHARED_ENERGY",
+            "upstream": "Players shared energy value"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_CHARGE_FRACTION",
+            "upstream": "Weapon charge as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_SMART_AMMO_LOCK_FRACTION",
+            "upstream": "Smart ammo weapon lock fraction from 0 to N"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_READY_TO_FIRE_FRACTION",
+            "upstream": "Weapon cooldown as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_RELOAD_FRACTION",
+            "upstream": "Weapon reloading as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_DRYFIRE_FRACTION",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_CLIP_AMMO_FRACTION",
+            "upstream": "Weapon clip ammo as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_REMAINING_AMMO_FRACTION",
+            "upstream": "Weapon remaining ammo as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_CLIP_AMMO_MAX",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_STOCKPILE_AMMO_MAX",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_LIFETIME_SHOTS",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_AMMO_REGEN_RATE",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_BOOST_METER_FRACTION",
+            "upstream": "Player boost meter as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_GLIDE_METER_FRACTION",
+            "upstream": "Player glide meter as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_SHIELD_FRACTION",
+            "upstream": "Shield health as fraction from 0 to 1"
+          },
+          {
+            "signature": "RUI_TRACK_STATUS_EFFECT_SEVERITY",
+            "upstream": "Status effect severity as fraction from 0 to 1; attachmentIndex used as status effect index"
+          },
+          {
+            "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR",
+            "upstream": "Value of a script network variable (use GetNetworkedVariableIndex())"
+          },
+          {
+            "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_GLOBAL",
+            "upstream": "Value of a script network variable without an entity (use GetNetworkedVariableIndex())"
+          },
+          {
+            "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_LOCAL_VIEW_PLAYER",
+            "upstream": "Value of a script network variable on the local view player (changes automatically during kill replay) (use GetNetworkedVariableIndex())"
+          },
+          {
+            "signature": "RUI_TRACK_FRIENDLY_TEAM_SCORE",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_FRIENDLY_TEAM_ROUND_SCORE",
+            "upstream": "The value of score2 for friendlies"
+          },
+          {
+            "signature": "RUI_TRACK_ENEMY_TEAM_SCORE",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_ENEMY_TEAM_ROUND_SCORE",
+            "upstream": "The value of score2 for enemies"
+          },
+          {
+            "signature": "RUI_TRACK_MINIMAP_SCALE",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_SOUND_METER",
+            "upstream": "Sound meter as fraction from 0 to 1."
+          },
+          {
+            "signature": "RUI_TRACK_MINIMAP_FLAGS",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_MINIMAP_CUSTOM_STATE",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_TEAM_RELATION_VIEWPLAYER",
+            "upstream": "ENEMY: -1, NEUTRAL: 0, FRIENDLY: 1"
+          },
+          {
+            "signature": "RUI_TRACK_TEAM_RELATION_CLIENTPLAYER",
+            "upstream": "ENEMY: -1, NEUTRAL: 0, FRIENDLY: 1"
+          },
+          {
+            "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_INT",
+            "upstream": "Value of a script network variable (use GetNetworkedVariableIndex())"
+          },
+          {
+            "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_GLOBAL_INT",
+            "upstream": "Value of a script network variable without an entity (use GetNetworkedVariableIndex())"
+          },
+          {
+            "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_LOCAL_VIEW_PLAYER_INT",
+            "upstream": "Value of a script network variable on the local view player (changes automatically during kill replay) (use GetNetworkedVariableIndex())"
+          },
+          {
+            "signature": "RUI_TRACK_LAST_FIRED_TIME",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_MINIMAP_THREAT_SECTOR",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_MENU_ICON",
+            "upstream": ""
+          },
+          {
+            "signature": "RUI_TRACK_WEAPON_HUD_ICON",
+            "upstream": ""
+          }
+        ]
       }
     ]
   },
@@ -19617,9 +20001,16 @@
         "name": "AddCallback_OnRegisteringCustomNetworkVars",
         "kind": "event",
         "signature": "void AddCallback_OnRegisteringCustomNetworkVars( void functionref() callback )",
-        "vm": "未注明",
+        "vm": "SERVER（原版分类）",
         "source": "northstar/callbacks.md",
-        "line": 48
+        "line": 48,
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/netvar.md",
+            "line": 47
+          }
+        ],
+        "upstream": "  !!! note\n\n      This function is not native. It's defined in [Northstar.CustomServers](https://github.com/R2Northstar/NorthstarMods/blob/main/Northstar.CustomServers/mod/scripts/vscripts/sh_remote_functions_mp_custom.gnut)\n\nRegisters a callback when Remote functions are being registered.\n\nTo register custom remote functions you are **required** to use this callback because functions can only be registered once.\n\n```squirrel"
       },
       {
         "kind": "function",
@@ -19770,16 +20161,6 @@
         "source": "respawn/native_server/netvar.md",
         "line": 43,
         "upstream": "Finish registration of remote functions.",
-        "refs": []
-      },
-      {
-        "kind": "function",
-        "name": "AddCallback_OnRegisteringCustomNetworkVars",
-        "signature": "void AddCallback_OnRegisteringCustomNetworkVars( void functionref() callback )",
-        "vm": "SERVER（原版分类）",
-        "source": "respawn/native_server/netvar.md",
-        "line": 47,
-        "upstream": "  !!! note\n\n      This function is not native. It's defined in [Northstar.CustomServers](https://github.com/R2Northstar/NorthstarMods/blob/main/Northstar.CustomServers/mod/scripts/vscripts/sh_remote_functions_mp_custom.gnut)\n\nRegisters a callback when Remote functions are being registered.\n\nTo register custom remote functions you are **required** to use this callback because functions can only be registered once.\n\n```squirrel",
         "refs": []
       },
       {
@@ -26250,6 +26631,629 @@
         "source": "respawn/hud_script.md",
         "line": 383,
         "refs": []
+      },
+      {
+        "kind": "event",
+        "name": "UICodeCallback_ActivateMenus",
+        "signature": "UICodeCallback_ActivateMenus",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 53,
+        "description": "原文只列出了名称，未给出完整签名。",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetXOverTime",
+        "signature": "void Hud_SetXOverTime( var elem, int x, float transitionTime, int interpolation_mode = 0 )",
+        "rawSignature": "!!! cpp-function \"void Hud_SetXOverTime( var elem, int x, float transitionTime, int interpolation_mode \"= 0 )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 93,
+        "description": "原文引号或分隔符错误已整理；参数语义待验证。",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetYOverTime",
+        "signature": "void Hud_SetYOverTime( var elem, int y, float transitionTime, int interpolation_mode = 0 )",
+        "rawSignature": "!!! cpp-function \"void Hud_SetYOverTime( var elem, int y, float transitionTime, int interpolation_mode \"= 0 )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 111,
+        "description": "原文引号或分隔符错误已整理；参数语义待验证。",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_MoveOverTime",
+        "signature": "void Hud_MoveOverTime( var elem, int x, int y, float transitionTime, int interpolation_mode = 0 )",
+        "rawSignature": "!!! cpp-function \"void Hud_MoveOverTime( var elem, int x, int y, float transitionTime, int \"interpolation_mode = 0 )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 115,
+        "description": "原文引号或分隔符错误已整理；参数语义待验证。",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_ColorOverTime",
+        "signature": "void Hud_ColorOverTime( var elem, int r, int g, int b, int alpha, float time, int accel )",
+        "rawSignature": "!!! cpp-function \"void Hud_ColorOverTime( var elem, int r, int g, int b, int alpha, float time, int \"accel )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 151,
+        "description": "原文引号或分隔符错误已整理；参数语义待验证。",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_ColorOverTime",
+        "signature": "void Hud_ColorOverTime( var elem, int r, int g, int b, int alpha, float time, int accel )",
+        "rawSignature": "!!! cpp-function \"void Hud_ColorOverTimeDelayed( var elem, int r, int g, int b, int alpha, float \"time, ,float delay, int accel )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 155,
+        "description": "原文引号或分隔符错误已整理；参数语义待验证。",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_ScaleOverTime",
+        "signature": "void Hud_ScaleOverTime( var elem, float width_factor, float height_factor, float time, int interpolation_mode )",
+        "rawSignature": "!!! cpp-function \"void Hud_ScaleOverTime( var elem, float width_factor, float height_factor, float \"time, int interpolation_mode )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 215,
+        "description": "原文引号或分隔符错误已整理；参数语义待验证。",
+        "refs": []
+      }
+    ],
+    "types": [
+      {
+        "kind": "properties",
+        "name": "HUD Element Properties",
+        "signature": "VDF / KeyValues",
+        "source": "respawn/hud_element_notation.md",
+        "upstream": "这些是 HUD 资源文件的属性，不是 Squirrel 函数。",
+        "fields": [
+          {
+            "signature": "(ElementName)",
+            "upstream": "This isn't a regular property and comes **before** the opening bracket\n\n    Unique string identifier used in scripts to look up an element. Every element is required to have a name."
+          },
+          {
+            "signature": "ControlName",
+            "upstream": "Controls what type of Component the element is and what parameters have an effect. Every element is required to have control name."
+          },
+          {
+            "signature": "InheritProperties",
+            "upstream": ""
+          },
+          {
+            "signature": "controlSettingsFile",
+            "upstream": "Load a `.res` file. All elements in the settings file are instantiated and set as children of the element.\n\n    `Hud_GetChild` only works if the parent element is (has the `ControlName`) a **CNestedPanel**!"
+          },
+          {
+            "signature": "classname",
+            "upstream": "Classname used for identifying groups of elements"
+          },
+          {
+            "signature": "scriptID",
+            "upstream": "Set an unique integer id for this element that's retrievable in script."
+          },
+          {
+            "signature": "xpos",
+            "upstream": "Set the base x position relative to the element's sibling position.\n\n    inverted when attached to the left corner or smth"
+          },
+          {
+            "signature": "ypos",
+            "upstream": "Set the base y position relative to the element's sibling position.\n\n    inverted when attached to the top corner or smth"
+          },
+          {
+            "signature": "zpos",
+            "upstream": "The layer this element sits in. Elements with a higher z will be prioritized to be selected / focused. They are also drawn on top of elements with a lower z position."
+          },
+          {
+            "signature": "wide",
+            "upstream": "Set the base width of this element."
+          },
+          {
+            "signature": "tall",
+            "upstream": "Set the base height of this element."
+          },
+          {
+            "signature": "scale",
+            "upstream": "Float that scales the element."
+          },
+          {
+            "signature": "labelText",
+            "upstream": "Set the label text of this element, if it is a Label."
+          },
+          {
+            "signature": "textAlignment",
+            "upstream": "Controls the element boundary point the element's text gets aligned with. `east` -> Left, `north` -> Top, `west` -> Right, `south` Bottom.\n\n    You can also combine the directions like this: `north-west`."
+          },
+          {
+            "signature": "allcaps",
+            "upstream": "Controls if the text of this element is rendered in all caps. Defaults to 0."
+          },
+          {
+            "signature": "font",
+            "upstream": "Set the text font of this element."
+          },
+          {
+            "signature": "textinsetx",
+            "upstream": ""
+          },
+          {
+            "signature": "textinsety",
+            "upstream": ""
+          },
+          {
+            "signature": "dulltext",
+            "upstream": ""
+          },
+          {
+            "signature": "brighttext",
+            "upstream": ""
+          },
+          {
+            "signature": "textalign",
+            "upstream": ""
+          },
+          {
+            "signature": "NoWrap",
+            "upstream": "don't wrape text"
+          },
+          {
+            "signature": "wrap",
+            "upstream": "wrap text from east"
+          },
+          {
+            "signature": "centerwrap",
+            "upstream": "wrap text from center"
+          },
+          {
+            "signature": "keyboardTitle",
+            "upstream": ""
+          },
+          {
+            "signature": "keyboardDescription",
+            "upstream": ""
+          },
+          {
+            "signature": "selectedFont",
+            "upstream": ""
+          },
+          {
+            "signature": "text",
+            "upstream": ""
+          },
+          {
+            "signature": "multiline",
+            "upstream": "Set if the text input supports multiline input."
+          },
+          {
+            "signature": "use_proportional_insets",
+            "upstream": ""
+          },
+          {
+            "signature": "pin_to_sibling",
+            "upstream": "Controls the sibling this element will be pinned to. Takes an element's name as a parameter."
+          },
+          {
+            "signature": "pin_corner_to_sibling",
+            "upstream": "Sets which corner of this element is pinned to the sibling."
+          },
+          {
+            "signature": "pin_to_sibling_corner",
+            "upstream": "Set to which corner of the sibling this element is pinned to."
+          },
+          {
+            "signature": "pinCorner",
+            "upstream": ""
+          },
+          {
+            "signature": "rui",
+            "upstream": ""
+          },
+          {
+            "signature": "image",
+            "upstream": "vgui asset to render"
+          },
+          {
+            "signature": "scaleImage",
+            "upstream": ""
+          },
+          {
+            "signature": "fg_image",
+            "upstream": ""
+          },
+          {
+            "signature": "drawColor",
+            "upstream": "apply this color on top. Format is \"r g b a\"."
+          },
+          {
+            "signature": "fillcolor",
+            "upstream": "Fill transparent pixels with this color. Format is \"r g b a\""
+          },
+          {
+            "signature": "navUp",
+            "upstream": ""
+          },
+          {
+            "signature": "navDown",
+            "upstream": ""
+          },
+          {
+            "signature": "navLeft",
+            "upstream": ""
+          },
+          {
+            "signature": "navRight",
+            "upstream": ""
+          },
+          {
+            "signature": "stepSize",
+            "upstream": ""
+          },
+          {
+            "signature": "isValueClampedToStepSize",
+            "upstream": ""
+          },
+          {
+            "signature": "visible",
+            "upstream": "Controls if this element is rendered. Defaults to 1."
+          },
+          {
+            "signature": "enable",
+            "upstream": "Controls if this element starts enabled. Defaults to 1."
+          },
+          {
+            "signature": "auto_wide_to_contents",
+            "upstream": ""
+          },
+          {
+            "signature": "auto_wide_tocontents",
+            "upstream": ""
+          },
+          {
+            "signature": "auto_tall_tocontents",
+            "upstream": ""
+          },
+          {
+            "signature": "enabled",
+            "upstream": "Controls if this element is enabled. Only enabled elements can be focused / selected. Defaults to 1."
+          },
+          {
+            "signature": "destination",
+            "upstream": ""
+          },
+          {
+            "signature": "frame",
+            "upstream": ""
+          },
+          {
+            "signature": "fieldName",
+            "upstream": ""
+          },
+          {
+            "signature": "autoResize",
+            "upstream": ""
+          },
+          {
+            "signature": "barCount",
+            "upstream": ""
+          },
+          {
+            "signature": "barSpacing",
+            "upstream": ""
+          },
+          {
+            "signature": "dialogstyle",
+            "upstream": ""
+          },
+          {
+            "signature": "style",
+            "upstream": ""
+          },
+          {
+            "signature": "command",
+            "upstream": ""
+          },
+          {
+            "signature": "ActivationType",
+            "upstream": ""
+          },
+          {
+            "signature": "paintbackground",
+            "upstream": ""
+          },
+          {
+            "signature": "tabposition",
+            "upstream": ""
+          },
+          {
+            "signature": "activeInputExclusivePaint",
+            "upstream": ""
+          },
+          {
+            "signature": "paintborder",
+            "upstream": ""
+          },
+          {
+            "signature": "CircularEnabled",
+            "upstream": ""
+          },
+          {
+            "signature": "CircularClockwise",
+            "upstream": ""
+          },
+          {
+            "signature": "consoleStyle",
+            "upstream": ""
+          },
+          {
+            "signature": "unicode",
+            "upstream": ""
+          },
+          {
+            "signature": "Default",
+            "upstream": ""
+          },
+          {
+            "signature": "selected",
+            "upstream": ""
+          },
+          {
+            "signature": "maxchars",
+            "upstream": ""
+          },
+          {
+            "signature": "listName",
+            "upstream": ""
+          },
+          {
+            "signature": "arrowsVisible",
+            "upstream": ""
+          },
+          {
+            "signature": "verifiedColumnWidth",
+            "upstream": ""
+          },
+          {
+            "signature": "nameColumnWidth",
+            "upstream": ""
+          },
+          {
+            "signature": "totalMembersColumnWidth",
+            "upstream": ""
+          },
+          {
+            "signature": "chatBorderThickness",
+            "upstream": ""
+          },
+          {
+            "signature": "messageModeAlwaysOn",
+            "upstream": ""
+          },
+          {
+            "signature": "interactive",
+            "upstream": ""
+          },
+          {
+            "signature": "rowHeight",
+            "upstream": ""
+          },
+          {
+            "signature": "nameSpaceX",
+            "upstream": ""
+          },
+          {
+            "signature": "nameSpaceY",
+            "upstream": ""
+          },
+          {
+            "signature": "micWide",
+            "upstream": ""
+          },
+          {
+            "signature": "micTall",
+            "upstream": ""
+          },
+          {
+            "signature": "micSpaceX",
+            "upstream": ""
+          },
+          {
+            "signature": "micOffsetY",
+            "upstream": ""
+          },
+          {
+            "signature": "textHidden",
+            "upstream": ""
+          },
+          {
+            "signature": "editable",
+            "upstream": ""
+          },
+          {
+            "signature": "NumericInputOnly",
+            "upstream": ""
+          },
+          {
+            "signature": "allowRightClickMenu",
+            "upstream": ""
+          },
+          {
+            "signature": "allowSpecialCharacters",
+            "upstream": ""
+          },
+          {
+            "signature": "SelectedTextColor",
+            "upstream": ""
+          },
+          {
+            "signature": "SelectedBgColor",
+            "upstream": ""
+          },
+          {
+            "signature": "clip",
+            "upstream": ""
+          },
+          {
+            "signature": "teamRelationshipFilter",
+            "upstream": ""
+          },
+          {
+            "signature": "activeColumnWidth",
+            "upstream": ""
+          },
+          {
+            "signature": "happyHourColumnWidth",
+            "upstream": ""
+          },
+          {
+            "signature": "onlinePlayersColumnWidth",
+            "upstream": ""
+          },
+          {
+            "signature": "PaintBackgroundType",
+            "upstream": "// 0 for normal(opaque), 1 for single texture from Texture1, and 2 for rounded box w/ four corner textures"
+          },
+          {
+            "signature": "ConVar",
+            "upstream": ""
+          },
+          {
+            "signature": "alpha",
+            "upstream": ""
+          },
+          {
+            "signature": "conCommand",
+            "upstream": ""
+          },
+          {
+            "signature": "minValue",
+            "upstream": ""
+          },
+          {
+            "signature": "maxValue",
+            "upstream": ""
+          },
+          {
+            "signature": "inverseFill",
+            "upstream": ""
+          },
+          {
+            "signature": "syncedConVar",
+            "upstream": ""
+          },
+          {
+            "signature": "showConVarAsFloat",
+            "upstream": ""
+          },
+          {
+            "signature": "modal",
+            "upstream": ""
+          },
+          {
+            "signature": "headerHeight",
+            "upstream": ""
+          },
+          {
+            "signature": "panelBorder",
+            "upstream": ""
+          },
+          {
+            "signature": "linespacing",
+            "upstream": ""
+          },
+          {
+            "signature": "rightClickEvents",
+            "upstream": ""
+          },
+          {
+            "signature": "conCommandDefault",
+            "upstream": ""
+          },
+          {
+            "signature": "$WIN32",
+            "upstream": "game is running on 32 bit windows"
+          },
+          {
+            "signature": "$WINDOWS",
+            "upstream": "game is running on windows"
+          },
+          {
+            "signature": "$DURANGO",
+            "upstream": "game is running on xbox"
+          },
+          {
+            "signature": "$PS4",
+            "upstream": "game is running on a PS4"
+          },
+          {
+            "signature": "$GAMECONSOLE",
+            "upstream": ""
+          },
+          {
+            "signature": "$WIDESCREEN_16_9",
+            "upstream": "game resolution is 16/9"
+          },
+          {
+            "signature": "$LANGUAGE",
+            "upstream": "the game's language.\n\n    ```text\n    // use allcaps only in russian\n    allCaps        0  [!$RUSSIAN]\n    allCaps        1  [$RUSSIAN]\n    ```\n\n\n\nOn top of that, logical operators like `!`, `&&` and `||` are available as well."
+          },
+          {
+            "signature": "CENTER",
+            "upstream": "The calculated center of the element"
+          },
+          {
+            "signature": "TOP",
+            "upstream": "Element's top y bounds, x axis center."
+          },
+          {
+            "signature": "BOTTOM",
+            "upstream": "Element's lowest y bounds, x axis center."
+          },
+          {
+            "signature": "LEFT",
+            "upstream": "Element's lowest x bounds, y axis center."
+          },
+          {
+            "signature": "RIGHT",
+            "upstream": "Element's highest x bounds, y axis center."
+          },
+          {
+            "signature": "TOP_LEFT",
+            "upstream": "Top left corner"
+          },
+          {
+            "signature": "TOP_RIGHT",
+            "upstream": "Top right corner"
+          },
+          {
+            "signature": "BOTTOM_LEFT",
+            "upstream": "Bottom left corner"
+          },
+          {
+            "signature": "BOTTOM_RIGHT",
+            "upstream": "Bottom right corner"
+          },
+          {
+            "signature": "%x",
+            "upstream": "x percent of the screen.\n\n    ```\n    // cover the entire screen\n    width   %100\n    height  %100\n    ```"
+          },
+          {
+            "signature": "fx",
+            "upstream": "use 100%"
+          },
+          {
+            "signature": "c+/-x",
+            "upstream": "something with the screen edges not exactly sure how positions get calculated"
+          }
+        ]
       }
     ]
   },

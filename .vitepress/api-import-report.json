@@ -10,7 +10,8 @@
     },
     "respawn/native_server/damageinfo.md": {
       "declarations": 44,
-      "sha": "40a892dd5eec2a639afd0cd84a7a64d54eeb0bfe"
+      "sha": "40a892dd5eec2a639afd0cd84a7a64d54eeb0bfe",
+      "enumMembers": 20
     },
     "respawn/native_server/codecallback.md": {
       "declarations": 96,
@@ -46,7 +47,9 @@
     },
     "respawn/rui.md": {
       "declarations": 10,
-      "sha": "10dd8e7ef3ada3a367ac5ed6fb2a18db1e8dab5c"
+      "sha": "10dd8e7ef3ada3a367ac5ed6fb2a18db1e8dab5c",
+      "additionalUsageExamples": 2,
+      "constants": 48
     },
     "respawn/native_server/collision.md": {
       "declarations": 15,
@@ -205,19 +208,35 @@
       "sha": "4bc19ce1bb1d7681e5da116a660d304a93cde35c"
     },
     "respawn/hud_menus.md": {
-      "declarations": 34,
+      "declarations": 35,
       "sha": "881cc0eaba8f374712746d3fd9e62f7c8d3f0bcd"
     },
     "respawn/hud_script.md": {
-      "declarations": 84,
+      "declarations": 90,
       "sha": "1f076162e017dad0d38e4890c97c0f9b732c8e9b"
     },
     "respawn/topology.md": {
       "declarations": 6,
       "sha": "f745449d987c0259d7e1cd4ee8de3a1f698271af"
+    },
+    "respawn/titan.md": {
+      "declarations": 10,
+      "coveredByDetailedClass": 4,
+      "sha": "ec9153b3efd8836b128d02080225797cfe4e6ea6"
+    },
+    "respawn/hud_element_notation.md": {
+      "properties": 134,
+      "sha": "4b9211b9c45fe9bd07bf7b7d473b77ea6da8d4c1",
+      "declarations": 0
+    },
+    "northstar/dependencyconstants.md": {
+      "declarations": 0,
+      "sha": "5ed7b178037118c2827a663713c8f230d565057c",
+      "notes": "Compiler conditions and dependency constants; summarized in Game overview."
     }
   },
-  "unparsed": [
+  "unparsed": [],
+  "corrected": [
     [
       "respawn/hud_menus.md",
       53,

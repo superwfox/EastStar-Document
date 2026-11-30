@@ -23,15 +23,15 @@ function clean(s=''){
     return l.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/:doc:`([^`]+)`/g,'`$1`').replace(/^\s*!!!\s*(note|warning|tip|danger|info|important).*$/,'**$1:**').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\{/g,'&#123;').replace(/\}/g,'&#125;');
   }).join('\n').trim();
 }
-function renderEntry(es,id){
-  const out=['### '+es[0].name+' {#'+anchor(es[0].name)+'}',''];
+function renderEntry(es,id,entryAnchor=anchor(es[0].name)){
+  const out=['### '+es[0].name+' {#'+entryAnchor+'}',''];
   for(const a of es){
     const desc=a.description||'';
     if(a.vm!=='未注明'||desc)out.push((a.vm==='未注明'?'':'**'+a.vm+'**'+(desc?' · ':''))+desc,'');
     out.push('```cpp',a.compact||a.signature,'```','');
     if(a.upstream&&(!desc||!a.compact||/warning|note|only|must|invalid|deprecated|does not|crash|not work/i.test(a.upstream)))out.push(clean(a.upstream),'');
     if(a.callback?.length)out.push('| 回调参数 | 类型 | 说明 |','| --- | --- | --- |',...a.callback.map(([n,t,r,d])=>'| `'+n+'` | `'+t+'`'+(r&&objects[r]?' · '+link(r):'')+' | '+d+' |'),'');
-    const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id);
+    const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id&&!a.callback?.some(row=>row[0]===r.label));
     if(refs.length)out.push('**相关对象：** '+[...new Map(refs.map(r=>[r.label+'|'+r.target,r])).values()].map(r=>'`'+r.label+'` → '+link(r.target)).join(' · '),'');
     if(a.example&&!a.compact)out.push('**示例**','','```cpp',a.example,'```','');
     const related=(a.related||[]).filter(([t,n])=>objects[t]&&!objects[t].hidden&&(!n||entriesFor(t).some(x=>x.name===n)));
@@ -46,7 +46,7 @@ export function renderApi(id){
   for(const [kind,label,slug] of groups){
     out.push('## '+label+' {#'+slug+'}','');const grouped=new Map();
     for(const e of all.filter(e=>e.kind===kind)){const k=anchor(e.name);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
-    out.push(grouped.size?[...grouped.values()].map(es=>renderEntry(es,id)).join('\n---\n\n'):'暂无此类接口。','');
+    out.push(grouped.size?[...grouped.values()].map(es=>{const k=anchor(es[0].name);const prior=groups.slice(0,groups.findIndex(g=>g[0]===kind)).some(([g])=>all.some(e=>e.kind===g&&anchor(e.name)===k));return renderEntry(es,id,prior?k+'-'+kind:k)}).join('\n---\n\n'):'暂无此类接口。','');
   }
   if(o.types?.length){out.push('## 数据类型 {#types}','');for(const t of o.types){out.push('### '+t.name+' {#'+anchor(t.name)+'}','',clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):''));out.push('','---','')}}
   return out.join('\n');
