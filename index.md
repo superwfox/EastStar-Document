@@ -18,4 +18,5 @@ features:
     details: 了解 EastStar 的模块和架构
   - title: 开发
     details: 查看 EastStar为你定制的开发文档
+    link: /development/
 ---
