@@ -1,14 +1,16 @@
 /* 浅色模式 · 深棕色 */
 :root {
+  --eaststar-dark-brown: #503419;
   --vp-c-brand-1: #654321;
   --vp-c-brand-2: #795532;
-  --vp-c-brand-3: #503419;
+  --vp-c-brand-3: var(--eaststar-dark-brown);
   --vp-c-brand-soft: rgba(101, 67, 33, 0.12);
   --vp-button-brand-text: #ffffff;
 }
 
 /* 深色模式 · 麦色 */
 .dark {
+  --vp-c-bg: var(--eaststar-dark-brown);
   --vp-c-brand-1: #f5deb3;
   --vp-c-brand-2: #ffe8c2;
   --vp-c-brand-3: #dfc398;
