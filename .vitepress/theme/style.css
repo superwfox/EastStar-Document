@@ -18,6 +18,9 @@
   --vp-button-brand-text: #181818;
   --vp-button-brand-hover-text: #181818;
   --vp-button-brand-active-text: #181818;
+  --vp-c-bg-alt: #2A1A0E;
+  --vp-c-bg-elv: #2A1A0E;
+  --vp-c-bg-soft: #2A1A0E;
 }
 
 /* 首页 Banner 后衔接 Hero，避免默认负边距与上方 Banner 重叠 */
