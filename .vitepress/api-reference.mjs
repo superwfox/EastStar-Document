@@ -58,7 +58,7 @@ function renderEntry(es,id,entryAnchor=anchor(es[0].name)){
     const desc=a.description||'用途尚未核实，暂仅提供上游签名。';
     if(a.vm!=='未注明'||desc)out.push((a.vm==='未注明'?'':'**'+a.vm+'**'+(desc?' · ':''))+desc,'');
     out.push('```cpp',a.compact||a.signature,'```','');
-    if(a.upstream&&(!a.editorial || a.editorial==='inferred'))out.push(clean(a.upstream),'');
+    if(a.upstream&&(!a.editorial || a.editorial==='inferred'))throw Error('Missing Chinese source review: '+a.name);
     if(a.callback?.length)out.push('| 回调参数 | 类型 | 说明 |','| --- | --- | --- |',...a.callback.map(([n,t,r,d])=>'| `'+n+'` | `'+t+'`'+(r&&objects[r]?' · '+link(r):'')+' | '+d+' |'),'');
     const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id&&!a.callback?.some(row=>row[0]===r.label));
     if(refs.length)out.push('**相关对象：** '+[...new Map(refs.map(r=>[r.label+'|'+r.target,r])).values()].map(r=>'`'+r.label+'` → '+link(r.target)).join(' · '),'');
@@ -77,7 +77,7 @@ export function renderApi(id){
     for(const e of all.filter(e=>e.kind===kind)){const k=anchor(e.name);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
     out.push(grouped.size?[...grouped.values()].map(es=>{return renderEntry(es,id,ids.entries.get(kind+':'+anchor(es[0].name)))}).join('\n---\n\n'):'暂无此类接口。','');
   }
-  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const [i,t] of o.types.entries()){out.push('### '+t.name+' {#'+ids.types.get(i)+'}','',t.description||clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.description?' — '+f.description:(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):'')));out.push('','---','')}}
+  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const [i,t] of o.types.entries()){out.push('### '+t.name+' {#'+ids.types.get(i)+'}','',t.description||'原文未提供类型用途说明。','','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.description?' — '+f.description:(f.upstream?' — 原文说明待翻译。':'')));out.push('','---','')}}
   return out.join('\n');
 }
 function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}

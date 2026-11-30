@@ -18533,7 +18533,8 @@
           },
           {
             "signature": "pinkMist = (DF_GIB)",
-            "upstream": "If updated from DF_GIB, change the DF_GIB in Arc Cannon to match."
+            "upstream": "If updated from DF_GIB, change the DF_GIB in Arc Cannon to match.",
+            "description": "若修改 DF_GIB 对应值，也要同步修改电弧炮中的 DF_GIB。"
           },
           {
             "signature": "ragdoll = (DF_RAGDOLL)",
@@ -18549,7 +18550,8 @@
           },
           {
             "signature": "electric = (DF_ELECTRICAL)",
-            "upstream": "Only increases Vortex Shield decay for bullet weapons atm."
+            "upstream": "Only increases Vortex Shield decay for bullet weapons atm.",
+            "description": "目前只对使用子弹的武器增加涡旋护盾衰减。"
           },
           {
             "signature": "explosive = (DF_RAGDOLL | DF_EXPLOSION )",
@@ -18587,7 +18589,8 @@
             "signature": "rodeoBatteryRemoval = (DF_RODEO | DF_EXPLOSION | DF_STOPS_TITAN_REGEN )",
             "upstream": ""
           }
-        ]
+        ],
+        "description": "伤害类型枚举。"
       }
     ]
   },
@@ -20409,7 +20412,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 180,
         "upstream": "!!! note\n\n    Does not work for FFA modes",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取当前获胜方；不适用于 FFA 自由混战模式。",
+        "editorial": "translated"
       },
       {
         "name": "GetMapName",
@@ -20426,7 +20431,9 @@
         ],
         "upstream": "Get the map name of the current map",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取当前地图的内部名称。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -20457,7 +20464,9 @@
         "line": 7,
         "upstream": "Used for round based game modes",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取第二组队伍分数，用于按回合进行的模式。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -20548,7 +20557,9 @@
         "line": 27,
         "upstream": "Presumably used for round based game modes",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置第二组队伍分数；原文推测用于按回合进行的模式。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -20719,7 +20730,9 @@
         "line": 15,
         "upstream": "Returns if `otherTeam` is an enemy of `ownTeam`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断 otherTeam 是否为 ownTeam 的敌对阵营。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -20887,7 +20900,9 @@
         "line": 61,
         "upstream": "Returns value of IsTestMap from the level's script list .rson file",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取关卡脚本列表 .rson 文件中的 IsTestMap 值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -20983,7 +20998,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回最合适的窗口提示；具体选择规则未注明。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21000,7 +21017,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使玩家屏幕淡入或淡出，标志使用 FFADE_*。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21011,7 +21030,9 @@
         "line": 101,
         "upstream": "Sets the XP required for a player to get to a certain level",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置玩家达到指定等级所需的经验值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21066,7 +21087,9 @@
             "line": 123
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断实体是否为磁性目标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21089,7 +21112,9 @@
           }
         ],
         "upstream": "Is entity a turret",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断实体是否为炮塔。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21110,7 +21135,9 @@
         "line": 141,
         "upstream": "Returns true if the full game is installed. You can't start mp or any sp map but sp_training and sp_crashsite if this is false.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断完整游戏是否已安装；否则无法启动多人或单人地图，sp_training 和 sp_crashsite 除外。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21121,7 +21148,9 @@
         "line": 145,
         "upstream": "Returns true if the game is partially installed. You can't start sp training this is false.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断游戏是否已部分安装；否则无法启动单人训练。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21132,7 +21161,9 @@
         "line": 149,
         "upstream": "Returns fraction 0.0 to 1.0 of downloading of full game progress.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回完整游戏下载进度，范围 0.0 至 1.0。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21143,7 +21174,9 @@
         "line": 153,
         "upstream": "Only call when we have an active user.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断是否正在运行试用版本；仅在存在活跃用户时调用。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21184,7 +21217,9 @@
         "line": 5,
         "upstream": "Returns the value for the requested field from the corresponding .set file.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取指定职业对应 .set 文件中的字段值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21195,7 +21230,9 @@
         "line": 9,
         "upstream": "Returns the value for the default health field from the corresponding .set file.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取对应 .set 文件的默认生命值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21206,7 +21243,9 @@
         "line": 13,
         "upstream": "Returns the value for the default health shield field from the corresponding .set file.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取对应 .set 文件的默认护盾生命值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21217,7 +21256,9 @@
         "line": 17,
         "upstream": "Returns the value for the default health doomed field from the corresponding .set file.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取对应 .set 文件的默认濒毁生命值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21249,7 +21290,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定玩家当前生效的全部闪避设置表。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21286,7 +21329,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取指定职业 .set 文件中对应字段的资源值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21327,7 +21372,9 @@
         "line": 43,
         "upstream": "Given a weapon name, a list of weapon mods to apply, and key, returns the value of that field in that weapons info file.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按武器名称、模组列表和键名，读取应用模组后的武器配置信息。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21338,7 +21385,9 @@
         "line": 47,
         "upstream": "Given a weapon name, returns a list of the mods available on that weapon",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定武器可用的模组列表。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21376,7 +21425,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按武器名称和键名读取武器配置中的资源值；不应用模组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21393,7 +21444,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按武器名称、模组列表和键名读取应用模组后的资源值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21434,7 +21487,9 @@
         "line": 5,
         "upstream": "Do a save.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建单人模式存档；普通多人 Mod 适用性待核实。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21445,7 +21500,9 @@
         "line": 9,
         "upstream": "Do a save.\n\nWill call back `bool CodeCallback_SaveGameIsSafeToCommit()` to validate if it is ok to commit the save file.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建延迟提交的存档，通过 CodeCallback_SaveGameIsSafeToCommit 检查是否可提交。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21456,7 +21513,9 @@
         "line": 15,
         "upstream": "If there is an outstanding save commit, accept it asap.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "尽快提交尚未完成的存档提交请求。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21467,7 +21526,9 @@
         "line": 19,
         "upstream": "If there is an outstanding save commit, reject it asap.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "尽快拒绝尚未完成的存档提交请求。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21478,7 +21539,9 @@
         "line": 23,
         "upstream": "Do a restore.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "加载存档并恢复游戏状态。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21489,7 +21552,9 @@
         "line": 27,
         "upstream": "Checks if a file is ok to use.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "检查存档文件是否可用。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21500,7 +21565,9 @@
         "line": 31,
         "upstream": "Return the script version of a save load.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取待加载存档的脚本版本。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21511,7 +21578,9 @@
         "line": 35,
         "upstream": "Return the script start point of a save load.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取待加载存档的脚本起始点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21522,7 +21591,9 @@
         "line": 39,
         "upstream": "Return the map name of a save load.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取待加载存档的地图名称。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21533,7 +21604,9 @@
         "line": 45,
         "upstream": "Loads a new level. The data in `transitionStruct` can be read in the next level with `GetLevelTransitionStruct()`.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "加载新关卡；transitionStruct 中的数据可在新关卡通过 GetLevelTransitionStruct 读取。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21544,7 +21617,9 @@
         "line": 49,
         "upstream": "Reads the transition data set by `ChangeLevel()` on the previous map.\nReturn `null` if this is the first map or the previous map didn't supply any data.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取上一张地图通过 ChangeLevel 设置的过渡数据；首张地图或未提供数据时返回 null。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21671,7 +21746,9 @@
         "source": "respawn/rui.md",
         "line": 92,
         "upstream": "```squirrel\nscreenSizeX = GetScreenSize()[0]\nscreenSizeY = GetScreenSize()[1]\n```",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置 RUI 分辨率，可通过 GetScreenSize() 获取屏幕宽高。",
+        "editorial": "translated"
       },
       {
         "name": "RuiSetDrawGroup",
@@ -21726,7 +21803,9 @@
         "source": "respawn/rui.md",
         "line": 109,
         "upstream": "value is a vector; only x and y are used",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置二维浮点参数，value 为向量，只使用 x 和 y 分量。",
+        "editorial": "translated"
       },
       {
         "name": "RuiSetFloat3",
@@ -21745,7 +21824,9 @@
         "source": "respawn/rui.md",
         "line": 115,
         "upstream": "color is a vector",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置颜色及透明度；color 为向量。",
+        "editorial": "translated"
       },
       {
         "name": "RuiDestroyIfAlive",
@@ -21771,7 +21852,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "向指定玩家显示 HUD 消息。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21782,7 +21865,9 @@
         "line": 11,
         "upstream": "Send a HUD message to all players.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "向所有玩家显示 HUD 消息。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21793,7 +21878,9 @@
         "line": 15,
         "upstream": "Prints white text in the center of the screen on all clients.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在所有客户端屏幕中央显示白色文本。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21836,7 +21923,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取玩家投票选择的 options 数组索引；尚未投票时返回 -1。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21947,7 +22036,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为指定玩家创建状态消息；id 必须唯一，可使用 UniqueString() 生成，供后续识别和编辑。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21969,7 +22060,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "通过 id 修改已有状态消息的 title 和 description。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -21991,7 +22084,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "通过 id 删除已有状态消息。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -22045,7 +22140,8 @@
             "signature": "RUI_DRAW_NONE",
             "upstream": ""
           }
-        ]
+        ],
+        "description": "RUI 绘制层级常量。"
       },
       {
         "kind": "constants",
@@ -22055,15 +22151,18 @@
         "fields": [
           {
             "signature": "RUI_TRACK_ABSORIGIN_FOLLOW",
-            "upstream": "Create at absorigin, and update to follow the entity"
+            "upstream": "Create at absorigin, and update to follow the entity",
+            "description": "在实体绝对原点创建并随实体更新。"
           },
           {
             "signature": "RUI_TRACK_POINT_FOLLOW",
-            "upstream": "Create on attachment point, and update to follow the entity"
+            "upstream": "Create on attachment point, and update to follow the entity",
+            "description": "在挂点创建并随实体更新。"
           },
           {
             "signature": "RUI_TRACK_OVERHEAD_FOLLOW",
-            "upstream": "Create at the top of the entity's bbox"
+            "upstream": "Create at the top of the entity's bbox",
+            "description": "在实体包围盒顶部创建。"
           },
           {
             "signature": "RUI_TRACK_EYEANGLES_FOLLOW",
@@ -22071,39 +22170,48 @@
           },
           {
             "signature": "RUI_TRACK_HEALTH",
-            "upstream": "Health as fraction from 0 to 1"
+            "upstream": "Health as fraction from 0 to 1",
+            "description": "生命值比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_FRIENDLINESS",
-            "upstream": "0 if ent is enemy, 1 if it's friendly"
+            "upstream": "0 if ent is enemy, 1 if it's friendly",
+            "description": "敌方为 0，友方为 1。"
           },
           {
             "signature": "RUI_TRACK_PLAYER_SUIT_POWER",
-            "upstream": "Player's suit power from 0 to 1"
+            "upstream": "Player's suit power from 0 to 1",
+            "description": "玩家装甲能量比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_PLAYER_GRAPPLE_POWER",
-            "upstream": "Player's grapple power from 0 to 1"
+            "upstream": "Player's grapple power from 0 to 1",
+            "description": "玩家钩爪能量比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_PLAYER_SHARED_ENERGY",
-            "upstream": "Players shared energy value"
+            "upstream": "Players shared energy value",
+            "description": "玩家共享能量值。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_CHARGE_FRACTION",
-            "upstream": "Weapon charge as fraction from 0 to 1"
+            "upstream": "Weapon charge as fraction from 0 to 1",
+            "description": "武器蓄力比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_SMART_AMMO_LOCK_FRACTION",
-            "upstream": "Smart ammo weapon lock fraction from 0 to N"
+            "upstream": "Smart ammo weapon lock fraction from 0 to N",
+            "description": "智能弹药武器锁定比例，范围 0 至 N。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_READY_TO_FIRE_FRACTION",
-            "upstream": "Weapon cooldown as fraction from 0 to 1"
+            "upstream": "Weapon cooldown as fraction from 0 to 1",
+            "description": "武器冷却进度比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_RELOAD_FRACTION",
-            "upstream": "Weapon reloading as fraction from 0 to 1"
+            "upstream": "Weapon reloading as fraction from 0 to 1",
+            "description": "武器换弹进度比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_DRYFIRE_FRACTION",
@@ -22111,11 +22219,13 @@
           },
           {
             "signature": "RUI_TRACK_WEAPON_CLIP_AMMO_FRACTION",
-            "upstream": "Weapon clip ammo as fraction from 0 to 1"
+            "upstream": "Weapon clip ammo as fraction from 0 to 1",
+            "description": "弹匣弹药比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_REMAINING_AMMO_FRACTION",
-            "upstream": "Weapon remaining ammo as fraction from 0 to 1"
+            "upstream": "Weapon remaining ammo as fraction from 0 to 1",
+            "description": "剩余弹药比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_WEAPON_CLIP_AMMO_MAX",
@@ -22135,31 +22245,38 @@
           },
           {
             "signature": "RUI_TRACK_BOOST_METER_FRACTION",
-            "upstream": "Player boost meter as fraction from 0 to 1"
+            "upstream": "Player boost meter as fraction from 0 to 1",
+            "description": "玩家强化槽比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_GLIDE_METER_FRACTION",
-            "upstream": "Player glide meter as fraction from 0 to 1"
+            "upstream": "Player glide meter as fraction from 0 to 1",
+            "description": "玩家滑翔槽比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_SHIELD_FRACTION",
-            "upstream": "Shield health as fraction from 0 to 1"
+            "upstream": "Shield health as fraction from 0 to 1",
+            "description": "护盾生命值比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_STATUS_EFFECT_SEVERITY",
-            "upstream": "Status effect severity as fraction from 0 to 1; attachmentIndex used as status effect index"
+            "upstream": "Status effect severity as fraction from 0 to 1; attachmentIndex used as status effect index",
+            "description": "状态效果强度比例，范围 0–1；attachmentIndex 用作状态效果索引。"
           },
           {
             "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR",
-            "upstream": "Value of a script network variable (use GetNetworkedVariableIndex())"
+            "upstream": "Value of a script network variable (use GetNetworkedVariableIndex())",
+            "description": "脚本网络变量的值，使用 GetNetworkedVariableIndex() 获取索引。"
           },
           {
             "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_GLOBAL",
-            "upstream": "Value of a script network variable without an entity (use GetNetworkedVariableIndex())"
+            "upstream": "Value of a script network variable without an entity (use GetNetworkedVariableIndex())",
+            "description": "不关联实体的全局脚本网络变量值，使用 GetNetworkedVariableIndex()。"
           },
           {
             "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_LOCAL_VIEW_PLAYER",
-            "upstream": "Value of a script network variable on the local view player (changes automatically during kill replay) (use GetNetworkedVariableIndex())"
+            "upstream": "Value of a script network variable on the local view player (changes automatically during kill replay) (use GetNetworkedVariableIndex())",
+            "description": "当前本地观察玩家的脚本网络变量值，击杀回放期间自动切换；使用 GetNetworkedVariableIndex()。"
           },
           {
             "signature": "RUI_TRACK_FRIENDLY_TEAM_SCORE",
@@ -22167,7 +22284,8 @@
           },
           {
             "signature": "RUI_TRACK_FRIENDLY_TEAM_ROUND_SCORE",
-            "upstream": "The value of score2 for friendlies"
+            "upstream": "The value of score2 for friendlies",
+            "description": "友方队伍的 score2 分数。"
           },
           {
             "signature": "RUI_TRACK_ENEMY_TEAM_SCORE",
@@ -22175,7 +22293,8 @@
           },
           {
             "signature": "RUI_TRACK_ENEMY_TEAM_ROUND_SCORE",
-            "upstream": "The value of score2 for enemies"
+            "upstream": "The value of score2 for enemies",
+            "description": "敌方队伍的 score2 分数。"
           },
           {
             "signature": "RUI_TRACK_MINIMAP_SCALE",
@@ -22183,7 +22302,8 @@
           },
           {
             "signature": "RUI_TRACK_SOUND_METER",
-            "upstream": "Sound meter as fraction from 0 to 1."
+            "upstream": "Sound meter as fraction from 0 to 1.",
+            "description": "声音计量值比例，范围 0–1。"
           },
           {
             "signature": "RUI_TRACK_MINIMAP_FLAGS",
@@ -22195,23 +22315,28 @@
           },
           {
             "signature": "RUI_TRACK_TEAM_RELATION_VIEWPLAYER",
-            "upstream": "ENEMY: -1, NEUTRAL: 0, FRIENDLY: 1"
+            "upstream": "ENEMY: -1, NEUTRAL: 0, FRIENDLY: 1",
+            "description": "敌方 -1，中立 0，友方 1。"
           },
           {
             "signature": "RUI_TRACK_TEAM_RELATION_CLIENTPLAYER",
-            "upstream": "ENEMY: -1, NEUTRAL: 0, FRIENDLY: 1"
+            "upstream": "ENEMY: -1, NEUTRAL: 0, FRIENDLY: 1",
+            "description": "敌方 -1，中立 0，友方 1。"
           },
           {
             "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_INT",
-            "upstream": "Value of a script network variable (use GetNetworkedVariableIndex())"
+            "upstream": "Value of a script network variable (use GetNetworkedVariableIndex())",
+            "description": "脚本整数网络变量值，使用 GetNetworkedVariableIndex()。"
           },
           {
             "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_GLOBAL_INT",
-            "upstream": "Value of a script network variable without an entity (use GetNetworkedVariableIndex())"
+            "upstream": "Value of a script network variable without an entity (use GetNetworkedVariableIndex())",
+            "description": "不关联实体的全局整数网络变量值，使用 GetNetworkedVariableIndex()。"
           },
           {
             "signature": "RUI_TRACK_SCRIPT_NETWORK_VAR_LOCAL_VIEW_PLAYER_INT",
-            "upstream": "Value of a script network variable on the local view player (changes automatically during kill replay) (use GetNetworkedVariableIndex())"
+            "upstream": "Value of a script network variable on the local view player (changes automatically during kill replay) (use GetNetworkedVariableIndex())",
+            "description": "当前本地观察玩家的整数网络变量值，击杀回放期间自动切换；使用 GetNetworkedVariableIndex()。"
           },
           {
             "signature": "RUI_TRACK_LAST_FIRED_TIME",
@@ -22229,7 +22354,8 @@
             "signature": "RUI_TRACK_WEAPON_HUD_ICON",
             "upstream": ""
           }
-        ]
+        ],
+        "description": "RUI 跟踪器常量，用于关联实体或游戏状态。"
       }
     ]
   },
@@ -22848,7 +22974,9 @@
         "source": "northstar/msinterface.md",
         "line": 11,
         "upstream": "Returns `true` if the client is authenticated with the Masterserver",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断客户端是否已经通过主服务器认证。",
+        "editorial": "translated"
       },
       {
         "name": "NSMasterServerConnectionSuccessful",
@@ -22858,7 +22986,9 @@
         "source": "northstar/msinterface.md",
         "line": 15,
         "upstream": "Returns `true` if a successful connection has been established",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断是否已成功建立与主服务器的连接。",
+        "editorial": "translated"
       },
       {
         "name": "NSTryAuthWithServer",
@@ -22868,7 +22998,9 @@
         "source": "northstar/msinterface.md",
         "line": 21,
         "upstream": "Tries authing with the fetched server at `serverIndex` and the provided password",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使用 serverIndex 指定的已获取服务器及密码尝试认证。",
+        "editorial": "translated"
       },
       {
         "name": "NSIsAuthenticatingWithServer",
@@ -22878,7 +23010,9 @@
         "source": "northstar/msinterface.md",
         "line": 25,
         "upstream": "Returns `true` if the client is currently authing with a game server",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断客户端是否正在进行游戏服务器认证。",
+        "editorial": "translated"
       },
       {
         "name": "NSWasAuthSuccessful",
@@ -22888,7 +23022,9 @@
         "source": "northstar/msinterface.md",
         "line": 30,
         "upstream": "Returns `true` if the client successfully authed with a game server",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断客户端是否已成功通过游戏服务器认证。",
+        "editorial": "translated"
       },
       {
         "name": "NSConnectToAuthedServer",
@@ -22898,7 +23034,9 @@
         "source": "northstar/msinterface.md",
         "line": 34,
         "upstream": "Tries to connect to the game server that has previously been authenticated with",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "尝试连接先前已认证的游戏服务器。",
+        "editorial": "translated"
       },
       {
         "name": "NSGetAuthFailReason",
@@ -22908,7 +23046,9 @@
         "source": "northstar/msinterface.md",
         "line": 39,
         "upstream": "Returns the API reason why the last authentification failed",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取最近一次认证失败时 API 返回的原因。",
+        "editorial": "translated"
       },
       {
         "name": "NSTryAuthWithLocalServer",
@@ -22918,7 +23058,9 @@
         "source": "northstar/msinterface.md",
         "line": 43,
         "upstream": "Tries to authenticate with the local game server",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "尝试向本地游戏服务器进行认证。",
+        "editorial": "translated"
       },
       {
         "name": "NSCompleteAuthWithLocalServer",
@@ -22928,7 +23070,9 @@
         "source": "northstar/msinterface.md",
         "line": 47,
         "upstream": "Call this after `NSWasAuthSuccessful` returns `true` to complete the local authorization process.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在 NSWasAuthSuccessful 返回 true 后调用，完成本地服务器认证。",
+        "editorial": "translated"
       },
       {
         "name": "NSRequestServerList",
@@ -22938,7 +23082,9 @@
         "source": "northstar/msinterface.md",
         "line": 53,
         "upstream": "Start fetching all available game servers from the Masterserver",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "开始从主服务器获取全部可用游戏服务器。",
+        "editorial": "translated"
       },
       {
         "name": "NSIsRequestingServerList",
@@ -22948,7 +23094,9 @@
         "source": "northstar/msinterface.md",
         "line": 57,
         "upstream": "Returns `true` if the last request by",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查询是否正在请求服务器列表；原文说明不完整，状态转换待核实。",
+        "editorial": "translated"
       },
       {
         "name": "NSGetServerCount",
@@ -22958,7 +23106,9 @@
         "source": "northstar/msinterface.md",
         "line": 61,
         "upstream": "Returns the total amount of fetched game servers",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回已获取的游戏服务器总数。",
+        "editorial": "translated"
       },
       {
         "name": "NSClearRecievedServerList",
@@ -22968,7 +23118,9 @@
         "source": "northstar/msinterface.md",
         "line": 65,
         "upstream": "Clears all fetched game servers",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "清除已获取的全部游戏服务器记录。",
+        "editorial": "translated"
       },
       {
         "name": "NSGetGameServers",
@@ -22985,7 +23137,9 @@
             "target": "server"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回从主服务器获取的全部可用游戏服务器数组。",
+        "editorial": "translated"
       },
       {
         "name": "AddConnectToServerCallback",
@@ -23002,7 +23156,9 @@
             "target": "server"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "注册通过服务器浏览器连接游戏服务器之前执行的回调。",
+        "editorial": "translated"
       },
       {
         "name": "RemoveConnectToServerCallback",
@@ -23019,7 +23175,9 @@
             "target": "server"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从回调列表中移除指定函数对象。",
+        "editorial": "translated"
       },
       {
         "name": "TriggerConnectToServerCallbacks",
@@ -23071,7 +23229,9 @@
         "line": 19,
         "upstream": "Sends a group of players off to the party screen, possibly by allocating a server first",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将一组玩家送往组队界面，可能先分配服务器；Northstar 适用性待核实。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -23148,7 +23308,9 @@
         "line": 43,
         "upstream": "Gets the platform name the way PIN likes it.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回 PIN 系统使用的平台名称格式。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -23222,7 +23384,9 @@
         "line": 55,
         "upstream": "Gets the name of this server's datacenter",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取当前服务器所在数据中心的名称。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -23255,49 +23419,61 @@
         "fields": [
           {
             "signature": "int index",
-            "upstream": "Index of the native Object equivalent"
+            "upstream": "Index of the native Object equivalent",
+            "description": "对应原生对象的索引。"
           },
           {
             "signature": "string id",
-            "upstream": "ID assigned to the game server by the Masterserver in the registration"
+            "upstream": "ID assigned to the game server by the Masterserver in the registration",
+            "description": "主服务器注册时分配的服务器 ID。"
           },
           {
             "signature": "string name",
-            "upstream": "Name of this game server"
+            "upstream": "Name of this game server",
+            "description": "游戏服务器名称。"
           },
           {
             "signature": "string description",
-            "upstream": "Description of this game server"
+            "upstream": "Description of this game server",
+            "description": "游戏服务器描述。"
           },
           {
             "signature": "string map",
-            "upstream": "Unlocalized name of the map that's currently running on the game server"
+            "upstream": "Unlocalized name of the map that's currently running on the game server",
+            "description": "当前运行地图的未本地化名称。"
           },
           {
             "signature": "string playlist",
-            "upstream": "Unlocalized name of the playlist that's currently running on the game server"
+            "upstream": "Unlocalized name of the playlist that's currently running on the game server",
+            "description": "当前游戏模式列表的未本地化名称。"
           },
           {
             "signature": "int playerCount",
-            "upstream": "The total amount of players currently connected to the player"
+            "upstream": "The total amount of players currently connected to the player",
+            "description": "当前连接到服务器的玩家总数。"
           },
           {
             "signature": "int maxPlayerCount",
-            "upstream": "The maximum amount of players that can connect to the server"
+            "upstream": "The maximum amount of players that can connect to the server",
+            "description": "允许连接的最大玩家数。"
           },
           {
             "signature": "bool requiresPassword",
-            "upstream": "If `true` an extra password is required to connect to the server. Otherwise the password is an empty string"
+            "upstream": "If `true` an extra password is required to connect to the server. Otherwise the password is an empty string",
+            "description": "是否要求额外密码，否则使用空密码字符串。"
           },
           {
             "signature": "string region",
-            "upstream": "Unlocalized region where the physical server is located"
+            "upstream": "Unlocalized region where the physical server is located",
+            "description": "服务器物理所在区域的未本地化名称。"
           },
           {
             "signature": "array<RequiredModInfo> requiredMods",
-            "upstream": "Array of all mods that are required to be loaded on the client to be able to join the server"
+            "upstream": "Array of all mods that are required to be loaded on the client to be able to join the server",
+            "description": "加入服务器时客户端必须加载的模组。"
           }
-        ]
+        ],
+        "description": "游戏服务器完整信息。"
       },
       {
         "kind": "struct",
@@ -23308,13 +23484,16 @@
         "fields": [
           {
             "signature": "string name",
-            "upstream": "Name of the mod"
+            "upstream": "Name of the mod",
+            "description": "模组名称。"
           },
           {
             "signature": "string version",
-            "upstream": "Version of the mod"
+            "upstream": "Version of the mod",
+            "description": "模组版本。"
           }
-        ]
+        ],
+        "description": "加入服务器所需的客户端模组信息。"
       }
     ]
   },
@@ -23633,7 +23812,9 @@
         "line": 17,
         "upstream": "Lineraly interpolate between two vectors",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在两个向量之间进行线性插值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -23644,7 +23825,9 @@
         "line": 21,
         "upstream": "Get a random 2d point in a circle, as a 3d point, with optional 3d base",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在二维圆形区域内随机取点并返回三维坐标，可选指定三维基准。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -23696,7 +23879,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 258,
         "upstream": "!!! warning \"this returns `-1` if the item was not found in the array\"",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在数组中查找元素，找不到时返回 -1。",
+        "editorial": "translated"
       },
       {
         "name": "fastremove",
@@ -23706,7 +23891,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 262,
         "upstream": "Removes a variable by value instead of index.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按元素值而非索引移除数组成员。",
+        "editorial": "translated"
       },
       {
         "name": "randomize",
@@ -23716,7 +23903,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 266,
         "upstream": "Reorders the array randomly.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "随机打乱数组元素顺序。",
+        "editorial": "translated"
       },
       {
         "name": "getrandom",
@@ -23726,7 +23915,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 270,
         "upstream": "returns a random element from array",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "从数组随机返回一个元素。",
+        "editorial": "translated"
       },
       {
         "name": "resize",
@@ -23736,7 +23927,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 274,
         "upstream": "changes the size of the array to the first int, new slots will be filled with the 2nd argument.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将数组长度调整为第一个参数指定的大小，新增槽位以第二个参数填充。",
+        "editorial": "translated"
       },
       {
         "name": "sort",
@@ -23821,7 +24014,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "原文将此函数归入比较函数；名称表明与生成时间排序有关，实际比较方向待核实。",
+        "editorial": "translated"
       },
       {
         "name": "CompareKills",
@@ -24146,7 +24341,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 336,
         "upstream": "reverse the array in place",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "原地反转数组元素顺序。",
+        "editorial": "translated"
       },
       {
         "name": "slice",
@@ -24156,7 +24353,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 340,
         "upstream": "!!! note\n    Returns a section of the array as new array. Copies from start to the end (not included). If start is negative the index is calculated as length + start, if end is negative the index is calculated as length + end. If end is omitted end is equal to the array length.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回新的子数组，从 start 开始到 end 之前。负索引按数组长度加索引计算；省略 end 时取至数组末尾。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -24167,7 +24366,9 @@
         "line": 3,
         "upstream": "Returns the index of the new array",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建脚本管理的实体数组，返回新数组索引。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -24226,7 +24427,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "通过索引获取脚本管理的实体数组。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -24248,7 +24451,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定索引的脚本管理实体数组中位于给定中心距离范围内的实体。",
+        "editorial": "translated"
       }
     ]
   },
@@ -24327,7 +24532,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 347,
         "upstream": "returns a unique string",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回唯一字符串，可用于生成不重复的标识。",
+        "editorial": "translated"
       },
       {
         "name": "StringReplace",
@@ -24337,7 +24544,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 351,
         "upstream": "!!! note\n    Returns the new string with the first occurance of the toReplace string.\"",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "返回替换后的新字符串；原文指出替换首个匹配项，其他参数如何影响替换范围需核实。",
+        "editorial": "translated"
       },
       {
         "name": "format",
@@ -24347,7 +24556,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 356,
         "upstream": "Returns a formatted template",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按模板生成格式化字符串。",
+        "editorial": "translated"
       },
       {
         "name": "Localize",
@@ -24357,7 +24568,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 360,
         "upstream": "!!! note\n\n    replaces text that should be localized on the client\n\n    ```squirrel\n    string localized = Localize( token )\n    ```",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将应本地化的文本转换为客户端语言对应的显示内容。",
+        "editorial": "translated"
       },
       {
         "name": "find",
@@ -24367,7 +24580,9 @@
         "source": "northstar/usefulfuncs.md",
         "line": 370,
         "upstream": "!!! warning\n\n    returns `null` if the string is not found.\n\n    You can eliminate the possibility of the returned index being null by casting like this:\n\n    ```squirrel\n    int ornull index = GetMapName().find( \"mp\" )\n\n    if( !index )\n        return\n    int( index )\n    int n = index + 1 //now we do not need the ornull anymore\n    ```",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "查找子字符串的位置，未找到返回 null；原文示例使用类型转换处理返回值，实际调用宜先判断是否为空。",
+        "editorial": "translated"
       },
       {
         "name": "slice",
@@ -24440,7 +24655,9 @@
         "line": 13,
         "upstream": "Interpolate with cubic hermite during ease-in and ease-out times",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在缓入和缓出阶段采用三次 Hermite 插值。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -24513,7 +24730,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 script_mover 类型的移动实体。",
+        "editorial": "translated"
       },
       {
         "name": "CreateExpensiveScriptMoverModel",
@@ -24540,7 +24759,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建具有模型的 script_mover 移动实体。",
+        "editorial": "translated"
       },
       {
         "name": "CreateScriptMover",
@@ -24567,7 +24788,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 script_mover_lightweight 轻量移动实体。",
+        "editorial": "translated"
       },
       {
         "name": "CreateScriptMoverModel",
@@ -24594,7 +24817,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建具有模型的 script_mover_lightweight 轻量移动实体。",
+        "editorial": "translated"
       },
       {
         "name": "CreateOwnedScriptMover",
@@ -24616,7 +24841,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建位于所有者位置的 script_mover 移动实体。",
+        "editorial": "translated"
       },
       {
         "name": "NonPhysicsMoveTo",
@@ -24686,7 +24913,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "执行非物理旋转至目标角度，仅适用于非轻量 mover。",
+        "editorial": "translated"
       },
       {
         "name": "NonPhysicsRotate",
@@ -24703,7 +24932,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "执行非物理旋转，仅适用于非轻量 mover。",
+        "editorial": "translated"
       },
       {
         "name": "NonPhysicsStop",
@@ -24713,7 +24944,9 @@
         "source": "respawn/movers.md",
         "line": 45,
         "upstream": "Immediately stop this mover from moving",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "立即停止移动实体的运动。",
+        "editorial": "translated"
       },
       {
         "name": "ChangeNPCPathsOnMove",
@@ -24732,7 +24965,9 @@
         "source": "respawn/movers.md",
         "line": 53,
         "upstream": "Pushers move everything that stands on top of them or next to them and can also kill entities by crushing them.",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置推挤行为；Pusher 会移动站在其上方或旁边的实体，也可能因挤压造成实体死亡。",
+        "editorial": "translated"
       },
       {
         "name": "NonPhysicsSetRotateModeLocal",
@@ -25078,8 +25313,8 @@
         "line": 5,
         "upstream": "Gets the value of a convar as a string",
         "refs": [],
-        "description": "按名称读取控制台变量的字符串值，用于读取 Mod 配置。",
-        "editorial": "inferred",
+        "description": "按名称读取控制台变量的字符串值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25091,8 +25326,8 @@
         "line": 9,
         "upstream": "Gets the value of a convar as an integer",
         "refs": [],
-        "description": "按名称读取控制台变量的整数值，用于整数配置。",
-        "editorial": "inferred",
+        "description": "按名称读取控制台变量的整数值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25104,8 +25339,8 @@
         "line": 13,
         "upstream": "Gets the value of a convar as a float",
         "refs": [],
-        "description": "按名称读取控制台变量的浮点值，用于读取比例、时长等配置。",
-        "editorial": "inferred",
+        "description": "按名称读取控制台变量的浮点值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25117,8 +25352,8 @@
         "line": 17,
         "upstream": "Gets the value of a convar as a boolean",
         "refs": [],
-        "description": "按名称读取控制台变量的布尔值，用于读取开关配置。",
-        "editorial": "inferred",
+        "description": "按名称读取控制台变量的布尔值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25142,8 +25377,8 @@
         "line": 25,
         "upstream": "Sets the value of a convar with a string",
         "refs": [],
-        "description": "按名称将控制台变量设置为字符串值。",
-        "editorial": "inferred",
+        "description": "按名称设置控制台变量的字符串值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25155,8 +25390,8 @@
         "line": 29,
         "upstream": "Sets the value of a convar with an integer",
         "refs": [],
-        "description": "按名称将控制台变量设置为整数值。",
-        "editorial": "inferred",
+        "description": "按名称设置控制台变量的整数值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25168,8 +25403,8 @@
         "line": 33,
         "upstream": "Sets the value of a convar with a float",
         "refs": [],
-        "description": "按名称将控制台变量设置为浮点值。",
-        "editorial": "inferred",
+        "description": "按名称设置控制台变量的浮点值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25181,8 +25416,8 @@
         "line": 37,
         "upstream": "Sets the value of a convar with a boolean",
         "refs": [],
-        "description": "按名称将控制台变量设置为布尔值。",
-        "editorial": "inferred",
+        "description": "按名称设置控制台变量的布尔值。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -25207,8 +25442,8 @@
         "line": 29,
         "upstream": "Execute `cmd` on the local host",
         "refs": [],
-        "description": "在本地主机执行指定的控制台命令；不能据此推断具有远程客户端的执行权限。",
-        "editorial": "inferred",
+        "description": "在本地主机执行指定控制台命令。",
+        "editorial": "translated",
         "availability": "unverified"
       },
       {
@@ -27008,7 +27243,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 AI 可以感知并响应的声音事件。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27030,7 +27267,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 AI 可响应的声音事件，并指定声音所有者。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27052,7 +27291,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 AI 可响应的声音事件，并指定目标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27069,7 +27310,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建 AI 可响应的声音事件，同时指定所有者和目标。",
+        "editorial": "translated"
       }
     ]
   },
@@ -27106,7 +27349,9 @@
         "line": 9,
         "upstream": "Precache a weapon.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "预缓存指定武器资源。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27117,7 +27362,9 @@
         "line": 13,
         "upstream": "Precache a model.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "预缓存指定模型资源。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27128,7 +27375,9 @@
         "line": 17,
         "upstream": "Precache a material",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "预缓存指定材质资源。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27139,7 +27388,9 @@
         "line": 21,
         "upstream": "Precache an impact effects table.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "预缓存指定命中特效表。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27150,7 +27401,9 @@
         "line": 25,
         "upstream": "For more information about particles read the [native particle documentation](./particles.md)",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "预缓存指定粒子系统资源，相关接口见 ParticleSystem。",
+        "editorial": "translated"
       }
     ]
   },
@@ -27453,7 +27706,9 @@
         "line": 3,
         "upstream": "Get a count of how many distinct values the given enum has.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取指定持久化枚举包含的不同成员数量。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27464,7 +27719,9 @@
         "line": 7,
         "upstream": "Get a count of how many distinct values the given enum has.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按名称推测根据成员名查询持久化枚举索引；原文误用了枚举数量说明，返回语义待核实。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27475,7 +27732,9 @@
         "line": 11,
         "upstream": "Get a count of how many distinct values the given enum has.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按名称推测根据索引查询持久化枚举成员名；原文误用了枚举数量说明，返回语义待核实。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27486,7 +27745,9 @@
         "line": 15,
         "upstream": "Returns true if the given enum value contains the given value.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "检查指定值是否属于给定持久化枚举。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27497,7 +27758,9 @@
         "line": 19,
         "upstream": "Get a count of how many elements the given item has.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定持久化数据项所含元素数量。",
+        "editorial": "translated"
       }
     ]
   },
@@ -27520,7 +27783,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "加载 bakery 生成的 anim_recording 动画资源，只能从 rpak 加载。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27531,7 +27796,9 @@
         "line": 9,
         "upstream": "Returns the duration in seconds of the recorded anim.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取录制动画的持续时间，单位为秒。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27548,7 +27815,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "计算录制动画第一帧的位置，使动画参考原点和角度与指定原点和角度对齐。",
+        "editorial": "translated"
       }
     ]
   },
@@ -27606,7 +27875,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取铁驭出生点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27623,7 +27894,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取泰坦出生点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27640,7 +27913,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取空降舱出生点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27662,7 +27937,9 @@
             "target": "player"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定队伍的铁驭初始出生点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27679,7 +27956,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定队伍的泰坦初始出生点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -27696,7 +27975,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定队伍的空降舱初始出生点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28145,7 +28426,9 @@
         "line": 92,
         "upstream": "Shows the local player the dialog with the data from the struct.\n\n- `DialogData dialog` Instance of a DialogData struct\n\n**Example**\n\n```squirrel\nDialogData dialog\ndialog.message = \"Hello there\"\nOpenDialog( dialog )\n```",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "根据 DialogData 结构体向本地玩家显示对话框。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28156,7 +28439,9 @@
         "line": 106,
         "upstream": "Add one button to the given struct\n\n- `DialogData dialog` Instance of a DialogData struct\n\n- `string text` The Text that is shown on the button, supports some assets with `%ASSET PATH%`\n\n- `void functionref() callback` Function that is executed when the button is pressed.\n\n**Example**\n\n```squirrel\nvoid function SendDialogWithButton()\n{\n    DialogData dialog\n    dialog.message = \"Hello there\"\n    AddDialogButton(dialog, \"Button 1 %%$r2_ui/menus/loadout_icons/primary_weapon/primary_kraber%%\", void function():() {\n        printt( \"pressed button 1\" )\n    })\n    OpenDialog( dialog )\n}\n```",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "向 DialogData 添加按钮。text 为显示文本，支持部分 %ASSET PATH% 资源标记；callback 为点击时执行的无参函数。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28167,7 +28452,9 @@
         "line": 130,
         "upstream": "Adds a footer to the dialog struct\n\n- `DialogData dialog` Instance of a DialogData struct\n\n- `string text` The Text that is shown on the button, supports some assets with `%ASSET PATH%`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "向 DialogData 添加底部内容，text 支持部分 %ASSET PATH% 资源标记。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28178,7 +28465,9 @@
         "line": 139,
         "upstream": "- `DialogData dialog` Instance of a DialogData struct\n\n- Returns: `true` if the dialog with that struct is currently open, otherwise it returns `false`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断指定 DialogData 对应的对话框当前是否打开。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28189,7 +28478,9 @@
         "line": 145,
         "upstream": "- `string errorDetails` User facing information about the error",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "显示错误对话框，errorDetails 为向用户显示的错误详情。",
+        "editorial": "translated"
       }
     ],
     "types": [
@@ -28202,77 +28493,96 @@
         "fields": [
           {
             "signature": "var menu",
-            "upstream": "The instance of the menu"
+            "upstream": "The instance of the menu",
+            "description": "菜单实例。"
           },
           {
             "signature": "string header",
-            "upstream": "The headline of the dialog"
+            "upstream": "The headline of the dialog",
+            "description": "对话框标题。"
           },
           {
             "signature": "string message",
-            "upstream": "The body of text under the headline, it supports newline with `\\n`"
+            "upstream": "The body of text under the headline, it supports newline with `\\n`",
+            "description": "标题下方的正文，支持换行符。"
           },
           {
             "signature": "DialogMessageRuiData &ruiMessage",
-            "upstream": "Stores relevant RUI data"
+            "upstream": "Stores relevant RUI data",
+            "description": "关联 RUI 数据。"
           },
           {
             "signature": "array<int> messageColor = [161, 161, 161, 255]",
-            "upstream": "The colour of the message body, in the format of RGBA"
+            "upstream": "The colour of the message body, in the format of RGBA",
+            "description": "正文颜色，格式 RGBA。"
           },
           {
             "signature": "string image",
-            "upstream": "Path to the asset of the image displayed on the left of the text body"
+            "upstream": "Path to the asset of the image displayed on the left of the text body",
+            "description": "正文左侧图片资源路径。"
           },
           {
             "signature": "string rightImage = $\"\"",
-            "upstream": "Path to the asset of the image displayed on the right of the text body"
+            "upstream": "Path to the asset of the image displayed on the right of the text body",
+            "description": "正文右侧图片资源路径。"
           },
           {
             "signature": "bool forceChoice = false",
-            "upstream": "unknown"
+            "upstream": "unknown",
+            "description": "原文未说明该标志的用途。"
           },
           {
             "signature": "bool noChoice = false",
-            "upstream": "unknown"
+            "upstream": "unknown",
+            "description": "原文未说明该标志的用途。"
           },
           {
             "signature": "bool noChoiceWithNavigateBack = false",
-            "upstream": "unknown"
+            "upstream": "unknown",
+            "description": "原文未说明该标志的用途。"
           },
           {
             "signature": "bool showSpinner = false",
-            "upstream": "Sets the left image as an animated spinner"
+            "upstream": "Sets the left image as an animated spinner",
+            "description": "将左侧图片设为旋转等待动画。"
           },
           {
             "signature": "bool showPCBackButton = false",
-            "upstream": "Shows an additional button below all other buttons that closes the dialog for the client when pressed, works the same as pressing the `esc` button"
+            "upstream": "Shows an additional button below all other buttons that closes the dialog for the client when pressed, works the same as pressing the `esc` button",
+            "description": "在其他按钮下方显示关闭按钮，效果与按 Esc 相同。"
           },
           {
             "signature": "float inputDisableTime = 0",
-            "upstream": "How long it takes before the client is able to press a button"
+            "upstream": "How long it takes before the client is able to press a button",
+            "description": "用户可以按下按钮之前需等待的时间。"
           },
           {
             "signature": "table<int,bool> coloredButton",
-            "upstream": "The int is the index of the Button"
+            "upstream": "The int is the index of the Button",
+            "description": "以按钮索引为键的着色设置，布尔值具体语义待核实。"
           },
           {
             "signature": "bool darkenBackground = false",
-            "upstream": "Darkens the colour of the dialog window slightly"
+            "upstream": "Darkens the colour of the dialog window slightly",
+            "description": "略微加深对话框窗口颜色。"
           },
           {
             "signature": "bool useFullMessageHeight = false",
-            "upstream": "Creates a larger dialog window even if there is no text or buttons to fill that space"
+            "upstream": "Creates a larger dialog window even if there is no text or buttons to fill that space",
+            "description": "即使内容较少也使用较大的对话框高度。"
           },
           {
             "signature": "array<DialogButtonData> buttonData",
-            "upstream": "Stores the information added by the `AddDialogButton` function"
+            "upstream": "Stores the information added by the `AddDialogButton` function",
+            "description": "由 AddDialogButton 添加的按钮信息。"
           },
           {
             "signature": "array<DialogFooterData> footerData",
-            "upstream": "Stores the information added by the `AddDialogFooter` function"
+            "upstream": "Stores the information added by the `AddDialogFooter` function",
+            "description": "由 AddDialogFooter 添加的底部内容。"
           }
-        ]
+        ],
+        "description": "对话框配置及内容。"
       },
       {
         "kind": "struct",
@@ -28309,7 +28619,8 @@
             "signature": "float style3FontScale = 1.0",
             "upstream": ""
           }
-        ]
+        ],
+        "description": "对话框消息的 RUI 数据。"
       },
       {
         "kind": "struct",
@@ -28334,7 +28645,8 @@
             "signature": "bool startFocused",
             "upstream": ""
           }
-        ]
+        ],
+        "description": "对话框按钮信息。"
       },
       {
         "kind": "struct",
@@ -28351,7 +28663,8 @@
             "signature": "void functionref() activateFunc",
             "upstream": ""
           }
-        ]
+        ],
+        "description": "对话框底部信息。"
       }
     ]
   },
@@ -28374,7 +28687,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "注册普通 HUD 菜单；全部菜单注册并创建后执行初始化函数。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28391,7 +28706,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使用自定义创建函数注册 HUD 菜单；创建函数必须是原生函数，因为脚本不能动态创建 HUD 元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28428,7 +28745,9 @@
         "line": 71,
         "upstream": "Push a menu to the stack / open a menu",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将菜单压入菜单栈并打开。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28439,7 +28758,9 @@
         "line": 75,
         "upstream": "if `updateMenuPos` is not `null`, the menu is required to have a `ButtonFrame` element that is the main content reference.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "打开子菜单；updateMenuPos 不为 null 时，菜单必须包含作为主要内容参考的 ButtonFrame 元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28450,7 +28771,9 @@
         "line": 81,
         "upstream": "Get the menu reference",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定菜单引用。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28521,7 +28844,9 @@
         "line": 99,
         "upstream": "Close until the menu is the most recent opened.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "依次关闭菜单，直到指定菜单成为最近打开的菜单。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28552,7 +28877,9 @@
         "line": 109,
         "upstream": "Accepted events:\n\n* `eUIEvent.MENU_OPEN`\n\n* `eUIEvent.MENU_CLOSE`\n\n* `eUIEvent.MENU_SHOW`\n\n* `eUIEvent.MENU_HIDE`\n\n* `eUIEvent.MENU_NAVIGATE_BACK`\n\n* `eUIEvent.MENU_TAB_CHANGED`\n\n* `eUIEvent.MENU_ENTITLEMENTS_CHANGED`\n\n* `eUIEvent.MENU_INPUT_MODE_CHANGED`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "注册菜单事件处理器，支持 eUIEvent.MENU_OPEN、MENU_CLOSE、MENU_SHOW、MENU_HIDE、MENU_NAVIGATE_BACK、MENU_TAB_CHANGED、MENU_ENTITLEMENTS_CHANGED、MENU_INPUT_MODE_CHANGED。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28563,7 +28890,9 @@
         "line": 129,
         "upstream": "Accepted events:\n\n* `eUIEvent.PANEL_SHOW`\n\n* `eUIEvent.PANEL_HIDE`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "注册面板事件处理器，支持 eUIEvent.PANEL_SHOW 和 PANEL_HIDE。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28584,7 +28913,9 @@
         "line": 139,
         "upstream": "Add an event handler to an element.\n\nIf you have a reference to the element, use `Hud_AddEventHandler`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为指定元素注册事件处理器；已有元素引用时可使用 Hud_AddEventHandler。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28595,7 +28926,9 @@
         "line": 145,
         "upstream": "Add a event handler for every element of a class",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为指定类别的每个元素注册事件处理器。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28606,7 +28939,9 @@
         "line": 149,
         "upstream": "Get the last openend menu that isn't a dialog",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取最近打开的非对话框菜单。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28617,7 +28952,9 @@
         "line": 153,
         "upstream": "Returns `true` if the menu is a dialog.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断菜单是否为对话框。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28658,7 +28995,9 @@
         "line": 172,
         "upstream": "Debugging",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "输出菜单栈用于调试。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28679,7 +29018,9 @@
         "line": 178,
         "upstream": "Set the default focus element to be focused",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使菜单默认焦点元素获得焦点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28690,7 +29031,9 @@
         "line": 182,
         "upstream": "Like `FocusDefaultMenuItem` but excludes some menus.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "与 FocusDefaultMenuItem 类似，但排除部分菜单。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28701,7 +29044,9 @@
         "line": 198,
         "upstream": "Adds a footer to a menu.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为菜单添加底部选项。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28712,7 +29057,9 @@
         "line": 202,
         "upstream": "Adds a footer to a panel",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为面板添加底部选项。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28723,7 +29070,9 @@
         "line": 206,
         "upstream": "Update the footers of the active menu.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "更新当前活动菜单的底部选项。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28734,7 +29083,9 @@
         "line": 210,
         "upstream": "Change the text of a specific footer.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "修改指定底部选项的文本。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28755,7 +29106,9 @@
         "line": 9,
         "upstream": "Returns a reference to the menu the passed element is parented to",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定元素所属菜单引用。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28766,7 +29119,9 @@
         "line": 13,
         "upstream": "Returns the next higher parent of the element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取元素的直接父级。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28777,7 +29132,9 @@
         "line": 17,
         "upstream": "Returns `true` if the element has a child named like `childName`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否具有名为 childName 的子元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28788,7 +29145,9 @@
         "line": 21,
         "upstream": "Returns the child element of the passed element named like `childName`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取指定名称的子元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28799,7 +29158,9 @@
         "line": 25,
         "upstream": "Returns all children that have the given class",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取具有指定类别的全部子元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28820,7 +29181,9 @@
         "line": 31,
         "upstream": "Returns the script ID of the element declared in the .menu file",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取 .menu 文件中为元素声明的脚本 ID。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28831,7 +29194,9 @@
         "line": 35,
         "upstream": "Returns the currently focused element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取当前具有焦点的元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28842,7 +29207,9 @@
         "line": 41,
         "upstream": "Set the position of the element **relative** to the base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素相对于基础位置的坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28853,7 +29220,9 @@
         "line": 45,
         "upstream": "Returns an array of type `int[2]` as a `var`. The position is **relative** to the element's base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取相对于基础位置的坐标，以 var 承载两个整数的数组返回。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28864,7 +29233,9 @@
         "line": 49,
         "upstream": "Only change the x position relative to the base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "仅修改相对于基础位置的 X 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28875,7 +29246,9 @@
         "line": 53,
         "upstream": "Only change the y position relative to the base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "仅修改相对于基础位置的 Y 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28886,7 +29259,9 @@
         "line": 57,
         "upstream": "Returns the x position of the element relative to it's base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取相对于基础位置的 X 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28897,7 +29272,9 @@
         "line": 61,
         "upstream": "Returns the y position of the element relative to it's base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取相对于基础位置的 Y 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28908,7 +29285,9 @@
         "line": 65,
         "upstream": "Set the position of this element to it's base position.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将元素恢复至基础位置。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28919,7 +29298,9 @@
         "line": 69,
         "upstream": "Returns an orray of type `int[2]` as a `var`. Base position is always `[0,0]`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "以 var 返回两个整数的基础位置数组，原文称基础位置始终为 [0,0]。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28930,7 +29311,9 @@
         "line": 73,
         "upstream": "Returns the base x of this element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素的基础 X 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28941,7 +29324,9 @@
         "line": 77,
         "upstream": "Returns the base y of this element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素的基础 Y 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28952,7 +29337,9 @@
         "line": 81,
         "upstream": "Returns an array of type `int[2]` as a `var`. Absolute coordinates on the screen of this element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "以 var 返回两个整数的数组，表示屏幕绝对坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28963,7 +29350,9 @@
         "line": 85,
         "upstream": "Returns the absolute x position on the screen of this element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素在屏幕上的绝对 X 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28974,7 +29363,9 @@
         "line": 89,
         "upstream": "Returns the absolute y position of the screen of this element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素在屏幕上的绝对 Y 坐标。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28985,7 +29376,9 @@
         "line": 117,
         "upstream": "Returns the angles of the element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素旋转角度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -28996,7 +29389,9 @@
         "line": 121,
         "upstream": "Set the angles of the element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素旋转角度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29007,7 +29402,9 @@
         "line": 125,
         "upstream": "Only change the sibling pinned to",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "仅修改元素绑定的同级元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29018,7 +29415,9 @@
         "line": 131,
         "upstream": "Make this element visible",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使元素可见。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29029,7 +29428,9 @@
         "line": 135,
         "upstream": "Make this element invisible",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "使元素不可见。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29040,7 +29441,9 @@
         "line": 139,
         "upstream": "Returns `true` if the element is visible",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否可见。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29051,7 +29454,9 @@
         "line": 143,
         "upstream": "Set if the element is visible",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素可见状态。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29062,7 +29467,9 @@
         "line": 147,
         "upstream": "Set the color of the element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素颜色。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29073,7 +29480,9 @@
         "line": 159,
         "upstream": "Change the opacity of the element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素透明度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29114,7 +29523,9 @@
         "line": 169,
         "upstream": "Change the opacity of the element over time",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在指定时间内改变元素透明度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29125,7 +29536,9 @@
         "line": 173,
         "upstream": "Change the opacity of the element over time after a delay",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "延迟一段时间后，在指定时长内改变元素透明度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29136,7 +29549,9 @@
         "line": 179,
         "upstream": "Returns the current width of the element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素当前宽度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29147,7 +29562,9 @@
         "line": 183,
         "upstream": "Set the width of an element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素宽度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29158,7 +29575,9 @@
         "line": 187,
         "upstream": "Returns the width an element got initialized with.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素初始化时的宽度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29169,7 +29588,9 @@
         "line": 191,
         "upstream": "Returns the current height of an element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素当前高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29180,7 +29601,9 @@
         "line": 195,
         "upstream": "Set the height of an element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29191,7 +29614,9 @@
         "line": 199,
         "upstream": "Returns the height an element got initialized with.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素初始化时的高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29202,7 +29627,9 @@
         "line": 203,
         "upstream": "Returns an array of type `int[2]` as a `var`. The first index is width and the second height of the element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "以 var 返回两个整数的数组，依次为宽度和高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29213,7 +29640,9 @@
         "line": 207,
         "upstream": "Set width and height of the element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "同时设置元素宽度和高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29224,7 +29653,9 @@
         "line": 211,
         "upstream": "Returns the width and height values the element got initialized with as an array of type `int[2]` as `var`.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "以 var 返回两个整数的数组，依次为元素初始化宽度和高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29235,7 +29666,9 @@
         "line": 221,
         "upstream": "Set the width of the element calculated with a factor.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按比例因子计算并设置元素宽度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29246,7 +29679,9 @@
         "line": 225,
         "upstream": "Set the height of the element calculated with a factor.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按比例因子计算并设置元素高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29257,7 +29692,9 @@
         "line": 229,
         "upstream": "Return to base width and height",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "恢复元素初始化宽度和高度。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29268,7 +29705,9 @@
         "line": 235,
         "upstream": "Set the text content of this element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素显示文本。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29279,7 +29718,9 @@
         "line": 239,
         "upstream": "Returns the current text of the element. Useful for text inputs",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取元素当前文本，可用于读取输入框内容。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29290,7 +29731,9 @@
         "line": 243,
         "upstream": "Set the text of an rui, if the element contains an rui that takes string input.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "若元素包含接受字符串输入的 RUI，则设置该 RUI 的文本。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29321,7 +29764,9 @@
         "line": 253,
         "upstream": "Returns `true` if the element is locked.\n\nLocked elements are visible, can be focused and selected but don't trigger events and play a locked sound if they are selected",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否锁定；锁定元素仍可见、可获得焦点和被选择，但不触发事件，选择时播放锁定音效。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29332,7 +29777,9 @@
         "line": 259,
         "upstream": "Set this element locked status",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素锁定状态。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29343,7 +29790,9 @@
         "line": 263,
         "upstream": "Returns `true` if the element is enabled\n\nDisabled elements are visible but can't be focused or selected and don't trigger events.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否启用；禁用元素仍可见，但不能获得焦点、被选择或触发事件。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29354,7 +29803,9 @@
         "line": 269,
         "upstream": "Set this element to be enabled / disabled",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "启用或禁用元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29365,7 +29816,9 @@
         "line": 273,
         "upstream": "Returns `true` if this element is focused\n\nFocused elements will be selected when pressing enter",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否具有焦点；具有焦点的元素在按 Enter 时会被选择。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29376,7 +29829,9 @@
         "line": 279,
         "upstream": "Set the element to be focused",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素焦点。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29387,7 +29842,9 @@
         "line": 283,
         "upstream": "Returns `true` if this element is selected",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否被选中。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29398,7 +29855,9 @@
         "line": 287,
         "upstream": "Set this element to be selected / not unselected",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置或取消元素选中状态。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29409,7 +29868,9 @@
         "line": 291,
         "upstream": "Select this element and all children",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "选中指定元素及其全部子元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29420,7 +29881,9 @@
         "line": 295,
         "upstream": "Returns `true` if the element is a label",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否为文本标签。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29431,7 +29894,9 @@
         "line": 301,
         "upstream": "Returns `true` if this element can contain ruis",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "判断元素是否可以容纳 RUI。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29442,7 +29907,9 @@
         "line": 305,
         "upstream": "Returns the rui instance of this element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取元素对应的 RUI 实例。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29453,7 +29920,9 @@
         "line": 311,
         "upstream": "Set the element that will be selected when navigating up (arrow up) from this selected element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置从当前元素向上导航时选择的元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29464,7 +29933,9 @@
         "line": 315,
         "upstream": "Set the element that will be selected when navigating up (arrow up) from this selected element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置从当前元素向下导航时选择的元素；原文误写为向上。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29475,7 +29946,9 @@
         "line": 319,
         "upstream": "Set the element that will be selected when navigating left (arrow left) from this selected element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置从当前元素向左导航时选择的元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29486,7 +29959,9 @@
         "line": 323,
         "upstream": "Set the element that will be selected when navigating right (arrow right) from this selected element.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置从当前元素向右导航时选择的元素。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29497,7 +29972,9 @@
         "line": 329,
         "upstream": "Fire the specified event for the element",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为指定元素触发给定事件。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29508,7 +29985,9 @@
         "line": 333,
         "upstream": "Handle an event for the element\n\nAccepted events:\n\n* `UIE_CLICK`\n\n* `UIE_GET_FOCUS`\n\n* `UIE_LOSE_FOCUS`\n\n* `UIE_CHANGE`",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为元素注册事件处理器，支持 UIE_CLICK、UIE_GET_FOCUS、UIE_LOSE_FOCUS、UIE_CHANGE。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29535,7 +30014,9 @@
             "target": "asset"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置元素显示的图片，要求元素 ControlName 支持图片。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -29741,11 +30222,13 @@
         "fields": [
           {
             "signature": "(ElementName)",
-            "upstream": "This isn't a regular property and comes **before** the opening bracket\n\n    Unique string identifier used in scripts to look up an element. Every element is required to have a name."
+            "upstream": "This isn't a regular property and comes **before** the opening bracket\n\n    Unique string identifier used in scripts to look up an element. Every element is required to have a name.",
+            "description": "元素唯一字符串名称，写在左大括号之前，所有元素必须具备名称。"
           },
           {
             "signature": "ControlName",
-            "upstream": "Controls what type of Component the element is and what parameters have an effect. Every element is required to have control name."
+            "upstream": "Controls what type of Component the element is and what parameters have an effect. Every element is required to have control name.",
+            "description": "决定组件类型及有效参数，每个元素都必须声明。"
           },
           {
             "signature": "InheritProperties",
@@ -29753,55 +30236,68 @@
           },
           {
             "signature": "controlSettingsFile",
-            "upstream": "Load a `.res` file. All elements in the settings file are instantiated and set as children of the element.\n\n    `Hud_GetChild` only works if the parent element is (has the `ControlName`) a **CNestedPanel**!"
+            "upstream": "Load a `.res` file. All elements in the settings file are instantiated and set as children of the element.\n\n    `Hud_GetChild` only works if the parent element is (has the `ControlName`) a **CNestedPanel**!",
+            "description": "加载 .res 文件，将其元素实例化为子元素；只有父元素 ControlName 为 CNestedPanel 时 Hud_GetChild 才可用。"
           },
           {
             "signature": "classname",
-            "upstream": "Classname used for identifying groups of elements"
+            "upstream": "Classname used for identifying groups of elements",
+            "description": "用于识别元素组的类别名。"
           },
           {
             "signature": "scriptID",
-            "upstream": "Set an unique integer id for this element that's retrievable in script."
+            "upstream": "Set an unique integer id for this element that's retrievable in script.",
+            "description": "为元素指定脚本可读取的唯一整数 ID。"
           },
           {
             "signature": "xpos",
-            "upstream": "Set the base x position relative to the element's sibling position.\n\n    inverted when attached to the left corner or smth"
+            "upstream": "Set the base x position relative to the element's sibling position.\n\n    inverted when attached to the left corner or smth",
+            "description": "相对于同级元素的基础 X 坐标；原文提到某些左角绑定可能反转方向，细节待核实。"
           },
           {
             "signature": "ypos",
-            "upstream": "Set the base y position relative to the element's sibling position.\n\n    inverted when attached to the top corner or smth"
+            "upstream": "Set the base y position relative to the element's sibling position.\n\n    inverted when attached to the top corner or smth",
+            "description": "相对于同级元素的基础 Y 坐标；原文提到某些顶角绑定可能反转方向，细节待核实。"
           },
           {
             "signature": "zpos",
-            "upstream": "The layer this element sits in. Elements with a higher z will be prioritized to be selected / focused. They are also drawn on top of elements with a lower z position."
+            "upstream": "The layer this element sits in. Elements with a higher z will be prioritized to be selected / focused. They are also drawn on top of elements with a lower z position.",
+            "description": "元素层级，较高 z 值优先获得焦点和选择，并绘制在低层级之上。"
           },
           {
             "signature": "wide",
-            "upstream": "Set the base width of this element."
+            "upstream": "Set the base width of this element.",
+            "description": "设置元素基础宽度。"
           },
           {
             "signature": "tall",
-            "upstream": "Set the base height of this element."
+            "upstream": "Set the base height of this element.",
+            "description": "设置元素基础高度。"
           },
           {
             "signature": "scale",
-            "upstream": "Float that scales the element."
+            "upstream": "Float that scales the element.",
+            "description": "用于缩放元素的浮点比例。"
           },
           {
             "signature": "labelText",
-            "upstream": "Set the label text of this element, if it is a Label."
+            "upstream": "Set the label text of this element, if it is a Label.",
+            "description": "设置 Label 类型元素的标签文本。"
           },
           {
             "signature": "textAlignment",
-            "upstream": "Controls the element boundary point the element's text gets aligned with. `east` -> Left, `north` -> Top, `west` -> Right, `south` Bottom.\n\n    You can also combine the directions like this: `north-west`."
+            "upstream": "Controls the element boundary point the element's text gets aligned with. `east` -> Left, `north` -> Top, `west` -> Right, `south` Bottom.\n\n    You can also combine the directions like this: `north-west`.",
+            "description": "控制文本与元素边界对齐位置；原文列出 east 为左、north 为上、west 为右、south 为下，也可组合，如 north-west。"
           },
           {
             "signature": "allcaps",
-            "upstream": "Controls if the text of this element is rendered in all caps. Defaults to 0."
+            "upstream": "Controls if the text of this element is rendered in all caps. Defaults to 0.",
+            "description": "控制是否全部使用大写字母，默认 0。"
           },
           {
             "signature": "font",
-            "upstream": "Set the text font of this element."
+            "upstream": "Set the text font of this element.",
+            "description": "设置元素字体。"
           },
           {
             "signature": "textinsetx",
@@ -29825,15 +30321,18 @@
           },
           {
             "signature": "NoWrap",
-            "upstream": "don't wrape text"
+            "upstream": "don't wrape text",
+            "description": "禁止文本换行。"
           },
           {
             "signature": "wrap",
-            "upstream": "wrap text from east"
+            "upstream": "wrap text from east",
+            "description": "从 east 方向换行。"
           },
           {
             "signature": "centerwrap",
-            "upstream": "wrap text from center"
+            "upstream": "wrap text from center",
+            "description": "从中心换行。"
           },
           {
             "signature": "keyboardTitle",
@@ -29853,7 +30352,8 @@
           },
           {
             "signature": "multiline",
-            "upstream": "Set if the text input supports multiline input."
+            "upstream": "Set if the text input supports multiline input.",
+            "description": "设置文本输入是否支持多行。"
           },
           {
             "signature": "use_proportional_insets",
@@ -29861,15 +30361,18 @@
           },
           {
             "signature": "pin_to_sibling",
-            "upstream": "Controls the sibling this element will be pinned to. Takes an element's name as a parameter."
+            "upstream": "Controls the sibling this element will be pinned to. Takes an element's name as a parameter.",
+            "description": "指定当前元素所绑定的同级元素名称。"
           },
           {
             "signature": "pin_corner_to_sibling",
-            "upstream": "Sets which corner of this element is pinned to the sibling."
+            "upstream": "Sets which corner of this element is pinned to the sibling.",
+            "description": "指定当前元素用于绑定的角点。"
           },
           {
             "signature": "pin_to_sibling_corner",
-            "upstream": "Set to which corner of the sibling this element is pinned to."
+            "upstream": "Set to which corner of the sibling this element is pinned to.",
+            "description": "指定同级元素上被绑定的角点。"
           },
           {
             "signature": "pinCorner",
@@ -29881,7 +30384,8 @@
           },
           {
             "signature": "image",
-            "upstream": "vgui asset to render"
+            "upstream": "vgui asset to render",
+            "description": "指定要渲染的 VGUI 图片资源。"
           },
           {
             "signature": "scaleImage",
@@ -29893,11 +30397,13 @@
           },
           {
             "signature": "drawColor",
-            "upstream": "apply this color on top. Format is \"r g b a\"."
+            "upstream": "apply this color on top. Format is \"r g b a\".",
+            "description": "在图像上叠加颜色，格式 r g b a。"
           },
           {
             "signature": "fillcolor",
-            "upstream": "Fill transparent pixels with this color. Format is \"r g b a\""
+            "upstream": "Fill transparent pixels with this color. Format is \"r g b a\"",
+            "description": "用指定颜色填充透明像素，格式 r g b a。"
           },
           {
             "signature": "navUp",
@@ -29925,11 +30431,13 @@
           },
           {
             "signature": "visible",
-            "upstream": "Controls if this element is rendered. Defaults to 1."
+            "upstream": "Controls if this element is rendered. Defaults to 1.",
+            "description": "控制是否渲染元素，默认 1。"
           },
           {
             "signature": "enable",
-            "upstream": "Controls if this element starts enabled. Defaults to 1."
+            "upstream": "Controls if this element starts enabled. Defaults to 1.",
+            "description": "控制元素初始是否启用，默认 1。"
           },
           {
             "signature": "auto_wide_to_contents",
@@ -29945,7 +30453,8 @@
           },
           {
             "signature": "enabled",
-            "upstream": "Controls if this element is enabled. Only enabled elements can be focused / selected. Defaults to 1."
+            "upstream": "Controls if this element is enabled. Only enabled elements can be focused / selected. Defaults to 1.",
+            "description": "控制元素是否启用；只有启用元素可以获得焦点或被选择，默认 1。"
           },
           {
             "signature": "destination",
@@ -30141,7 +30650,8 @@
           },
           {
             "signature": "PaintBackgroundType",
-            "upstream": "// 0 for normal(opaque), 1 for single texture from Texture1, and 2 for rounded box w/ four corner textures"
+            "upstream": "// 0 for normal(opaque), 1 for single texture from Texture1, and 2 for rounded box w/ four corner textures",
+            "description": "背景绘制方式：0 普通不透明背景，1 使用 Texture1 单张纹理，2 使用四角纹理绘制圆角框。"
           },
           {
             "signature": "ConVar",
@@ -30201,19 +30711,23 @@
           },
           {
             "signature": "$WIN32",
-            "upstream": "game is running on 32 bit windows"
+            "upstream": "game is running on 32 bit windows",
+            "description": "游戏运行在 32 位 Windows。"
           },
           {
             "signature": "$WINDOWS",
-            "upstream": "game is running on windows"
+            "upstream": "game is running on windows",
+            "description": "游戏运行在 Windows。"
           },
           {
             "signature": "$DURANGO",
-            "upstream": "game is running on xbox"
+            "upstream": "game is running on xbox",
+            "description": "游戏运行在 Xbox。"
           },
           {
             "signature": "$PS4",
-            "upstream": "game is running on a PS4"
+            "upstream": "game is running on a PS4",
+            "description": "游戏运行在 PS4。"
           },
           {
             "signature": "$GAMECONSOLE",
@@ -30221,59 +30735,73 @@
           },
           {
             "signature": "$WIDESCREEN_16_9",
-            "upstream": "game resolution is 16/9"
+            "upstream": "game resolution is 16/9",
+            "description": "游戏分辨率宽高比为 16:9。"
           },
           {
             "signature": "$LANGUAGE",
-            "upstream": "the game's language.\n\n    ```text\n    // use allcaps only in russian\n    allCaps        0  [!$RUSSIAN]\n    allCaps        1  [$RUSSIAN]\n    ```\n\n\n\nOn top of that, logical operators like `!`, `&&` and `||` are available as well."
+            "upstream": "the game's language.\n\n    ```text\n    // use allcaps only in russian\n    allCaps        0  [!$RUSSIAN]\n    allCaps        1  [$RUSSIAN]\n    ```\n\n\n\nOn top of that, logical operators like `!`, `&&` and `||` are available as well.",
+            "description": "游戏语言条件，可与逻辑非、逻辑与、逻辑或运算符组合。"
           },
           {
             "signature": "CENTER",
-            "upstream": "The calculated center of the element"
+            "upstream": "The calculated center of the element",
+            "description": "元素计算后的中心位置。"
           },
           {
             "signature": "TOP",
-            "upstream": "Element's top y bounds, x axis center."
+            "upstream": "Element's top y bounds, x axis center.",
+            "description": "元素顶部 Y 边界与 X 轴中心。"
           },
           {
             "signature": "BOTTOM",
-            "upstream": "Element's lowest y bounds, x axis center."
+            "upstream": "Element's lowest y bounds, x axis center.",
+            "description": "元素底部 Y 边界与 X 轴中心。"
           },
           {
             "signature": "LEFT",
-            "upstream": "Element's lowest x bounds, y axis center."
+            "upstream": "Element's lowest x bounds, y axis center.",
+            "description": "元素最左 X 边界与 Y 轴中心。"
           },
           {
             "signature": "RIGHT",
-            "upstream": "Element's highest x bounds, y axis center."
+            "upstream": "Element's highest x bounds, y axis center.",
+            "description": "元素最右 X 边界与 Y 轴中心。"
           },
           {
             "signature": "TOP_LEFT",
-            "upstream": "Top left corner"
+            "upstream": "Top left corner",
+            "description": "左上角。"
           },
           {
             "signature": "TOP_RIGHT",
-            "upstream": "Top right corner"
+            "upstream": "Top right corner",
+            "description": "右上角。"
           },
           {
             "signature": "BOTTOM_LEFT",
-            "upstream": "Bottom left corner"
+            "upstream": "Bottom left corner",
+            "description": "左下角。"
           },
           {
             "signature": "BOTTOM_RIGHT",
-            "upstream": "Bottom right corner"
+            "upstream": "Bottom right corner",
+            "description": "右下角。"
           },
           {
             "signature": "%x",
-            "upstream": "x percent of the screen.\n\n    ```\n    // cover the entire screen\n    width   %100\n    height  %100\n    ```"
+            "upstream": "x percent of the screen.\n\n    ```\n    // cover the entire screen\n    width   %100\n    height  %100\n    ```",
+            "description": "屏幕尺寸的 x 百分比。"
           },
           {
             "signature": "fx",
-            "upstream": "use 100%"
+            "upstream": "use 100%",
+            "description": "使用 100% 尺寸。"
           },
           {
             "signature": "c+/-x",
-            "upstream": "something with the screen edges not exactly sure how positions get calculated"
+            "upstream": "something with the screen edges not exactly sure how positions get calculated",
+            "description": "与屏幕边缘有关的坐标写法；原文不确定具体计算方式。"
           }
         ]
       }
@@ -30298,7 +30826,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "在相对于父对象的位置创建平面拓扑，right 和 down 为相对原点的尺寸向量，单位为像素；用屏幕宽高构造两个向量可从左上角覆盖屏幕。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -30315,7 +30845,9 @@
             "target": "vector"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "创建弧形球面拓扑；right 和 down 表示角度而非相对位置，宽高由各自参数控制。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -30326,7 +30858,9 @@
         "line": 30,
         "upstream": "This destroys the passed topology. However, ruis that are already drawn on top of it do **not** get destroyed.",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "销毁指定拓扑；已绘制在其上的 RUI 不会随之销毁，需单独清理。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -30343,7 +30877,9 @@
             "target": "entity"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "将拓扑绑定到锚点实体，使其随父实体移动和旋转；相对位置设为零向量即可在父实体位置渲染。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
@@ -30354,7 +30890,9 @@
         "line": 40,
         "upstream": "Update the position and dimensions of the topology",
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "更新拓扑的位置及尺寸。",
+        "editorial": "translated"
       },
       {
         "kind": "function",
