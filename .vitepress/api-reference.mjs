@@ -5,10 +5,10 @@ const anchor=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const pathFor=id=>'/development/'+id;
 const visibleParent=id=>{let p=objects[id].parent;while(p&&objects[p].hidden)p=objects[p].parent;return p};
 const link=(id,name,label)=>'['+(label||name||objects[id].name)+']('+pathFor(id)+'.md'+(name?'#'+entryAnchorFor(id,name):'')+')';
-const vms=vm=>vm==='SERVER / CLIENT'?['SERVER','CLIENT']:['SERVER','CLIENT','UI'].includes(vm)?[vm]:[];
+const vms=vm=>vm.split(' / ').filter(v=>['SERVER','CLIENT','UI'].includes(v));
 function entriesFor(id,seen=new Set()){
   if(seen.has(id))throw Error('Cyclic parent '+id);seen.add(id);
-  const o=objects[id], own=o.entries.filter(e=>!['removed','internal','developer-unverified'].includes(e.availability));if(!o.parent)return own;
+  const o=objects[id], own=o.entries.filter(e=>e.sourceAudit && !['removed','internal','developer-unverified'].includes(e.availability) && e.description);if(!o.parent)return own;
   const allowed=['CTurret','CNPC_Drone','CParticleSystem','CEnvExplosion'].includes(o.native)?['SERVER']:o.native==='CTitan_Cockpit'?['CLIENT']:['SERVER','CLIENT'];
   for(const e of entriesFor(o.parent,new Set(seen)).filter(e=>e.kind==='method')){
     const remaining=vms(e.vm).filter(v=>allowed.includes(v)&&!own.some(a=>a.kind==='method'&&a.name===e.name&&vms(a.vm).includes(v)));
@@ -58,7 +58,7 @@ function renderEntry(es,id,entryAnchor=anchor(es[0].name)){
     const desc=a.description||'用途尚未核实，暂仅提供上游签名。';
     if(a.vm!=='未注明'||desc)out.push((a.vm==='未注明'?'':'**'+a.vm+'**'+(desc?' · ':''))+desc,'');
     out.push('```cpp',a.compact||a.signature,'```','');
-    if(a.upstream&&(!a.editorial || a.editorial==='inferred'))throw Error('Missing Chinese source review: '+a.name);
+    if(!a.sourceAudit || !/[\u3400-\u9fff]/.test(a.description||''))throw Error('Missing audited API description: '+a.name);
     if(a.callback?.length)out.push('| 回调参数 | 类型 | 说明 |','| --- | --- | --- |',...a.callback.map(([n,t,r,d])=>'| `'+n+'` | `'+t+'`'+(r&&objects[r]?' · '+link(r):'')+' | '+d+' |'),'');
     const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id&&!a.callback?.some(row=>row[0]===r.label));
     if(refs.length)out.push('**相关对象：** '+[...new Map(refs.map(r=>[r.label+'|'+r.target,r])).values()].map(r=>'`'+r.label+'` → '+link(r.target)).join(' · '),'');
@@ -70,7 +70,7 @@ function renderEntry(es,id,entryAnchor=anchor(es[0].name)){
 export function renderApi(id){
   const o=objects[id];if(!o)throw Error('Unknown object '+id);
   const out=[o.description,''];const parent=visibleParent(id);if(parent)out.push('父对象：'+link(parent),'');
-  if(id==='damageinfo')out.push('获取伤害信息：'+link('player','AddCallback_OnPlayerKilled')+' · '+link('entity','AddDamageCallback'),'');
+  if(id==='damageinfo'){const access=[['player','AddCallback_OnPlayerKilled'],['entity','AddDamageCallback']].filter(([t,n])=>entriesFor(t).some(e=>e.name===n));if(access.length)out.push('获取伤害信息：'+access.map(([t,n])=>link(t,n)).join(' · '),'')}
   const all=entriesFor(id), ids=anchorsFor(id);
   for(const [kind,label,slug] of groups){
     out.push('## '+label+' {#'+slug+'}','');const grouped=new Map();
@@ -80,8 +80,9 @@ export function renderApi(id){
   if(o.types?.length){out.push('## 数据类型 {#types}','');for(const [i,t] of o.types.entries()){out.push('### '+t.name+' {#'+ids.types.get(i)+'}','',t.description||'原文未提供类型用途说明。','','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.description?' — '+f.description:(f.upstream?' — 原文说明待翻译。':'')));out.push('','---','')}}
   return out.join('\n');
 }
-function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}
-export const apiSidebar=[{text:'API Reference',link:'/development/'},...Object.keys(objects).filter(k=>!objects[k].hidden&&!visibleParent(k)).map(item)];
+function hasContent(id){return entriesFor(id).length>0 || !!objects[id].types?.length || Object.keys(objects).some(k=>!objects[k].hidden&&visibleParent(k)===id&&hasContent(k))}
+function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id&&hasContent(k)).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}
+export const apiSidebar=[{text:'API Reference',link:'/development/'},...Object.keys(objects).filter(k=>!objects[k].hidden&&!visibleParent(k)&&hasContent(k)).map(item)];
 export function apiReferencePlugin(md){md.core.ruler.before('block','eaststar_api_reference',state=>{state.src=state.src.replace(/^<!-- eaststar-api:([a-z]+) -->[ \t]*$/gm,(_,id)=>renderApi(id))})}
 for(const [id,o] of Object.entries(objects)){for(const e of o.entries){if(!e.signature||!groups.some(([k])=>k===e.kind))throw Error('Invalid entry '+id);for(const r of e.refs||[])if(!objects[r.target])throw Error('Invalid reference '+r.target)}if(!o.hidden)validatePage(id)}
 

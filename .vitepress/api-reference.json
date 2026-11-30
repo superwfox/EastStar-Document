@@ -41,7 +41,15 @@
         "description": "销毁实体；用于清理不再需要的游戏对象。",
         "compact": "ent.Destroy()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1623,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1623",
+          "receiver": "ent",
+          "sample": "ent.Destroy()"
+        }
       },
       {
         "name": "Signal",
@@ -53,7 +61,15 @@
         "upstream": ":doc:`../../native/async`\n\nSignals on this entity",
         "description": "向实体发出指定名称的信号，用于线程之间的事件通知。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 69,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L69",
+          "receiver": "player",
+          "sample": "player.Signal( \"PilotHealthRegenThink\" )"
+        }
       },
       {
         "name": "EndSignal",
@@ -65,7 +81,15 @@
         "upstream": "Ends this thread when the identifier is signaled on this entity",
         "description": "为当前线程注册终止条件，实体收到指定信号时结束线程。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 27,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L27",
+          "receiver": "player",
+          "sample": "player.EndSignal( \"OnDestroy\" )"
+        }
       },
       {
         "name": "WaitSignal",
@@ -77,7 +101,15 @@
         "upstream": "Halts this thread until a signal is activated for this entity",
         "description": "暂停当前线程，直到该实体收到指定名称的信号。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 976,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L976",
+          "receiver": "attacker",
+          "sample": "attacker.WaitSignal( signal )"
+        }
       },
       {
         "name": "ConnectOutput",
@@ -175,7 +207,15 @@
         "example": "vector position = ent.GetOrigin()",
         "compact": "vector value = ent.GetOrigin()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1200,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1200",
+          "receiver": "titan",
+          "sample": "vector origin = titan.GetOrigin() + Vector( 0, 0, 600 )"
+        }
       },
       {
         "name": "EyeAngles",
@@ -195,7 +235,15 @@
         "compact": "vector value = ent.EyeAngles()",
         "description": "读取实体视线朝向角度，用于视线、瞄准及方向逻辑。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 185,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L185",
+          "receiver": "attackedEnt",
+          "sample": "vector entAngles = attackedEnt.EyeAngles()"
+        }
       },
       {
         "name": "EyePosition",
@@ -236,7 +284,15 @@
         "example": "entity owner = ent.GetOwner()",
         "compact": "entity value = ent.GetOwner()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 218,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L218",
+          "receiver": "ent",
+          "sample": "if ( ent.GetOwner() != attacker && ent.GetBossPlayer() != attacker )"
+        }
       },
       {
         "name": "GetBossPlayer",
@@ -253,7 +309,17 @@
           }
         ],
         "compact": "entity value = ent.GetBossPlayer()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取实体关联的 boss 玩家，用于将自动泰坦等单位的行为归属至对应玩家；返回值可能为空。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 218,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L218",
+          "receiver": "ent",
+          "sample": "if ( ent.GetOwner() != attacker && ent.GetBossPlayer() != attacker )"
+        }
       },
       {
         "name": "SetBossPlayer",
@@ -282,7 +348,15 @@
         "compact": "string value = ent.GetClassName()",
         "description": "取得实体的内部类名；某些类型可能返回标识名。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1574,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1574",
+          "receiver": "ent",
+          "sample": "switch ( ent.GetClassName() )"
+        }
       },
       {
         "name": "IsNPC",
@@ -295,7 +369,15 @@
         "description": "判断当前实体是否是 NPC。",
         "compact": "bool value = ent.IsNPC()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 224,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L224",
+          "receiver": "ent",
+          "sample": "if ( ent.IsNPC() && ent.ai.preventOwnerDamage )"
+        }
       },
       {
         "name": "IsTitan",
@@ -308,7 +390,15 @@
         "description": "判断当前实体是否处于泰坦类型或形态。",
         "compact": "bool value = ent.IsTitan()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 261,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L261",
+          "receiver": "ent",
+          "sample": "if ( ent.IsTitan() )"
+        }
       },
       {
         "name": "IsHuman",
@@ -347,7 +437,15 @@
         "compact": "bool value = ent.IsPhaseShifted()",
         "description": "判断实体是否正在相位移动。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 96,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L96",
+          "receiver": "player",
+          "sample": "if ( player.IsPhaseShifted() )"
+        }
       },
       {
         "name": "IsPlayer",
@@ -367,7 +465,15 @@
         ],
         "compact": "bool value = ent.IsPlayer()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 250,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L250",
+          "receiver": "ent",
+          "sample": "if ( ent.IsPlayer() )"
+        }
       },
       {
         "name": "IsProjectile",
@@ -380,7 +486,15 @@
         "compact": "bool value = ent.IsProjectile()",
         "description": "判断实体是否为投射物。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 266,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L266",
+          "receiver": "ent",
+          "sample": "if ( ent.IsProjectile() )"
+        }
       },
       {
         "name": "GetModelName",
@@ -451,7 +565,15 @@
         "compact": "entity value = ent.GetParent()",
         "description": "获取当前实体绑定的父实体。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1981,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1981",
+          "receiver": "ent",
+          "sample": "entity parentEnt = ent.GetParent()"
+        }
       },
       {
         "name": "SetValueForModelKey",
@@ -511,7 +633,15 @@
         "example": "int maxHealth = ent.GetMaxHealth()",
         "compact": "int value = ent.GetMaxHealth()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 44,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L44",
+          "receiver": "player",
+          "sample": "if ( player.GetHealth() == player.GetMaxHealth() )"
+        }
       },
       {
         "name": "GetHealth",
@@ -525,7 +655,15 @@
         "example": "int health = ent.GetHealth()",
         "compact": "int value = ent.GetHealth()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 44,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L44",
+          "receiver": "player",
+          "sample": "if ( player.GetHealth() == player.GetMaxHealth() )"
+        }
       },
       {
         "name": "GetShieldHealth",
@@ -538,7 +676,15 @@
         "compact": "int value = ent.GetShieldHealth()",
         "description": "读取实体当前护盾生命值。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 133,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L133",
+          "receiver": "player",
+          "sample": "int shieldHealth = player.GetShieldHealth()"
+        }
       },
       {
         "name": "GetShieldHealthMax",
@@ -602,7 +748,15 @@
         ],
         "description": "设置实体世界坐标，用于传送或定位。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1135,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1135",
+          "receiver": "player",
+          "sample": "player.SetOrigin( player.p.rematchOrigin )"
+        }
       },
       {
         "name": "GetTargetName",
@@ -625,7 +779,15 @@
         "compact": "int value = ent.GetTeam()",
         "description": "取得实体所属阵营编号。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 212,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L212",
+          "receiver": "attacker",
+          "sample": "if ( attacker.GetTeam() != ent.GetTeam() )"
+        }
       },
       {
         "name": "GetAngles",
@@ -645,7 +807,15 @@
         "compact": "vector value = ent.GetAngles()",
         "description": "取得实体旋转角度。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1201,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1201",
+          "receiver": "titan",
+          "sample": "vector angles = titan.GetAngles()"
+        }
       },
       {
         "name": "SetAngles",
@@ -786,7 +956,15 @@
         "compact": "bool value = ent.IsInvulnerable()",
         "description": "判断实体是否处于无敌状态。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 305,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L305",
+          "receiver": "ent",
+          "sample": "if ( ent.IsInvulnerable() )"
+        }
       },
       {
         "name": "GetWorldSpaceCenter",
@@ -1129,7 +1307,15 @@
         "compact": "bool value = ent.IsEntAlive()",
         "description": "判断实体是否存活。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1495,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1495",
+          "receiver": "player",
+          "sample": "if ( player.IsEntAlive() )"
+        }
       },
       {
         "name": "IsValidInternal",
@@ -1316,7 +1502,15 @@
         "compact": "bool value = ent.IsOnGround()",
         "description": "判断实体是否接触地面。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1768,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1768",
+          "receiver": "ent",
+          "sample": "if ( ent.IsOnGround() )"
+        }
       },
       {
         "name": "SetModel",
@@ -1503,7 +1697,15 @@
         ],
         "description": "设置实体速度向量，用于运动控制。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1212,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1212",
+          "receiver": "player",
+          "sample": "player.SetVelocity( Vector( 0.0, 0.0, 0.0 ) )"
+        }
       },
       {
         "name": "EnableRenderAlways",
@@ -1714,7 +1916,15 @@
         "upstream": "Set current health of this entity",
         "description": "设置实体当前生命值。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 57,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L57",
+          "receiver": "player",
+          "sample": "player.SetHealth( min( player.GetMaxHealth(), player.GetHealth() + healthRegenRate ) )"
+        }
       },
       {
         "name": "SetMaxHealth",
@@ -1775,7 +1985,15 @@
         "compact": "ent.Die()",
         "description": "使实体在游戏逻辑意义上死亡，触发相关回调和信号；区别于直接销毁。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1954,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1954",
+          "receiver": "ent",
+          "sample": "ent.Die( svGlobal.worldspawn, svGlobal.worldspawn, { scriptType = DF_INSTANT, damageSourceId = eDamageSourceId.outOfBounds } )"
+        }
       },
       {
         "name": "NotSolid",
@@ -2055,7 +2273,15 @@
         ],
         "description": "触发实体的输出，可携带参数和延迟。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 2206,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L2206",
+          "receiver": "ent",
+          "sample": "ent.Fire( fire )"
+        }
       },
       {
         "name": "FireNow",
@@ -2871,7 +3097,17 @@
             "target": "damageinfo"
           }
         ],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "为指定实体类注册伤害处理回调，例如 player 或 npc_titan，用于在伤害处理过程中读取或调整伤害信息。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+          "line": 25,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut#L25",
+          "receiver": null,
+          "sample": "AddDamageCallback( \"player\", TitanHint_Player_OnDamaged )"
+        }
       },
       {
         "name": "RemoveDamageCallback",
@@ -3480,7 +3716,7 @@
       {
         "name": "ScriptCallback_ShouldEntTakeDamage",
         "kind": "event",
-        "signature": "bool ScriptCallback_ShouldEntTakeDamage( entity ent, damageInfo )",
+        "signature": "bool function ScriptCallback_ShouldEntTakeDamage( entity ent, damageInfo )",
         "vm": "未注明",
         "source": "respawn/callbacks.md",
         "line": 186,
@@ -4028,7 +4264,15 @@
         "refs": [],
         "availability": "unverified",
         "description": "正式生成已经创建的实体；同一实体只能调用一次。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 97,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L97",
+          "receiver": null,
+          "sample": "DispatchSpawn( enemy )"
+        }
       },
       {
         "kind": "function",
@@ -4634,7 +4878,15 @@
         "refs": [],
         "availability": "unverified",
         "description": "查询指定类名的实体数组；成本较高。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1613,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1613",
+          "receiver": null,
+          "sample": "file.hurtTriggers.extend( GetEntArrayByClass_Expensive( \"trigger_hurt\" ) )"
+        }
       },
       {
         "kind": "function",
@@ -6436,7 +6688,15 @@
         "upstream": "Returns the score of the player in the provided category. some categories are: PGS_KILLS, PGS_DEATHS, PGS_SCORE etc.",
         "description": "读取指定类别的玩家比赛统计值，例如 PGS_KILLS、PGS_DEATHS、PGS_SCORE，用于计分或赛后统计。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 2083,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L2083",
+          "receiver": "player",
+          "sample": "return ( player.GetPlayerGameStat( PGS_ELIMINATED ) > 0 )"
+        }
       },
       {
         "name": "GetPetTitan",
@@ -6454,9 +6714,17 @@
           }
         ],
         "compact": "entity value = player.GetPetTitan()",
-        "description": "获取玩家的自动泰坦相关实体；原文称返回 soul，但游戏示例将其作为泰坦实体继续调用 GetTitanSoul，两者冲突，需核实真实返回对象。",
-        "editorial": "translated",
-        "availability": "unverified"
+        "description": "取得玩家所属的自动泰坦实体，而非 TitanSoul；可用于查询或命令自动泰坦。返回值可能无效，使用前应检查。",
+        "editorial": "source-reviewed",
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1198,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1198",
+          "receiver": "player",
+          "sample": "entity titan = player.GetPetTitan()"
+        }
       },
       {
         "name": "GetTitanDisembarkEnabled",
@@ -6783,7 +7051,17 @@
         "source": "respawn/entities.md",
         "line": 1368,
         "compact": "int value = player.GetPetTitanMode()",
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "获取自动泰坦的行为模式，例如 eNPCTitanMode.STAY。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_commands.gnut",
+          "line": 37,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_commands.gnut#L37",
+          "receiver": "player",
+          "sample": "local mode = player.GetPetTitanMode()"
+        }
       },
       {
         "name": "IsWallHanging",
@@ -6815,7 +7093,17 @@
         "vm": "SERVER / CLIENT",
         "source": "respawn/entities.md",
         "line": 1376,
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按键名读取玩家的持久化数据，例如 factionChoice 阵营选择。返回 var，使用时应根据数据类型转换。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/conversation/_faction_dialogue.gnut",
+          "line": 45,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/conversation/_faction_dialogue.gnut#L45",
+          "receiver": "player",
+          "sample": "AssignEnemyFaction( player, expect string( player.GetPersistentVar( \"factionChoice\" ) ) )"
+        }
       },
       {
         "name": "HasBadReputation",
@@ -6863,7 +7151,17 @@
         "vm": "SERVER / CLIENT",
         "source": "respawn/entities.md",
         "line": 1386,
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "按名称读取玩家的整数网络变量，例如经验倍率或奖励状态。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_xp.gnut",
+          "line": 42,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_xp.gnut#L42",
+          "receiver": "player",
+          "sample": "if ( player.GetPlayerNetInt( \"xpMultiplier\" ) > 0 || GetCurrentPlaylistVarInt( \"double_xp_enabled\", 0 ) == 1 )"
+        }
       },
       {
         "name": "GetPlayerNetFloat",
@@ -8251,7 +8549,15 @@
         ],
         "example": "AddCallback_OnPlayerRespawned( OnRespawned )\n\nvoid function OnRespawned( entity player )\n{\n    printt( player.GetPlayerName() )\n}",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 16,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L16",
+          "receiver": null,
+          "sample": "AddCallback_OnPlayerRespawned( UpdateLoadout )"
+        }
       },
       {
         "name": "AddCallback_OnPlayerKilled",
@@ -8315,7 +8621,15 @@
         ],
         "editorial": "translated",
         "availability": "upstream-used",
-        "evidence": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_tt.gnut"
+        "evidence": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_tt.gnut",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 15,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L15",
+          "receiver": null,
+          "sample": "AddCallback_OnPlayerKilled( ChamberOnPlayerKilled )"
+        }
       },
       {
         "name": "AddCallback_OnClientConnecting",
@@ -8351,7 +8665,15 @@
         ],
         "description": "注册玩家连接完成事件，用于初始化玩家状态或发送提示。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 469,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L469",
+          "receiver": null,
+          "sample": "AddCallback_OnClientConnected( SendNewDamageSourceIDsConnected )"
+        }
       },
       {
         "name": "AddCallback_OnClientDisconnected",
@@ -10386,7 +10708,15 @@
         ],
         "example": "entity player = GetLocalClientPlayer()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 391,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L391",
+          "receiver": null,
+          "sample": "EmitSoundOnEntity( GetLocalClientPlayer(), \"menu_accept\" )"
+        }
       },
       {
         "name": "GetPlayerArray",
@@ -10411,7 +10741,15 @@
           }
         ],
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 713,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L713",
+          "receiver": null,
+          "sample": "foreach ( player in GetPlayerArray() )"
+        }
       },
       {
         "name": "GetPlayerByIndex",
@@ -10452,19 +10790,36 @@
         "upstream": "Get array of all players that are in a team",
         "description": "返回指定阵营的玩家实体数组。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 2088,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L2088",
+          "receiver": null,
+          "sample": "array<entity> players = GetPlayerArrayOfTeam( team )"
+        }
       },
       {
         "name": "NSGetLocalPlayerUID",
         "kind": "function",
         "signature": "string NSGetLocalPlayerUID()",
-        "vm": "未注明",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/usefulfuncs.md",
         "line": 187,
         "upstream": "Returns the local player's UID, else `null`.\nAvailable on CLIENT, UI and SERVER VM.",
         "availability": "unverified",
         "description": "取得本地玩家 UID，没有时返回 null；CLIENT、UI、SERVER 均可用。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "name": "IsMultiplayer",
@@ -11090,7 +11445,15 @@
         "upstream": "Get a weapon setting",
         "availability": "unverified",
         "description": "读取指定武器设置的浮点值。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 453,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L453",
+          "receiver": "weapon",
+          "sample": "float result = weapon.GetWeaponSettingFloat( eWeaponVar.damage_headshot_scale )"
+        }
       },
       {
         "name": "GetWeaponSettingInt",
@@ -11102,7 +11465,15 @@
         "upstream": "Get a weapon setting",
         "availability": "unverified",
         "description": "读取指定武器设置的整数值。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+          "line": 198,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut#L198",
+          "receiver": "weapon",
+          "sample": "if ( weapon.GetWeaponPrimaryClipCount() < weapon.GetWeaponSettingInt( eWeaponVar.ammo_min_to_fire ) )"
+        }
       },
       {
         "name": "GetAttackDirection",
@@ -11161,8 +11532,16 @@
         "upstream": "Returns the amount of clips remaining in a weapon",
         "compact": "int value = weapon.GetWeaponPrimaryClipCount()",
         "availability": "unverified",
-        "description": "获取武器当前弹匣弹药相关计数；原文称剩余 clips，具体是弹匣内弹数还是弹匣数量需源码确认。",
-        "editorial": "translated"
+        "description": "读取武器当前弹匣内的弹药数量。可与 GetWeaponPrimaryClipCountMax 和 SetWeaponPrimaryClipCount 配合补充弹药。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 57,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L57",
+          "receiver": "weapon",
+          "sample": "int clip = weapon.GetWeaponPrimaryClipCount() + 4"
+        }
       },
       {
         "name": "GetWeaponPrimaryClipCountMax",
@@ -11175,7 +11554,15 @@
         "compact": "int value = weapon.GetWeaponPrimaryClipCountMax()",
         "availability": "unverified",
         "description": "获取主武器弹匣的最大弹药容量。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 58,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L58",
+          "receiver": "weapon",
+          "sample": "if ( weapon.GetWeaponPrimaryClipCountMax() < clip )"
+        }
       },
       {
         "name": "IsChargeWeapon",
@@ -11188,7 +11575,15 @@
         "compact": "bool value = weapon.IsChargeWeapon()",
         "availability": "unverified",
         "description": "判断该武器是否属于蓄力武器。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+          "line": 192,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut#L192",
+          "receiver": "weapon",
+          "sample": "if ( weapon.IsChargeWeapon() )"
+        }
       },
       {
         "name": "SetNextAttackAllowedTime",
@@ -11218,7 +11613,17 @@
         "vm": "SERVER / CLIENT",
         "source": "respawn/entities.md",
         "line": 818,
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "设置武器当前弹匣内的弹药数量；补充弹药时可根据 GetWeaponPrimaryClipCountMax 限制上限。",
+        "editorial": "source-reviewed",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 59,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L59",
+          "receiver": "weapon",
+          "sample": "weapon.SetWeaponPrimaryClipCount( weapon.GetWeaponPrimaryClipCountMax() )"
+        }
       },
       {
         "name": "GetWeaponClassName",
@@ -11231,7 +11636,15 @@
         "compact": "string value = weapon.GetWeaponClassName()",
         "availability": "unverified",
         "description": "获取武器内部类名。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1466,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1466",
+          "receiver": "nowWeapon",
+          "sample": "if ( nowWeapon.GetWeaponClassName() == \"mp_ability_cloak\" )"
+        }
       },
       {
         "name": "GetWeaponInfoFileKeyField",
@@ -11272,7 +11685,15 @@
         "upstream": "Get all mods of this weapon",
         "availability": "unverified",
         "description": "获取该武器已装备的全部模组。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1475,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1475",
+          "receiver": "cloakWeapon",
+          "sample": "array<string> mods = cloakWeapon.GetMods()"
+        }
       },
       {
         "name": "IsWeaponOffhand",
@@ -11298,7 +11719,15 @@
         "compact": "float value = weapon.GetWeaponChargeFraction()",
         "availability": "unverified",
         "description": "读取武器当前蓄力比例。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+          "line": 194,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut#L194",
+          "receiver": "weapon",
+          "sample": "if ( weapon.GetWeaponChargeFraction() > 0.0 )"
+        }
       },
       {
         "name": "GetWeaponChargeTime",
@@ -11323,7 +11752,15 @@
         "upstream": "Check if the array of mods for this weapon contains `mod`",
         "availability": "unverified",
         "description": "判断武器模组数组是否包含指定 mod。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+          "line": 219,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut#L219",
+          "receiver": "weapon",
+          "sample": "if ( weapon.HasMod( \"ammo_swap_ranged_mode\" ) )"
+        }
       },
       {
         "name": "GetWeaponCurrentEnergyCost",
@@ -11336,7 +11773,15 @@
         "compact": "int value = weapon.GetWeaponCurrentEnergyCost()",
         "availability": "unverified",
         "description": "读取武器每次使用所消耗的能量。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+          "line": 188,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut#L188",
+          "receiver": "weapon",
+          "sample": "int curEnergyCost = weapon.GetWeaponCurrentEnergyCost()"
+        }
       },
       {
         "name": "GetMeleeCanHitHumanSized",
@@ -11693,7 +12138,15 @@
         "upstream": "Set the ammo of a primary weapon.",
         "availability": "unverified",
         "description": "设置主武器弹药数量。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 56,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L56",
+          "receiver": "weapon",
+          "sample": "weapon.SetWeaponPrimaryAmmoCount( 0 )"
+        }
       },
       {
         "name": "StopWeaponEffect",
@@ -14186,7 +14639,15 @@
         "upstream": "Possible behaviours: `Follow`, `Assault`",
         "availability": "unverified",
         "description": "禁用指定 NPC 行为，原文举例 Follow 和 Assault。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_commands.gnut",
+          "line": 41,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_commands.gnut#L41",
+          "receiver": "titan",
+          "sample": "titan.DisableBehavior( \"Follow\" )"
+        }
       },
       {
         "name": "SetThinkEveryFrame",
@@ -17478,7 +17939,15 @@
         ],
         "example": "entity attacker = DamageInfo_GetAttacker( damageInfo )",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 308,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L308",
+          "receiver": null,
+          "sample": "entity attacker = DamageInfo_GetAttacker( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetInflictor",
@@ -17502,7 +17971,15 @@
         ],
         "description": "读取实际施加伤害的实体。它可能与攻击者不同，例如攻击者发射的投射物；用于追踪直接伤害来源。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 309,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L309",
+          "receiver": null,
+          "sample": "entity inflictor = DamageInfo_GetInflictor( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetWeapon",
@@ -17527,7 +18004,15 @@
         ],
         "example": "entity weapon = DamageInfo_GetWeapon( damageInfo )",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 450,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L450",
+          "receiver": null,
+          "sample": "entity weapon = DamageInfo_GetWeapon( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetForceKill",
@@ -17546,7 +18031,15 @@
         ],
         "description": "判断该次伤害是否被标为强制致死，即不受目标当前生命值限制。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 127,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L127",
+          "receiver": null,
+          "sample": "if ( DamageInfo_GetForceKill( damageInfo ) )"
+        }
       },
       {
         "name": "DamageInfo_GetDamage",
@@ -17566,7 +18059,15 @@
         ],
         "example": "float damage = DamageInfo_GetDamage( damageInfo )",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 153,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L153",
+          "receiver": null,
+          "sample": "float damage = DamageInfo_GetDamage( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetDamageCriticalHitScale",
@@ -17608,7 +18109,15 @@
         ],
         "description": "获取伤害起源位置。原版称通常为武器的枪口挂点；用于定位攻击方向或效果位置。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 579,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L579",
+          "receiver": null,
+          "sample": "DamageInfo_GetDamagePosition( damageInfo ),"
+        }
       },
       {
         "name": "DamageInfo_GetHitGroup",
@@ -17626,7 +18135,15 @@
         ],
         "description": "读取伤害命中的 HitGroup 标识，用于区分命中部位；具体枚举需核实。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 475,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L475",
+          "receiver": null,
+          "sample": "int hitGroup = DamageInfo_GetHitGroup( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetHitBox",
@@ -17644,7 +18161,15 @@
         ],
         "description": "读取伤害命中的 HitBox 标识，用于命中判定分析；索引含义取决于模型。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 524,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L524",
+          "receiver": null,
+          "sample": "IsCriticalHit( attacker, ent, DamageInfo_GetHitBox( damageInfo ), DamageInfo_GetDamage( damageInfo ), DamageInfo_GetDamageType( damageInfo ) )"
+        }
       },
       {
         "name": "DamageInfo_GetDeathPackage",
@@ -17681,7 +18206,15 @@
         ],
         "description": "读取伤害类型值，用于按伤害类型分类；具体位标志应以脚本常量为准。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 524,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L524",
+          "receiver": null,
+          "sample": "IsCriticalHit( attacker, ent, DamageInfo_GetHitBox( damageInfo ), DamageInfo_GetDamage( damageInfo ), DamageInfo_GetDamageType( damageInfo ) )"
+        }
       },
       {
         "name": "DamageInfo_GetCustomDamageType",
@@ -17699,7 +18232,15 @@
         ],
         "description": "读取脚本设定的自定义伤害类型值。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 254,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L254",
+          "receiver": null,
+          "sample": "if ( DamageInfo_GetCustomDamageType( damageInfo ) & DF_BULLET )"
+        }
       },
       {
         "name": "DamageInfo_GetDamageSourceIdentifier",
@@ -17718,7 +18259,15 @@
         ],
         "description": "获取 eDamageSourceId 对应的整数来源 ID，用于击杀播报、统计和自定义武器伤害来源识别。显示名称可交给 GetObitFromdamageSourceId。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 289,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L289",
+          "receiver": null,
+          "sample": "int damageSourceID = DamageInfo_GetDamageSourceIdentifier( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetViewPunchMultiplier",
@@ -17748,7 +18297,15 @@
         ],
         "description": "读取命中位置距子弹或投射物发射起点的距离，用于远近距离伤害判定。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 585,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L585",
+          "receiver": null,
+          "sample": "DamageInfo_GetDistFromAttackOrigin( damageInfo )"
+        }
       },
       {
         "name": "DamageInfo_GetDistFromExplosionCenter",
@@ -17791,7 +18348,15 @@
         ],
         "description": "读取伤害产生的力向量，用于分析击退或物理反应。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 184,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L184",
+          "receiver": null,
+          "sample": "vector damageAngles = VectorToAngles( DamageInfo_GetDamageForce( damageInfo ) )"
+        }
       },
       {
         "name": "DamageInfo_IsRagdollAllowed",
@@ -17829,7 +18394,15 @@
         ],
         "description": "读取伤害记录中包含的 DAMAGEFLAG_* 标志，用于分类处理。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 582,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L582",
+          "receiver": null,
+          "sample": "DamageInfo_GetDamageFlags( damageInfo ),"
+        }
       },
       {
         "name": "DamageInfo_HasDamageFlags",
@@ -17932,7 +18505,15 @@
           ]
         ],
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 144,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L144",
+          "receiver": null,
+          "sample": "DamageInfo_SetDamage( damageInfo, 0 )"
+        }
       },
       {
         "name": "DamageInfo_SetCustomDamageType",
@@ -17970,7 +18551,15 @@
         ],
         "description": "向自定义伤害类型加入指定标志，用于组合伤害属性。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "line": 139,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L139",
+          "receiver": null,
+          "sample": "DamageInfo_AddCustomDamageType( damageInfo, DF_SHIELD_DAMAGE )"
+        }
       },
       {
         "name": "DamageInfo_RemoveCustomDamageType",
@@ -18076,7 +18665,15 @@
         ],
         "description": "设置目标受击时的瑟缩方向。原文未说明方向参数的取值规则。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 195,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L195",
+          "receiver": null,
+          "sample": "DamageInfo_SetFlinchDirection( damageInfo, FLINCH_DIRECTION_BACKWARDS )"
+        }
       },
       {
         "name": "DamageInfo_AddDamageFlags",
@@ -18118,7 +18715,15 @@
         ],
         "description": "判断给定攻击者、受害者、命中盒、伤害值和伤害类型是否构成暴击；具体规则原文未说明。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 524,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L524",
+          "receiver": null,
+          "sample": "IsCriticalHit( attacker, ent, DamageInfo_GetHitBox( damageInfo ), DamageInfo_GetDamage( damageInfo ), DamageInfo_GetDamageType( damageInfo ) )"
+        }
       },
       {
         "name": "IsRodeoHitBox",
@@ -18174,7 +18779,15 @@
         ],
         "description": "判断伤害记录是否涉及暴击武器，具体规则待核实；原版明确仅 SERVER 可用。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 523,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L523",
+          "receiver": null,
+          "sample": "CritWeaponInDamageInfo( damageInfo ) &&"
+        }
       },
       {
         "name": "GetCriticalScaler",
@@ -18186,7 +18799,15 @@
         "upstream": "!!! note\n\n  SERVER only",
         "description": "计算暴击倍率相关值，具体参数和规则待核实；原版明确仅 SERVER 可用。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 518,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L518",
+          "receiver": null,
+          "sample": "damageMult_location = GetCriticalScaler( ent, damageInfo )"
+        }
       },
       {
         "name": "IsValidHeadShot",
@@ -18301,15 +18922,22 @@
         "availability": "unverified"
       },
       {
-        "name": "GetObitFromdamageSourceId",
+        "name": "GetObitFromDamageSourceID",
         "kind": "function",
-        "signature": "string GetObitFromdamageSourceId( int damageSourceId )",
+        "signature": "string function GetObitFromDamageSourceID( int damageSourceID )",
         "vm": "SERVER",
         "source": "respawn/native_server/damageinfo.md",
         "line": 175,
-        "description": "将伤害来源 ID 转换成击杀播报文本；若无法获得本地化文本，则返回来源的本地化标识。",
-        "editorial": "translated",
-        "availability": "unverified"
+        "description": "将伤害来源 ID 转换为击杀播报文本；未获得本地化文本时返回来源标识。",
+        "editorial": "source-reviewed",
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 663,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L663",
+          "signature": "string function GetObitFromDamageSourceID( int damageSourceID )"
+        }
       },
       {
         "kind": "function",
@@ -18374,26 +19002,40 @@
       {
         "kind": "function",
         "name": "RegisterWeaponDamageSource",
-        "signature": "void RegisterWeaponDamageSource( string weaponRef, string damageSourceName )",
+        "signature": "void function RegisterWeaponDamageSource( string weaponRef, string damageSourceName )",
         "vm": "SERVER",
         "source": "northstar/customdamagesources.md",
         "line": 9,
         "refs": [],
         "description": "在服务端注册单个自定义伤害来源 ID。weaponRef 为内部武器名，damageSourceName 为播报名称；不能覆盖已有 ID，应在 After 服务器回调注册。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 684,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L684",
+          "signature": "void function RegisterWeaponDamageSource( string weaponRef, string damageSourceName )"
+        }
       },
       {
         "kind": "function",
         "name": "RegisterWeaponDamageSources",
-        "signature": "void RegisterWeaponDamageSources( table< string, string > newValueTable )",
+        "signature": "void function RegisterWeaponDamageSources( table<string, string> newValueTable )",
         "vm": "SERVER",
         "source": "northstar/customdamagesources.md",
         "line": 13,
         "refs": [],
         "description": "批量注册自定义伤害来源，表的键为内部武器名，值为播报名称；仅服务端，不能覆盖已有 ID，应在 After 服务器回调注册。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 696,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L696",
+          "signature": "void function RegisterWeaponDamageSources( table<string, string> newValueTable )"
+        }
       }
     ],
     "types": [
@@ -18886,7 +19528,15 @@
         ],
         "description": "查询最近助攻玩家相关信息；原文只有空白注释，选择条件尚未确认。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 673,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L673",
+          "receiver": null,
+          "sample": "AssistingPlayerStruct attackerInfo = GetLatestAssistingPlayerInfo( ent )"
+        }
       },
       {
         "name": "GetRodeoAttacksByPlayer",
@@ -20466,7 +21116,15 @@
         "refs": [],
         "availability": "unverified",
         "description": "读取第二组队伍分数，用于按回合进行的模式。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1526,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1526",
+          "receiver": null,
+          "sample": "int teamScore = IsRoundBased() ? GameRules_GetTeamScore2( team ) : GameRules_GetTeamScore( team )"
+        }
       },
       {
         "kind": "function",
@@ -21805,7 +22463,15 @@
         "upstream": "value is a vector; only x and y are used",
         "availability": "unverified",
         "description": "设置二维浮点参数，value 为向量，只使用 x 和 y 分量。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 380,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L380",
+          "receiver": null,
+          "sample": "RuiSetFloat2( rui, \"offset\", < 0, -250, 0 > )"
+        }
       },
       {
         "name": "RuiSetFloat3",
@@ -21854,7 +22520,15 @@
         ],
         "availability": "unverified",
         "description": "向指定玩家显示 HUD 消息。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+          "line": 52,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L52",
+          "receiver": null,
+          "sample": "SendHudMessage( player, message, -1, 0.4, 255, 0, 0, 0, 0, 3, 0.15 )"
+        }
       },
       {
         "kind": "function",
@@ -21885,7 +22559,7 @@
       {
         "kind": "function",
         "name": "NSCreatePollOnPlayer",
-        "signature": "void NSCreatePollOnPlayer( entity player, string header, array<string> options, float duration )",
+        "signature": "void function NSCreatePollOnPlayer( entity player, string header, array<string> options, float duration )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 20,
@@ -21906,7 +22580,7 @@
       {
         "kind": "function",
         "name": "NSGetPlayerResponse",
-        "signature": "int NSGetPlayerResponse( entity player )",
+        "signature": "int function NSGetPlayerResponse( entity player )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 37,
@@ -21925,12 +22599,19 @@
         ],
         "availability": "unverified",
         "description": "读取玩家投票选择的 options 数组索引；尚未投票时返回 -1。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 168,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L168",
+          "signature": "int function NSGetPlayerResponse( entity player )"
+        }
       },
       {
         "kind": "function",
         "name": "NSSendLargeMessageToPlayer",
-        "signature": "void NSSendLargeMessageToPlayer( entity player, string title, string description, float duration, string image )",
+        "signature": "void function NSSendLargeMessageToPlayer( entity player, string title, string description, float duration, string image )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 63,
@@ -21951,7 +22632,7 @@
       {
         "kind": "function",
         "name": "NSSendInfoMessageToPlayer",
-        "signature": "void NSSendInfoMessageToPlayer( entity player, string text )",
+        "signature": "void function NSSendInfoMessageToPlayer( entity player, string text )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 86,
@@ -21993,7 +22674,7 @@
       {
         "kind": "function",
         "name": "NSSendAnnouncementMessageToPlayer",
-        "signature": "void NSSendAnnouncementMessageToPlayer( entity player, string title, string description, vector color, int priority, int style )",
+        "signature": "void function NSSendAnnouncementMessageToPlayer( entity player, string title, string description, vector color, int priority, int style, string image = \"\" )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 132,
@@ -22019,7 +22700,7 @@
       {
         "kind": "function",
         "name": "NSCreateStatusMessageOnPlayer",
-        "signature": "void  NSCreateStatusMessageOnPlayer( entity player, string title, string description, string id )",
+        "signature": "void function NSCreateStatusMessageOnPlayer( entity player, string title, string description, string id )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 156,
@@ -22038,12 +22719,19 @@
         ],
         "availability": "unverified",
         "description": "为指定玩家创建状态消息；id 必须唯一，可使用 UniqueString() 生成，供后续识别和编辑。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 131,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L131",
+          "signature": "void function NSCreateStatusMessageOnPlayer( entity player, string title, string description, string id )"
+        }
       },
       {
         "kind": "function",
         "name": "NSEditStatusMessageOnPlayer",
-        "signature": "void  NSEditStatusMessageOnPlayer( entity player, string title, string description, string id  )",
+        "signature": "void function NSEditStatusMessageOnPlayer( entity player, string title, string description, string id )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 160,
@@ -22062,12 +22750,19 @@
         ],
         "availability": "unverified",
         "description": "通过 id 修改已有状态消息的 title 和 description。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 140,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L140",
+          "signature": "void function NSEditStatusMessageOnPlayer( entity player, string title, string description, string id )"
+        }
       },
       {
         "kind": "function",
         "name": "NSDeleteStatusMessageOnPlayer",
-        "signature": "void  NSDeleteStatusMessageOnPlayer( entity player, string id  )",
+        "signature": "void function NSDeleteStatusMessageOnPlayer( entity player, string id )",
         "vm": "SERVER",
         "source": "northstar/serversiderui.md",
         "line": 164,
@@ -22086,7 +22781,14 @@
         ],
         "availability": "unverified",
         "description": "通过 id 删除已有状态消息。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 149,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L149",
+          "signature": "void function NSDeleteStatusMessageOnPlayer( entity player, string id )"
+        }
       },
       {
         "kind": "function",
@@ -22607,7 +23309,15 @@
         ],
         "description": "调用指定玩家的客户端脚本函数，击杀回放倒回时会再次执行；若玩家因回放跳过对应时间段，可能完全收不到调用。额外参数只支持 null、bool、int、float。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 786,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L786",
+          "receiver": null,
+          "sample": "Remote_CallFunction_Replay("
+        }
       },
       {
         "kind": "function",
@@ -22626,7 +23336,15 @@
         ],
         "description": "调用指定玩家的客户端脚本函数，不在击杀回放时重复执行；额外参数只支持 null、bool、int、float。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/conversation/_faction_dialogue.gnut",
+          "line": 27,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/conversation/_faction_dialogue.gnut#L27",
+          "receiver": null,
+          "sample": "Remote_CallFunction_NonReplay( player, \"ServerCallback_PlayFactionDialogue\", conversationIndex )"
+        }
       },
       {
         "kind": "function",
@@ -22688,7 +23406,15 @@
         ],
         "description": "注册客户端命令的服务端回调，回调接收玩家实体与字符串参数数组；同一个命令名只能注册一次。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 109,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L109",
+          "receiver": null,
+          "sample": "AddClientCommandCallback( \"vote\", ClientCommand_Vote )"
+        }
       }
     ]
   },
@@ -22699,7 +23425,7 @@
       {
         "name": "NSHttpRequest",
         "kind": "function",
-        "signature": "bool NSHttpRequest( HttpRequest requestParameters, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
+        "signature": "bool function NSHttpRequest( HttpRequest requestParameters, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
         "vm": "未注明",
         "source": "northstar/httprequests.md",
         "line": 164,
@@ -22718,12 +23444,19 @@
         ],
         "description": "异步发起由 HttpRequest 配置的 HTTP 请求。onSuccess 接收响应，onFailure 接收失败信息；返回 true 仅表示请求成功启动，而非服务器已经响应。可用于连接自建统计或管理 API；回调可为命名函数或捕获局部变量的 lambda。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut",
+          "line": 158,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut#L158",
+          "signature": "bool function NSHttpRequest( HttpRequest requestParameters, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )"
+        }
       },
       {
         "name": "NSHttpGet",
         "kind": "function",
-        "signature": "bool NSHttpGet( string url, table< string, array< string > > queryParameters = {}, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null  )",
+        "signature": "bool function NSHttpGet( string url, table<string, array<string> > queryParameters = {}, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
         "vm": "未注明",
         "source": "northstar/httprequests.md",
         "line": 209,
@@ -22737,12 +23470,19 @@
         ],
         "description": "以 URL 和可选查询参数异步发起 GET 请求，是 NSHttpRequest 的便捷封装。两个回调分别处理成功与失败；返回值只代表是否启动请求。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut",
+          "line": 199,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut#L199",
+          "signature": "bool function NSHttpGet( string url, table<string, array<string> > queryParameters = {}, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )"
+        }
       },
       {
         "name": "NSHttpPostQuery",
         "kind": "function",
-        "signature": "bool NSHttpPostQuery( string url, table< string, array< string > > queryParameters, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
+        "signature": "bool function NSHttpPostQuery( string url, table<string, array<string> > queryParameters, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
         "vm": "未注明",
         "source": "northstar/httprequests.md",
         "line": 249,
@@ -22756,12 +23496,19 @@
         ],
         "description": "通过 URL 和查询参数异步发起 POST 请求。queryParameters 在签名中没有默认值；成功与失败回调可省略，返回值表示是否成功启动。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut",
+          "line": 225,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut#L225",
+          "signature": "bool function NSHttpPostQuery( string url, table<string, array<string> > queryParameters, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )"
+        }
       },
       {
         "name": "NSHttpPostBody",
         "kind": "function",
-        "signature": "bool NSHttpPostBody( string url, string body, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
+        "signature": "bool function NSHttpPostBody( string url, string body, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )",
         "vm": "未注明",
         "source": "northstar/httprequests.md",
         "line": 268,
@@ -22775,43 +23522,75 @@
         ],
         "description": "异步发送带正文的 POST 请求，默认按 JSON 处理正文。可先使用 EncodeJSON 序列化表再上传；成功、失败回调可选，返回值只表示请求是否启动。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut",
+          "line": 251,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut#L251",
+          "signature": "bool function NSHttpPostBody( string url, string body, void functionref( HttpRequestResponse ) onSuccess = null, void functionref( HttpRequestFailure ) onFailure = null )"
+        }
       },
       {
         "name": "NSIsSuccessHttpCode",
         "kind": "function",
-        "signature": "bool NSIsSuccessHttpCode( int statusCode )",
+        "signature": "bool function NSIsSuccessHttpCode( int statusCode )",
         "vm": "未注明",
         "source": "northstar/httprequests.md",
         "line": 307,
         "upstream": "Checks whether or not the given HTTP status code is considered a \"success\" code.\n\nThis is true for status codes between 200 and 299.\n\n**Parameters:**\n\n- `int statusCode` - The status code to verify.\n\n**Returns:**\n\n- Whether or not the given status code is considered successful.",
         "description": "判断 HTTP 状态码是否在 200–299 范围内，可用于检查请求响应是否属于成功状态。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut",
+          "line": 269,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut#L269",
+          "signature": "bool function NSIsSuccessHttpCode( int statusCode )"
+        }
       },
       {
         "name": "DecodeJSON",
         "kind": "function",
         "signature": "table DecodeJSON( string json, bool fatalParseErrors = false )",
-        "vm": "未注明",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/httprequests.md",
         "line": 336,
         "upstream": "Converts a JSON string to a Squirrel table.\n\n**Parameters:**\n\n- `string json` - The JSON string to decode into a table.\n- `[OPTIONAL] bool fatalParseErrors` - Whether or not parsing errors should throw a fatal script error. Default to false.\n\n**Returns:**\n\n- The table decoded from the JSON string on success, or an empty table `{}` on parse failure (if fatalParseErrors is false).",
         "description": "将 JSON 字符串解析为 Squirrel table。fatalParseErrors 默认为 false，此时解析失败返回空表；设为 true 时失败会触发致命脚本错误。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "name": "EncodeJSON",
         "kind": "function",
         "signature": "string EncodeJSON( table data )",
-        "vm": "未注明",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/httprequests.md",
         "line": 353,
         "upstream": "Converts a Squirrel table to a JSON string.\n\n**Parameters:**\n\n- `table data` - The table to encode to a JSON string.\n\n**Returns:**\n\n- The JSON string parsed from the Squirrel table.",
         "description": "将 Squirrel table 编码成 JSON 字符串，用于 HTTP 请求、文件存储或数据交换。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       }
     ],
     "types": [
@@ -22976,7 +23755,14 @@
         "upstream": "Returns `true` if the client is authenticated with the Masterserver",
         "availability": "unverified",
         "description": "判断客户端是否已经通过主服务器认证。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSMasterServerConnectionSuccessful",
@@ -22988,19 +23774,33 @@
         "upstream": "Returns `true` if a successful connection has been established",
         "availability": "unverified",
         "description": "判断是否已成功建立与主服务器的连接。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSTryAuthWithServer",
         "kind": "function",
-        "signature": "void NSTryAuthWithServer( int serverIndex, string password = \"\" )",
+        "signature": "void NSTryAuthWithServer( int serverIndex, string password = '' )",
         "vm": "UI",
         "source": "northstar/msinterface.md",
         "line": 21,
         "upstream": "Tries authing with the fetched server at `serverIndex` and the provided password",
         "availability": "unverified",
         "description": "使用 serverIndex 指定的已获取服务器及密码尝试认证。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSIsAuthenticatingWithServer",
@@ -23012,7 +23812,14 @@
         "upstream": "Returns `true` if the client is currently authing with a game server",
         "availability": "unverified",
         "description": "判断客户端是否正在进行游戏服务器认证。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSWasAuthSuccessful",
@@ -23024,7 +23831,14 @@
         "upstream": "Returns `true` if the client successfully authed with a game server",
         "availability": "unverified",
         "description": "判断客户端是否已成功通过游戏服务器认证。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSConnectToAuthedServer",
@@ -23036,7 +23850,14 @@
         "upstream": "Tries to connect to the game server that has previously been authenticated with",
         "availability": "unverified",
         "description": "尝试连接先前已认证的游戏服务器。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSGetAuthFailReason",
@@ -23048,7 +23869,14 @@
         "upstream": "Returns the API reason why the last authentification failed",
         "availability": "unverified",
         "description": "获取最近一次认证失败时 API 返回的原因。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSTryAuthWithLocalServer",
@@ -23060,7 +23888,14 @@
         "upstream": "Tries to authenticate with the local game server",
         "availability": "unverified",
         "description": "尝试向本地游戏服务器进行认证。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSCompleteAuthWithLocalServer",
@@ -23072,7 +23907,14 @@
         "upstream": "Call this after `NSWasAuthSuccessful` returns `true` to complete the local authorization process.",
         "availability": "unverified",
         "description": "在 NSWasAuthSuccessful 返回 true 后调用，完成本地服务器认证。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSRequestServerList",
@@ -23084,7 +23926,14 @@
         "upstream": "Start fetching all available game servers from the Masterserver",
         "availability": "unverified",
         "description": "开始从主服务器获取全部可用游戏服务器。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSIsRequestingServerList",
@@ -23096,7 +23945,14 @@
         "upstream": "Returns `true` if the last request by",
         "availability": "unverified",
         "description": "查询是否正在请求服务器列表；原文说明不完整，状态转换待核实。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSGetServerCount",
@@ -23108,7 +23964,14 @@
         "upstream": "Returns the total amount of fetched game servers",
         "availability": "unverified",
         "description": "返回已获取的游戏服务器总数。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSClearRecievedServerList",
@@ -23120,7 +23983,14 @@
         "upstream": "Clears all fetched game servers",
         "availability": "unverified",
         "description": "清除已获取的全部游戏服务器记录。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "NSGetGameServers",
@@ -23139,7 +24009,14 @@
         ],
         "availability": "unverified",
         "description": "返回从主服务器获取的全部可用游戏服务器数组。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "UI"
+          ]
+        }
       },
       {
         "name": "AddConnectToServerCallback",
@@ -23593,7 +24470,7 @@
       {
         "name": "Chat_Impersonate",
         "kind": "function",
-        "signature": "void Chat_Impersonate(entity player, string text, bool isTeamChat)",
+        "signature": "void function Chat_Impersonate( entity player, string text, bool isTeamChat )",
         "vm": "SERVER",
         "source": "northstar/chathooks.md",
         "line": 214,
@@ -23607,12 +24484,19 @@
         ],
         "description": "以指定玩家名义显示聊天消息，isTeamChat 控制是否仅向该队伍发送；仅应在玩家明确触发发言操作时使用。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut",
+          "line": 11,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut#L11",
+          "signature": "void function Chat_Impersonate( entity player, string text, bool isTeamChat )"
+        }
       },
       {
         "name": "Chat_PrivateMessage",
         "kind": "function",
-        "signature": "void Chat_PrivateMessage(entity fromPlayer, entity toPlayer, string text, bool whisper)",
+        "signature": "void function Chat_PrivateMessage( entity fromPlayer, entity toPlayer, string text, bool whisper )",
         "vm": "SERVER",
         "source": "northstar/chathooks.md",
         "line": 235,
@@ -23631,24 +24515,38 @@
         ],
         "description": "将 fromPlayer 的私信发送给 toPlayer，whisper 控制是否显示私信标签；仅应在发信玩家明确触发操作时使用。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut",
+          "line": 17,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut#L17",
+          "signature": "void function Chat_PrivateMessage( entity fromPlayer, entity toPlayer, string text, bool whisper )"
+        }
       },
       {
         "name": "Chat_ServerBroadcast",
         "kind": "function",
-        "signature": "void Chat_ServerBroadcast(string text, bool withServerTag = true)",
+        "signature": "void function Chat_ServerBroadcast( string text, bool withServerTag = true )",
         "vm": "SERVER",
         "source": "northstar/chathooks.md",
         "line": 261,
         "upstream": "Displays a server message to all players in the chat.\n\n**Parameters:**\n\n- `string text` - the contents of the chat message. Supports [ANSI escape codes](#ansi_escape) for colors.\n- `bool withServerTag` - if true, `[SERVER]` will appear before the message in chat. Defaults to true.\n\n**Example:**\n\n```squirrel\nvoid function RestartServerThread()\n{\n    // wait one hour\n    wait 3600\n    Chat_ServerBroadcast(\"Server will be shut down in \\x1b[93m5 seconds\")\n    wait 1\n    Chat_ServerBroadcast(\"Server will be shut down in \\x1b[93m4 seconds\")\n    wait 1\n    Chat_ServerBroadcast(\"Server will be shut down in \\x1b[93m3 seconds\")\n    wait 1\n    Chat_ServerBroadcast(\"Server will be shut down in \\x1b[93m2 seconds\")\n    wait 1\n    Chat_ServerBroadcast(\"Server will be shut down in \\x1b[93m1 second\")\n    wait 1\n    StopServer()\n}\n```",
         "description": "向所有玩家发送服务端聊天消息，withServerTag 默认 true，用于显示 SERVER 标记。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut",
+          "line": 23,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut#L23",
+          "signature": "void function Chat_ServerBroadcast( string text, bool withServerTag = true )"
+        }
       },
       {
         "name": "Chat_ServerPrivateMessage",
         "kind": "function",
-        "signature": "void Chat_ServerPrivateMessage(entity toPlayer, string text, bool whisper, bool withServerTag = true)",
+        "signature": "void function Chat_ServerPrivateMessage( entity toPlayer, string text, bool whisper, bool withServerTag = true )",
         "vm": "SERVER",
         "source": "northstar/chathooks.md",
         "line": 292,
@@ -23662,7 +24560,14 @@
         ],
         "description": "向指定玩家发送服务端聊天消息，whisper 控制私信标签，withServerTag 控制服务端标签。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut",
+          "line": 29,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut#L29",
+          "signature": "void function Chat_ServerPrivateMessage( entity toPlayer, string text, bool whisper, bool withServerTag = true )"
+        }
       }
     ],
     "types": [
@@ -24534,7 +25439,15 @@
         "upstream": "returns a unique string",
         "availability": "unverified",
         "description": "返回唯一字符串，可用于生成不重复的标识。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 95,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L95",
+          "receiver": null,
+          "sample": "SetTargetName( enemy, UniqueString( \"teamColorControlPoint_enemy\" ) )"
+        }
       },
       {
         "name": "StringReplace",
@@ -24546,7 +25459,15 @@
         "upstream": "!!! note\n    Returns the new string with the first occurance of the toReplace string.\"",
         "availability": "unverified",
         "description": "返回替换后的新字符串；原文指出替换首个匹配项，其他参数如何影响替换范围需核实。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 729,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L729",
+          "receiver": null,
+          "sample": "file.customDamageSourceIDList.extend( [ id.tostring(), newVal, StringReplace( stringVal, \" \", MESSAGE_SPACE_PADDING, true ) ] )"
+        }
       },
       {
         "name": "format",
@@ -24570,7 +25491,15 @@
         "upstream": "!!! note\n\n    replaces text that should be localized on the client\n\n    ```squirrel\n    string localized = Localize( token )\n    ```",
         "availability": "unverified",
         "description": "将应本地化的文本转换为客户端语言对应的显示内容。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 237,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L237",
+          "receiver": null,
+          "sample": "result += Localize( args[ i ] ) + \" \""
+        }
       },
       {
         "name": "find",
@@ -25104,7 +26033,15 @@
         ],
         "description": "沿指定路径扫掠包围盒而非一条线，适用于检查具有体积的对象能否通过。签名返回 TraceResults，原文文字称 table，需核实。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1785,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1785",
+          "receiver": null,
+          "sample": "TraceResults result = TraceHull( startpos, endpos, ent.GetBoundingMins(), ent.GetBoundingMaxs(), ent, TRACE_MASK_PLAYERSOLID, TRACE_COLLISION_GROUP_PLAYER )"
+        }
       },
       {
         "kind": "function",
@@ -25328,7 +26265,15 @@
         "refs": [],
         "description": "按名称读取控制台变量的整数值。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 1110,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1110",
+          "receiver": null,
+          "sample": "int max_activity_mode = GetConVarInt( \"max_activity_mode\" )"
+        }
       },
       {
         "kind": "function",
@@ -27351,7 +28296,15 @@
         "refs": [],
         "availability": "unverified",
         "description": "预缓存指定武器资源。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+          "line": 479,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L479",
+          "receiver": null,
+          "sample": "PrecacheWeapon( \"mp_weapon_rspn101\" ) // used by npc_soldier ><"
+        }
       },
       {
         "kind": "function",
@@ -27403,7 +28356,15 @@
         "refs": [],
         "availability": "unverified",
         "description": "预缓存指定粒子系统资源，相关接口见 ParticleSystem。",
-        "editorial": "translated"
+        "editorial": "translated",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.CustomServers/mod/scripts/vscripts/ai/_ai_gunship.gnut",
+          "line": 13,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/ai/_ai_gunship.gnut#L13",
+          "receiver": null,
+          "sample": "PrecacheParticleSystem( FX_GUNSHIP_EXPLOSION )"
+        }
       }
     ]
   },
@@ -28201,7 +29162,15 @@
         "refs": [],
         "description": "获取 VM 启动以来的时间。原版文字称单位为毫秒，但未提供实现证据；时间单位须核实后才能用于精确计时。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+          "line": 340,
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L340",
+          "receiver": null,
+          "sample": "RuiSetGameTime( rui, \"startFadeOutTime\", Time() )"
+        }
       },
       {
         "kind": "function",
@@ -28298,27 +29267,45 @@
         "kind": "function",
         "name": "NSSaveFile",
         "signature": "void NSSaveFile( string file, string data )",
-        "vm": "未注明",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/safeio.md",
         "line": 12,
         "upstream": "- `string file` The name of the file you want to store, this supports sub folders. Needs to be with the file type (e.g. `/TitanData/tone.txt`).\n\n- `string data` The saved data, this can be any valid String.",
         "refs": [],
         "description": "将字符串写入当前 Mod 的存储目录，file 为包含扩展名的相对文件路径，可使用子目录；data 为字符串内容。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "kind": "function",
         "name": "NSSaveJSONFile",
-        "signature": "void NSSaveJSONFile(string file, table data)",
-        "vm": "未注明",
+        "signature": "void NSSaveJSONFile( string file, table data )",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/safeio.md",
         "line": 20,
         "upstream": "- `string file` The name of the file you want to store, this supports sub folders. Doesn't have to be `.json` but will use the correct formatting for a `.json`.\n\n- `table data` The table that will be written to the file, this only supports the types specified in the `json_overview`.",
         "refs": [],
         "description": "将支持 JSON 序列化的 table 写入指定文件，支持子目录，不要求扩展名一定为 .json。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "kind": "function",
@@ -28349,54 +29336,90 @@
       {
         "kind": "function",
         "name": "NSDeleteFile",
-        "signature": "void NSDeleteFile(string file)",
-        "vm": "未注明",
+        "signature": "bool NSDeleteFile( string file )",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/safeio.md",
         "line": 50,
         "upstream": "`string file` This is the name of the file you want to check exsits, it has the same formating as in `NSSaveFile`.",
         "refs": [],
         "description": "删除指定存储文件。路径格式与 NSSaveFile 一致；删除前可通过 NSDoesFileExist 检查。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "kind": "function",
         "name": "NSDoesFileExist",
-        "signature": "bool NSDoesFileExist(string file)",
-        "vm": "未注明",
+        "signature": "bool NSDoesFileExist( string file )",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/safeio.md",
         "line": 57,
         "upstream": "`string file` This is the name of the file you want to check exsits, it has the same formating as in `NSSaveFile`.\n\nReturns: `true` if the file was found, otherwise it returns `false`.",
         "refs": [],
         "description": "检查指定文件是否存在，存在返回 true，否则返回 false。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "kind": "function",
         "name": "NSGetFileSize",
-        "signature": "int NSGetFileSize(string file)",
-        "vm": "未注明",
+        "signature": "int NSGetFileSize( string file )",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/safeio.md",
         "line": 64,
         "upstream": "`string file`: This is the name of the file you want to get the file size from.\n\nReturns: KB size of the specified file.\n\n!!! warning\n    This fucntion will raise an error when the file doesnt exist.",
         "refs": [],
         "description": "读取指定文件的大小，原文单位为 KB；文件不存在时会报错，应先检查存在性。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "kind": "function",
         "name": "NSIsFolder",
-        "signature": "bool NSIsFolder(string path)",
-        "vm": "未注明",
+        "signature": "bool NSIsFolder( string path )",
+        "vm": "SERVER / CLIENT / UI",
         "source": "northstar/safeio.md",
         "line": 74,
         "upstream": "`string file` This is the path you want to check.\n\nReturns: `true` if the path is a folder, otherwise it returns `false`.",
         "refs": [],
         "description": "检查指定路径是否为目录，是则返回 true。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "native-manifest",
+          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json",
+          "contexts": [
+            "SERVER",
+            "CLIENT",
+            "UI"
+          ]
+        }
       },
       {
         "kind": "function",

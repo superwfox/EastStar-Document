@@ -1,0 +1,30 @@
+{
+  "northstarModsCommit": "426ce10ac4bcd25df9e52442dc77598ec035bce6",
+  "sourceFiles": [
+    ".github/natives.json",
+    "Northstar.CustomServers/mod/scripts/vscripts/sh_northstar_http_requests.gnut",
+    "Northstar.CustomServers/mod/scripts/vscripts/_chat.gnut",
+    "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
+    "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
+    "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+    "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+    "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
+    "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_commands.gnut",
+    "Northstar.CustomServers/mod/scripts/vscripts/titan/_titan_hints.gnut",
+    "Northstar.CustomServers/mod/scripts/vscripts/conversation/_faction_dialogue.gnut",
+    "Northstar.CustomServers/mod/scripts/vscripts/_xp.gnut",
+    "Northstar.CustomServers/mod/scripts/vscripts/ai/_ai_gunship.gnut"
+  ],
+  "counts": {
+    "native": 23,
+    "definition": 16,
+    "call": 90,
+    "pending": 1671,
+    "blocked": 165,
+    "missingMeaning": 73,
+    "corrected": 8
+  },
+  "publicRecords": 129,
+  "publicPages": 38,
+  "notes": "Partial positive-evidence audit; not a full repository scan or runtime verification."
+}

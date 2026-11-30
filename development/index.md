@@ -3,9 +3,9 @@ title: API Reference
 ---
 # API Reference
 
-按对象查阅脚本接口。事件、对象方法和全局函数分区，继承方法自动展开。
+按对象查阅 EastStar Squirrel Mod 接口。事件、对象方法、全局函数分区，适用的继承方法自动展开。
 
-> 基于 Northstar 官方文档。当前仍为逐条审校中的参考：具有明确中文说明的条目优先阅读；标明「用途尚未核实」或「按名称推断」的条目不能当作已验证接口。引擎内部回调、明确失效及未确认的开发专用入口已从普通 Mod 页面隔离，原始记录保留在数据库。未标明 VM 不表示在所有环境可用。
+> 仅公开已有中文用途说明且在 Northstar 源码或原生函数注册清单中取得佐证的函数。脚本调用证据不等于 EastStar 运行时测试，也不能单独证明所有 VM 或参数语义。其余条目保留在内部数据中待审校，不代表接口不存在。
 
 ## 对象
 
@@ -38,91 +38,18 @@ title: API Reference
 - [HTTP](./http.md)
 - [Server](./server.md)
 - [Chat](./chat.md)
-- [Vector](./vector.md)
-- [Array](./array.md)
-- [Table](./table.md)
 - [String](./string.md)
-- [Number](./number.md)
 - [Mover](./mover.md)
 - [TraceResults](./trace.md)
 - [ConVar](./convar.md)
-- [DataTable](./datatable.md)
-- [Debug](./debug.md)
-- [Audio](./audio.md)
 - [Asset](./asset.md)
-- [Playlist](./playlist.md)
-- [Persistence](./persistence.md)
-- [Animation](./animation.md)
-- [SpawnPoint](./spawnpoint.md)
-- [StatusEffect](./statuseffect.md)
 - [Time](./time.md)
 - [File](./file.md)
 - [Dialog](./dialog.md)
 - [HUD](./hud.md)
-- [Topology](./topology.md)
 
 ## 来源与许可
 
-基于 [NorthstarDocs](https://github.com/R2Northstar/NorthstarDocs)，MIT，Copyright © 2021 R2Northstar。[许可原文](https://github.com/R2Northstar/NorthstarDocs/blob/main/LICENSE)，仓库内附完整许可。
+基于 [NorthstarDocs](https://github.com/R2Northstar/NorthstarDocs)（MIT，Copyright © 2021 R2Northstar）及 [NorthstarMods](https://github.com/R2Northstar/NorthstarMods)。原始文档许可保留于仓库；源码佐证记录在内部 API 数据库。
 
-迁移来源：
-
-- [respawn/entities.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/entities.md)
-- [respawn/callbacks.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/callbacks.md)
-- [respawn/native_server/damageinfo.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/damageinfo.md)
-- [respawn/native_server/codecallback.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/codecallback.md)
-- [northstar/callbacks.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/callbacks.md)
-- [northstar/usefulfuncs.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/usefulfuncs.md)
-- [northstar/httprequests.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/httprequests.md)
-- [northstar/msinterface.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/msinterface.md)
-- [northstar/chathooks.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/chathooks.md)
-- [respawn/damagehistory.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/damagehistory.md)
-- [respawn/movers.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/movers.md)
-- [respawn/rui.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/rui.md)
-- [respawn/native_server/collision.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/collision.md)
-- [respawn/native_server/createent.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/createent.md)
-- [respawn/native_server/getent.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/getent.md)
-- [respawn/native_server/convars.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/convars.md)
-- [respawn/native_server/entityio.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/entityio.md)
-- [respawn/native_server/gamerules.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/gamerules.md)
-- [respawn/native_server/netvar.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/netvar.md)
-- [respawn/native_server/damagedef.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/damagedef.md)
-- [respawn/native_server/datatables.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/datatables.md)
-- [respawn/native_server/debugdraw.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/debugdraw.md)
-- [respawn/native_server/dev.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/dev.md)
-- [respawn/native_server/hudmessages.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/hudmessages.md)
-- [respawn/native_server/managedarrays.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/managedarrays.md)
-- [respawn/native_server/math.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/math.md)
-- [respawn/native_server/misc.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/misc.md)
-- [respawn/native_server/npc.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/npc.md)
-- [respawn/native_server/operators.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/operators.md)
-- [respawn/native_server/particles.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/particles.md)
-- [respawn/native_server/persistence.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/persistence.md)
-- [respawn/native_server/playermelee.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/playermelee.md)
-- [respawn/native_server/playlists.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/playlists.md)
-- [respawn/native_server/precaching.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/precaching.md)
-- [respawn/native_server/recordedanimations.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/recordedanimations.md)
-- [respawn/native_server/rodeo.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/rodeo.md)
-- [respawn/native_server/settings.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/settings.md)
-- [respawn/native_server/smartammo.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/smartammo.md)
-- [respawn/native_server/sounds.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/sounds.md)
-- [respawn/native_server/sp.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/sp.md)
-- [respawn/native_server/spawnpoints.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/spawnpoints.md)
-- [respawn/native_server/statuseffects.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/statuseffects.md)
-- [respawn/native_server/stryder.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/stryder.md)
-- [respawn/native_server/time.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/time.md)
-- [respawn/native_server/weapons.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/native_server/weapons.md)
-- [northstar/customdamagesources.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/customdamagesources.md)
-- [northstar/serversiderui.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/serversiderui.md)
-- [respawn/clientcommands.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/clientcommands.md)
-- [northstar/modsettings.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/modsettings.md)
-- [northstar/safeio.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/safeio.md)
-- [respawn/dialog.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/dialog.md)
-- [respawn/hud_menus.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/hud_menus.md)
-- [respawn/hud_script.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/hud_script.md)
-- [respawn/topology.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/topology.md)
-- [respawn/titan.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/titan.md)
-- [respawn/hud_element_notation.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/respawn/hud_element_notation.md)
-- [northstar/dependencyconstants.md](https://github.com/R2Northstar/NorthstarDocs/blob/main/docs/Modding/reference/northstar/dependencyconstants.md)
-
-RUI 资源的参数数据不是脚本函数声明，原版完整清单另见 [RUI Arguments Dump](https://docs.northstar.tf/Modding/reference/respawn/rui_args/)。
+原生注册参考：[NorthstarMods natives.json](https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/.github/natives.json)。
