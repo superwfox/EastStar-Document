@@ -8,7 +8,7 @@ const link=(id,name,label)=>'['+(label||name||objects[id].name)+']('+pathFor(id)
 const vms=vm=>vm==='SERVER / CLIENT'?['SERVER','CLIENT']:['SERVER','CLIENT','UI'].includes(vm)?[vm]:[];
 function entriesFor(id,seen=new Set()){
   if(seen.has(id))throw Error('Cyclic parent '+id);seen.add(id);
-  const o=objects[id], own=[...o.entries];if(!o.parent)return own;
+  const o=objects[id], own=o.entries.filter(e=>!['removed','internal','developer-unverified'].includes(e.availability));if(!o.parent)return own;
   const allowed=['CTurret','CNPC_Drone','CParticleSystem','CEnvExplosion'].includes(o.native)?['SERVER']:o.native==='CTitan_Cockpit'?['CLIENT']:['SERVER','CLIENT'];
   for(const e of entriesFor(o.parent,new Set(seen)).filter(e=>e.kind==='method')){
     const remaining=vms(e.vm).filter(v=>allowed.includes(v)&&!own.some(a=>a.kind==='method'&&a.name===e.name&&vms(a.vm).includes(v)));
@@ -55,10 +55,10 @@ function clean(s=''){
 function renderEntry(es,id,entryAnchor=anchor(es[0].name)){
   const out=['### '+es[0].name+' {#'+entryAnchor+'}',''];
   for(const a of es){
-    const desc=a.description||'';
+    const desc=a.description||'用途尚未核实，暂仅提供上游签名。';
     if(a.vm!=='未注明'||desc)out.push((a.vm==='未注明'?'':'**'+a.vm+'**'+(desc?' · ':''))+desc,'');
     out.push('```cpp',a.compact||a.signature,'```','');
-    if(a.upstream&&(!desc||!a.compact||/warning|note|only|must|invalid|deprecated|does not|crash|not work/i.test(a.upstream)))out.push(clean(a.upstream),'');
+    if(a.upstream&&(!a.editorial || a.editorial==='inferred'))out.push(clean(a.upstream),'');
     if(a.callback?.length)out.push('| 回调参数 | 类型 | 说明 |','| --- | --- | --- |',...a.callback.map(([n,t,r,d])=>'| `'+n+'` | `'+t+'`'+(r&&objects[r]?' · '+link(r):'')+' | '+d+' |'),'');
     const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id&&!a.callback?.some(row=>row[0]===r.label));
     if(refs.length)out.push('**相关对象：** '+[...new Map(refs.map(r=>[r.label+'|'+r.target,r])).values()].map(r=>'`'+r.label+'` → '+link(r.target)).join(' · '),'');
@@ -77,7 +77,7 @@ export function renderApi(id){
     for(const e of all.filter(e=>e.kind===kind)){const k=anchor(e.name);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
     out.push(grouped.size?[...grouped.values()].map(es=>{return renderEntry(es,id,ids.entries.get(kind+':'+anchor(es[0].name)))}).join('\n---\n\n'):'暂无此类接口。','');
   }
-  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const [i,t] of o.types.entries()){out.push('### '+t.name+' {#'+ids.types.get(i)+'}','',clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):''));out.push('','---','')}}
+  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const [i,t] of o.types.entries()){out.push('### '+t.name+' {#'+ids.types.get(i)+'}','',t.description||clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.description?' — '+f.description:(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):'')));out.push('','---','')}}
   return out.join('\n');
 }
 function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}
