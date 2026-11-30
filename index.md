@@ -6,10 +6,6 @@ hero:
   name: EastStar
   text: 项目文档
   tagline: 泰坦陨落社区服务器维基百科
-  actions:
-    - theme: brand
-      text: 开始
-      link: /guide/
 
 features:
   - title: 安装
