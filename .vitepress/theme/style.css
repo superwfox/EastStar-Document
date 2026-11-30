@@ -8,19 +8,31 @@
   --vp-button-brand-text: #ffffff;
 }
 
-/* 深色模式 · 麦色 */
+/* 深色模式 · Graphite Gold */
 .dark {
-  --vp-c-bg: #24160C;
-  --vp-c-brand-1: #f5deb3;
-  --vp-c-brand-2: #ffe8c2;
-  --vp-c-brand-3: #dfc398;
-  --vp-c-brand-soft: rgba(245, 222, 179, 0.14);
+  --vp-c-bg: #17181A;
+  --vp-c-bg-alt: #111214;
+  --vp-c-bg-elv: #24262A;
+  --vp-c-bg-soft: #202226;
+
+  --vp-c-divider: #303236;
+  --vp-c-border: #383A3F;
+  --vp-c-gutter: #303236;
+
+  --vp-c-text-1: #EBEBED;
+  --vp-c-text-2: #B4B6BC;
+  --vp-c-text-3: #96999F;
+
+  --vp-c-brand-1: #D9B674;
+  --vp-c-brand-2: #EBCD94;
+  --vp-c-brand-3: #B89455;
+  --vp-c-brand-soft: rgba(217, 182, 116, 0.12);
+
   --vp-button-brand-text: #181818;
   --vp-button-brand-hover-text: #181818;
   --vp-button-brand-active-text: #181818;
-  --vp-c-bg-alt: #190F08;
-  --vp-c-bg-elv: #21140B;
-  --vp-c-bg-soft: #1E1209;
+
+  --vp-code-block-bg: #202226;
 }
 
 /* 首页 Banner 后衔接 Hero，避免默认负边距与上方 Banner 重叠 */
