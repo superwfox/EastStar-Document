@@ -1,87 +1,57 @@
-// Object API reference. Canonical records; Markdown rendered before parsing so
-// VitePress handles headings, search, links and code highlighting natively.
 import { readFileSync } from 'node:fs';
 const objects = JSON.parse(readFileSync(new URL('./api-reference.json', import.meta.url), 'utf8'));
-const groups = [
-  ['event', '事件', 'events'],
-  ['method', '对象方法', 'methods'],
-  ['function', '全局函数', 'functions']
-];
-const sources = {
-  entities: 'https://docs.northstar.tf/Modding/reference/respawn/entities/',
-  callbacks: 'https://docs.northstar.tf/Modding/reference/respawn/callbacks/',
-  useful: 'https://docs.northstar.tf/Modding/reference/northstar/usefulfuncs/',
-  damage: 'https://docs.northstar.tf/Modding/reference/respawn/native_server/damageinfo/'
-};
-const anchor = name => name.toLowerCase().replaceAll('_', '-');
-const pathFor = id => '/development/' + id;
-const link = (id, entry) => '[' + (entry || objects[id].name) + '](' + pathFor(id) + '.md' + (entry ? '#' + anchor(entry) : '') + ')';
-function entriesFor(id) {
-  const o = objects[id];
-  const inherited = o.parent ? entriesFor(o.parent).filter(e => e.kind === 'method') : [];
-  const own = new Set(o.entries.map(e => e.name));
-  return [...o.entries, ...inherited.filter(e => !own.has(e.name))];
+const groups = [['event','事件','events'],['method','对象方法','methods'],['function','全局函数','functions']];
+const anchor=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const pathFor=id=>'/development/'+id;
+const visibleParent=id=>{let p=objects[id].parent;while(p&&objects[p].hidden)p=objects[p].parent;return p};
+const link=(id,name,label)=>'['+(label||name||objects[id].name)+']('+pathFor(id)+'.md'+(name?'#'+anchor(name):'')+')';
+const vms=vm=>vm==='SERVER / CLIENT'?['SERVER','CLIENT']:['SERVER','CLIENT','UI'].includes(vm)?[vm]:[];
+function entriesFor(id,seen=new Set()){
+  if(seen.has(id))throw Error('Cyclic parent '+id);seen.add(id);
+  const o=objects[id], own=[...o.entries];if(!o.parent)return own;
+  const allowed=['CTurret','CNPC_Drone','CParticleSystem','CEnvExplosion'].includes(o.native)?['SERVER']:o.native==='CTitan_Cockpit'?['CLIENT']:['SERVER','CLIENT'];
+  for(const e of entriesFor(o.parent,new Set(seen)).filter(e=>e.kind==='method')){
+    const remaining=vms(e.vm).filter(v=>allowed.includes(v)&&!own.some(a=>a.kind==='method'&&a.name===e.name&&vms(a.vm).includes(v)));
+    if(remaining.length)own.push({...e,vm:remaining.join(' / ')});
+  }return own;
 }
-function typeText(type, ref) {
-  const code = '`' + type + '`';
-  return ref ? code + ' · ' + link(ref) : code;
+function clean(s=''){
+  let fence=false;
+  return s.split('\n').map(l=>{
+    if(/^\s*```/.test(l)){fence=!fence;return l}
+    if(fence)return l;
+    return l.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/:doc:`([^`]+)`/g,'`$1`').replace(/^\s*!!!\s*(note|warning|tip|danger|info|important).*$/,'**$1:**').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\{/g,'&#123;').replace(/\}/g,'&#125;');
+  }).join('\n').trim();
 }
-function parameterTable(rows) {
-  return ['| 参数 | 类型 | 说明 |', '| --- | --- | --- |', ...rows.map(([name,type,ref,desc]) => '| `' + name + '` | ' + typeText(type,ref) + ' | ' + desc + ' |')].join('\n');
+function renderEntry(es,id){
+  const out=['### '+es[0].name+' {#'+anchor(es[0].name)+'}',''];
+  for(const a of es){
+    const desc=a.description||'';
+    if(a.vm!=='未注明'||desc)out.push((a.vm==='未注明'?'':'**'+a.vm+'**'+(desc?' · ':''))+desc,'');
+    out.push('```cpp',a.compact||a.signature,'```','');
+    if(a.upstream&&(!desc||!a.compact||/warning|note|only|must|invalid|deprecated|does not|crash|not work/i.test(a.upstream)))out.push(clean(a.upstream),'');
+    if(a.callback?.length)out.push('| 回调参数 | 类型 | 说明 |','| --- | --- | --- |',...a.callback.map(([n,t,r,d])=>'| `'+n+'` | `'+t+'`'+(r&&objects[r]?' · '+link(r):'')+' | '+d+' |'),'');
+    const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id);
+    if(refs.length)out.push('**相关对象：** '+[...new Map(refs.map(r=>[r.label+'|'+r.target,r])).values()].map(r=>'`'+r.label+'` → '+link(r.target)).join(' · '),'');
+    if(a.example&&!a.compact)out.push('**示例**','','```cpp',a.example,'```','');
+    const related=(a.related||[]).filter(([t,n])=>objects[t]&&!objects[t].hidden&&(!n||entriesFor(t).some(x=>x.name===n)));
+    if(related.length)out.push('**相关接口：** '+related.map(([t,n])=>link(t,n)).join(' · '),'');
+  }return out.join('\n');
 }
-function renderEntry(e) {
-  const out = ['### ' + e.name + ' {#' + anchor(e.name) + '}', '', '**运行环境：** ' + e.vm, '', e.description, '', '```cpp', e.signature, '```'];
-  if (e.params?.length) out.push('', '**参数**', '', parameterTable(e.params));
-  if (e.callback?.length) out.push('', '**回调参数**', '', parameterTable(e.callback));
-  if (e.returns) out.push('', '**返回值**', '', typeText(e.returns[0],e.returns[1]) + ' — ' + e.returns[2]);
-  if (e.example) out.push('', '**示例**', '', '```cpp', e.example, '```');
-  if (e.related?.length) out.push('', '**相关接口：** ' + e.related.map(([id,name])=>link(id,name)).join(' · '));
-  out.push('', '[上游参考](' + sources[e.source] + ') · 未进行 EastStar 运行时验证', '');
+export function renderApi(id){
+  const o=objects[id];if(!o)throw Error('Unknown object '+id);
+  const out=[o.description,''];const parent=visibleParent(id);if(parent)out.push('父对象：'+link(parent),'');
+  if(id==='damageinfo')out.push('获取伤害信息：'+link('player','AddCallback_OnPlayerKilled')+' · '+link('entity','AddDamageCallback'),'');
+  const all=entriesFor(id);
+  for(const [kind,label,slug] of groups){
+    out.push('## '+label+' {#'+slug+'}','');const grouped=new Map();
+    for(const e of all.filter(e=>e.kind===kind)){const k=anchor(e.name);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
+    out.push(grouped.size?[...grouped.values()].map(es=>renderEntry(es,id)).join('\n---\n\n'):'暂无此类接口。','');
+  }
+  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const t of o.types){out.push('### '+t.name+' {#'+anchor(t.name)+'}','',clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):''));out.push('','---','')}}
   return out.join('\n');
 }
-export function renderApi(id) {
-  const o = objects[id];
-  if (!o) throw new Error('Unknown API object: ' + id);
-  const out = [o.description, '', '> 首批参考条目，尚未覆盖完整 API。签名依据上游文档，行为仍需游戏内验证。', ''];
-  if (o.parent) out.push('父对象：' + link(o.parent), '');
-  if (o.related) out.push('相关接口：' + o.related.map(([target,entry])=>link(target,entry)).join(' · '), '');
-  const entries = entriesFor(id);
-  for (const [kind,label,slug] of groups) {
-    out.push('## ' + label + ' {#' + slug + '}', '');
-    const items = entries.filter(e=>e.kind===kind);
-    if (!items.length) out.push('当前没有已收录的此类接口。', '');
-    for (const e of items) out.push(renderEntry(e));
-  }
-  return out.join('\n');
-}
-function objectItem(id, children = []) {
-  return { text: objects[id].name, link: pathFor(id), collapsed: false,
-    items: [...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})), ...children] };
-}
-export const apiSidebar = [
-  { text: 'API Reference', link: '/development/' },
-  objectItem('entity',[objectItem('player')]),
-  objectItem('damageinfo')
-];
-export function apiReferencePlugin(md) {
-  md.core.ruler.before('block', 'eaststar_api_reference', state => {
-    state.src = state.src.replace(/^<!-- eaststar-api:([a-z]+) -->[ \t]*$/gm, (_,id)=>renderApi(id));
-  });
-}
-export function validateApi() {
-  for (const [id,o] of Object.entries(objects)) {
-    if (o.parent && !objects[o.parent]) throw new Error('Missing parent: '+id);
-    const seen = new Set();
-    for (const e of entriesFor(id)) {
-      if (seen.has(anchor(e.name))) throw new Error('Duplicate anchor: '+id+'/'+e.name);
-      seen.add(anchor(e.name));
-      if (!sources[e.source] || !groups.some(([kind])=>kind===e.kind)) throw new Error('Invalid API entry: '+e.name);
-      for (const row of [...(e.params||[]), ...(e.callback||[])]) if(row[2]&&!objects[row[2]]) throw new Error('Invalid type reference: '+row[2]);
-      if(e.returns?.[1]&&!objects[e.returns[1]]) throw new Error('Invalid return reference: '+e.returns[1]);
-      for (const [target,entry] of e.related||[]) if(!objects[target] || (entry&&!entriesFor(target).some(x=>x.name===entry))) throw new Error('Invalid related reference: '+target+'/'+entry);
-    }
-    for (const [target,entry] of o.related||[]) if(!objects[target] || (entry&&!entriesFor(target).some(x=>x.name===entry))) throw new Error('Invalid object reference: '+target+'/'+entry);
-    renderApi(id);
-  }
-}
-validateApi();
+function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}
+export const apiSidebar=[{text:'API Reference',link:'/development/'},...Object.keys(objects).filter(k=>!objects[k].hidden&&!visibleParent(k)).map(item)];
+export function apiReferencePlugin(md){md.core.ruler.before('block','eaststar_api_reference',state=>{state.src=state.src.replace(/^<!-- eaststar-api:([a-z]+) -->[ \t]*$/gm,(_,id)=>renderApi(id))})}
+for(const [id,o] of Object.entries(objects)){for(const e of o.entries){if(!e.signature||!groups.some(([k])=>k===e.kind))throw Error('Invalid entry '+id);for(const r of e.refs||[])if(!objects[r.target])throw Error('Invalid reference '+r.target)}if(!o.hidden)renderApi(id)}

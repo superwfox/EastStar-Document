@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "respawn/entities.md": {
+      "declarations": 756,
+      "sha": "3c139755f22537247940916d351e961610b69df8"
+    },
+    "respawn/callbacks.md": {
+      "declarations": 140,
+      "sha": "61b64d56ff675bb2f6dfce84b9ca96df33de7a88"
+    },
+    "respawn/native_server/damageinfo.md": {
+      "declarations": 44,
+      "sha": "40a892dd5eec2a639afd0cd84a7a64d54eeb0bfe"
+    },
+    "respawn/native_server/codecallback.md": {
+      "declarations": 96,
+      "sha": "80eeb11bbd7a5c919a944789294dfa4aeae3ded5"
+    },
+    "northstar/callbacks.md": {
+      "declarations": 38,
+      "sha": "2fe866566c14068ff3878306282fd7f9d350a622"
+    },
+    "northstar/usefulfuncs.md": {
+      "declarations": 122,
+      "sha": "e285c48ea8732252f9cabf9f459cb412d1a4a1f9"
+    },
+    "northstar/httprequests.md": {
+      "declarations": 7,
+      "sha": "a6c1bfa82854780cce649c85812e20a0fbee12c5"
+    },
+    "northstar/msinterface.md": {
+      "declarations": 17,
+      "sha": "b3387e196808cb9e5e6a4fe5b9a98211f9e2c713"
+    },
+    "northstar/chathooks.md": {
+      "declarations": 10,
+      "sha": "39ab0d5375f2e45ee48d433f5e65d7ce850a373b"
+    },
+    "respawn/damagehistory.md": {
+      "declarations": 18,
+      "sha": "3e1b25b3021315af7a0010a94539c1ca135d6c78"
+    },
+    "respawn/movers.md": {
+      "declarations": 15,
+      "sha": "f67f89fc1821df5491aa07e6341d93319408bd40"
+    },
+    "respawn/rui.md": {
+      "declarations": 10,
+      "sha": "10dd8e7ef3ada3a367ac5ed6fb2a18db1e8dab5c"
+    }
+  },
+  "unparsed": []
+}
