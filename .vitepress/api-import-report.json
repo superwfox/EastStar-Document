@@ -103,6 +103,62 @@
     "respawn/native_server/math.md": {
       "declarations": 15,
       "sha": "b60fd78f60dbdf2be5df374011a2f986491cefd0"
+    },
+    "respawn/native_server/misc.md": {
+      "declarations": 56,
+      "sha": "a5ab903f9d08b420409c07a2ff2836c86b6d1e72"
+    },
+    "respawn/native_server/npc.md": {
+      "declarations": 48,
+      "sha": "e262cb5affdbc57082cc961a10ad42eb56d8b707"
+    },
+    "respawn/native_server/operators.md": {
+      "declarations": 13,
+      "sha": "09fe25c310d02873d604eff78b1cd5851916e060"
+    },
+    "respawn/native_server/particles.md": {
+      "declarations": 19,
+      "sha": "f621052cfda42c00ddb872a1a66e7f92a4c2fcd4"
+    },
+    "respawn/native_server/persistence.md": {
+      "declarations": 5,
+      "sha": "88ba06ce961533c4ca5a6bcc7e590e4fde402b4b"
+    },
+    "respawn/native_server/playermelee.md": {
+      "declarations": 8,
+      "sha": "cb4c38670c5cbbf4439f8b32a407ff36c182518b"
+    },
+    "respawn/native_server/playlists.md": {
+      "declarations": 28,
+      "sha": "a8f95bfc4bb6bea65820cfe7f9ca234eedf612e8"
+    },
+    "respawn/native_server/precaching.md": {
+      "declarations": 7,
+      "sha": "4f95141c96bd2a522d45917e78ff08091f9ef109"
+    },
+    "respawn/native_server/recordedanimations.md": {
+      "declarations": 3,
+      "sha": "dfe4659a7c10c320766cf4904f2a4bd6da2736d8"
+    },
+    "respawn/native_server/rodeo.md": {
+      "declarations": 10,
+      "sha": "3e2bcc669318ee879336365526654ffd9e2fc5c0"
+    },
+    "respawn/native_server/settings.md": {
+      "declarations": 20,
+      "sha": "d254a4eca91862304bff159710852c509f5ced71"
+    },
+    "respawn/native_server/smartammo.md": {
+      "declarations": 11,
+      "sha": "689d17fcd46a10d9a73eed9caab023971ac2a48d"
+    },
+    "respawn/native_server/sounds.md": {
+      "declarations": 24,
+      "sha": "dc33c86156d7e4a94f824a06a9659a4d89ce90bf"
+    },
+    "respawn/native_server/sp.md": {
+      "declarations": 18,
+      "sha": "461ec6a257891330350b367975fafe8b87928cf1"
     }
   },
   "unparsed": []

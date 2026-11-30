@@ -4170,6 +4170,163 @@
         "source": "respawn/native_server/entityio.md",
         "line": 9,
         "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CreateRope",
+        "signature": "void CreateRope( vector start, vector end, float length = 0, entity startEnt = null, entity endEnt = null, int startAttachment = 0, int endAttachment = 0, string material = \"\", int segmentCount = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 23,
+        "upstream": "Creates a rope between two points or entities.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetHitgroupForHitboxOnEntity",
+        "signature": "int GetHitgroupForHitboxOnEntity( var a, number b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 117,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PutEntityInSafeSpot",
+        "signature": "void PutEntityInSafeSpot( entity ent, entity referenceEnt, entity movingGroundEnt, vector, safeStartingLocationForEntity, vector positionAtEndOfAnimationForEntity )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 119,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Operator_FindFloorHeight",
+        "signature": "float Operator_FindFloorHeight( entity op, number n, bool b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_DiveEnable",
+        "signature": "void Operator_DiveEnable( entity op )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_DiveDisable",
+        "signature": "void Operator_DiveDisable( entity op )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_IsDiving",
+        "signature": "bool Operator_IsDiving( entity op )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_ForceDefaultFloorHeight",
+        "signature": "void Operator_ForceDefaultFloorHeight( entity op, bool force )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 15,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_SetDefaultFloorHeight",
+        "signature": "void Operator_SetDefaultFloorHeight( entity op, number height )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 17,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_IgnoreWorldForMovement",
+        "signature": "void Operator_IgnoreWorldForMovement( entity op, bool ignore )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 19,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_IgnoreWorldForFloorTrace",
+        "signature": "void Operator_IgnoreWorldForFloorTrace( entity op, bool ignore )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_MoveGridSizeScale",
+        "signature": "void Operator_MoveGridSizeScale( entity op, number scale )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 23,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_MoveFloorHeightOffset",
+        "signature": "void Operator_MoveFloorHeightOffset( entity op, number offset )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_JumpIsDodge",
+        "signature": "void Operator_JumpIsDodge( entity op, bool isDodge )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_SetMaxJumpSpeed",
+        "signature": "void Operator_SetMaxJumpSpeed( entity op, number speed )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Operator_SetJumpAcceleration",
+        "signature": "void Operator_SetJumpAcceleration( entity op, number acc )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/operators.md",
+        "line": 31,
+        "refs": []
       }
     ]
   },
@@ -9566,6 +9723,173 @@
         "source": "respawn/native_server/getent.md",
         "line": 73,
         "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AssertNoPlayerChildren",
+        "signature": "void AssertNoPlayerChildren( entity parent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 67,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "IsPlayerSafeFromNPCs",
+        "signature": "bool IsPlayerSafeFromNPCs( entity player )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 85,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "IsPlayerSafeFromProjectiles",
+        "signature": "bool IsPlayerSafeFromProjectiles( entity player, vector origin )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 87,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMeleeLungeConeTrace",
+        "signature": "entity PlayerMeleeLungeConeTrace( entity plaer, int callback )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 3,
+        "upstream": "Do a lunge cone trace returning the target closest to center of screen",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_FindVisibleEntitiesInCone",
+        "signature": "array<VisibleEntityInCone> PlayerMelee_FindVisibleEntitiesInCone( entity playerTitan )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 7,
+        "upstream": "Returns an array of entities that are inside a cone and visible to the player",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_AttackTrace",
+        "signature": "table PlayerMelee_AttackTrace( entity player, float range, bool functionref( entity attacker, entity target ) isValidTargetFunc )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 11,
+        "upstream": "Do a trace for potential melee targets in front of player.\nReturns a table with keys `entity` and `position`, which is the hit entity and position",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_IsExecutionReachable",
+        "signature": "bool PlayerMelee_IsExecutionReachable( entity attacker, entity target, number dist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 16,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_IsServerSideEffects",
+        "signature": "bool PlayerMelee_IsServerSideEffects()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 18,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_StartLagCompensateTarget",
+        "signature": "void PlayerMelee_StartLagCompensateTarget( entity attacker, entity target )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 20,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_StartLagCompensateTargetForLunge",
+        "signature": "void PlayerMelee_StartLagCompensateTargetForLunge( entity attacker, entity target )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 22,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerMelee_FinishLagCompensateTarget",
+        "signature": "void PlayerMelee_FinishLagCompensateTarget( entity attacker )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playermelee.md",
+        "line": 24,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -10966,6 +11290,195 @@
         "source": "respawn/native_server/getent.md",
         "line": 165,
         "upstream": "Get weapons in the world",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Weapon_SetDespawnTime",
+        "signature": "void Weapon_SetDespawnTime( number time )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 133,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CalcWeaponDamage",
+        "signature": "float CalcWeaponDamage( entity owner, entity target, entity weapon, number distanceToTarget, int extraMods )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 137,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetCustomSmartAmmoTarget",
+        "signature": "void SetCustomSmartAmmoTarget( entity ent, bool target )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 3,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetPreventSmartAmmoLock",
+        "signature": "void SetPreventSmartAmmoLock( entity ent, bool lockable )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 5,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetSmartAmmoLockFromTitansOnly",
+        "signature": "void SetSmartAmmoLockFromTitansOnly( entity ent, bool titanLockOnly )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 7,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_SetCustomFractionSource",
+        "signature": "void SmartAmmo_SetCustomFractionSource( entity ent, entity src, number fraction )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 9,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_ClearCustomFractionSource",
+        "signature": "void SmartAmmo_ClearCustomFractionSource( entity ent, entity src )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 11,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_GetCustomFractionSource",
+        "signature": "float SmartAmmo_GetCustomFractionSource( entity ent, entity src )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 13,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_GetMaxTargetedBurst",
+        "signature": "int SmartAmmo_GetMaxTargetedBurst( entity weapon )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 15,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_GetTargetingTime",
+        "signature": "float SmartAmmo_GetTargetingTime( entity ent, entity src )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 17,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_GetTargetMaxLocks",
+        "signature": "int SmartAmmo_GetTargetMaxLocks( entity ent, entity src )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 19,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_IsTrackingEntity",
+        "signature": "bool SmartAmmo_IsTrackingEntity( entity weapon, entity target )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 21,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SmartAmmo_IsValidTarget",
+        "signature": "bool SmartAmmo_IsValidTarget( entity weapon, entity target )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/smartammo.md",
+        "line": 23,
         "refs": [
           {
             "label": "entity",
@@ -12649,6 +13162,666 @@
             "target": "entity"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "UpdateEnemyMemoryFromTeammates",
+        "signature": "void UpdateEnemyMemoryFromTeammates( entity guy )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 7,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "UpdateEnemyMemoryWithinRadius",
+        "signature": "void UpdateEnemyMemoryWithinRadius( entity guy, number radius )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 9,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetEnableNPCs",
+        "signature": "void SetEnableNPCs( bool enabled )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ToggleNPCPathsForEntity",
+        "signature": "void ToggleNPCPathsForEntity( entity ent, bool pathable )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 13,
+        "upstream": "Controls if `ent` is traversable by NPCs",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "ToggleNPCPathsForEntityAtPosition",
+        "signature": "void ToggleNPCPathsForEntityAtPosition( entity ent, vector pos, bool pathable )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 17,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "TransitionNPCPathsForEntity",
+        "signature": "void TransitionNPCPathsForEntity( entity ent, vector pos, bool b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 19,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetVisibleEntitiesInConeQueriableEnabled",
+        "signature": "void SetVisibleEntitiesInConeQueriableEnabled( entity ent, bool enabled )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 21,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "CreateNPCSquad",
+        "signature": "void CreateNPCSquad( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetNPCSquadSize",
+        "signature": "int GetNPCSquadSize( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetNPCSquadMode",
+        "signature": "void SetNPCSquadMode( string name, number mode )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ScriptGetNPCArrayBySquad",
+        "signature": "array<entity> ScriptGetNPCArrayBySquad( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 31,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NPCSetSearchPathUseDist",
+        "signature": "void NPCSetSearchPathUseDist( number distance )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 35,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NPCGetSearchPathUseDist",
+        "signature": "float NPCGetSearchPathUseDist()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NPCSetAimConeFocusParams",
+        "signature": "void NPCSetAimConeFocusParams( number a, number b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NPCSetAimPatternFocusParams",
+        "signature": "void NPCSetAimPatternFocusParams( number a, number b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NPCSetReacquireParams",
+        "signature": "void NPCSetReacquireParams( number a, number b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NPCSetSquadNoFlankThreshold",
+        "signature": "void NPCSetSquadNoFlankThreshold( string a, number b, number c )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 45,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetNearestNodeToPos",
+        "signature": "int GetNearestNodeToPos( vector pos )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 48,
+        "upstream": "Returns a node index",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetBestNodeForPosInWedge",
+        "signature": "int GetBestNodeForPosInWedge( vector tPos, vector startPos, number yaw, number minFov, number maxFov, number fovPenalty, number some_index, number steps_maybe )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 52,
+        "upstream": "Returns a node index",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNodePos",
+        "signature": "vector GetNodePos( int nodeIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 56,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetNodeCount",
+        "signature": "int GetNodeCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 58,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetNodeScriptData_Boolean",
+        "signature": "bool GetNodeScriptData_Boolean( int nodeIndex, int otherNodeIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 60,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetNodeScriptData_Boolean",
+        "signature": "void SetNodeScriptData_Boolean( int nodeIndex, int otherNodeIndex, bool value )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 62,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetAINScriptVersion",
+        "signature": "int GetAINScriptVersion()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 64,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_IsUpToDate",
+        "signature": "bool NavMesh_IsUpToDate()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 68,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_ClampPointForAI",
+        "signature": "vector ornull NavMesh_ClampPointForAI( vector point, entity npc )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 70,
+        "upstream": "Clamps a goal point to the NavMesh for a given AI. Uses AIs hull size as test extents",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_ClampPointForAIWithExtents",
+        "signature": "vector ornull NavMesh_ClampPointForAIWithExtents( vector pointToClamp, entity contextAI, vector extents )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 74,
+        "upstream": "Clamps a goal point to the NavMesh for a given AI.\nAs extents increase in size more possible clamp positions become available,\nbut too large and the clamped position may be very far from the original point.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_ClampPointForHull",
+        "signature": "vector ornull NavMesh_ClampPointForHull( vector pointToClamp, int hull )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 80,
+        "upstream": "Clamps a goal point to the NavMesh for a given hull",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_ClampPointForHullWithExtents",
+        "signature": "vector ornull NavMesh_ClampPointForHullWithExtents( vector pointToClamp, int hull, vector extents )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 84,
+        "upstream": "Clamps a goal point to the NavMesh for a given hull.\nAs extents increase in size more possible clamp positions become available,\nbut too large clamped position may be very far from the original point.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_GetNeighborPositions",
+        "signature": "array<vector> NavMesh_GetNeighborPositions( vector point, int hull_maybe, int nNodesToCheck_maybe )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 90,
+        "upstream": "Get nearby ground positions by following the NavMesh graph",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_RandomPositions",
+        "signature": "array<vector> NavMesh_RandomPositions( vector startPos, int hull, int numPositionsRequested, float minDist, float maxDist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 94,
+        "upstream": "Get n( < 64 ) ground positions around a spot within `minDist` and `maxDist`",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_RandomPositions_LargeArea",
+        "signature": "array<vector> NavMesh_RandomPositions_LargeArea( vector startPos, int hull, int numPositionsRequested, float minDist, float maxDist )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 98,
+        "upstream": "Get up to n ground positions around a spot within `minDist` and `maxDist`. Gets center of random polygons.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NavMesh_IsPosReachableForAI",
+        "signature": "bool NavMesh_IsPosReachableForAI( entity npc, vector point )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 102,
+        "upstream": "Checks if the npc can reach the position over graph",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetBoundsMin",
+        "signature": "vector GetBoundsMin( int hull )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 106,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetBoundsMax",
+        "signature": "vector GetBoundsMax( int hull )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 108,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SkitSetDistancesToClosestHarpoints",
+        "signature": "void SkitSetDistancesToClosestHarpoints()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 112,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetSkitNodeArray_NearPlayers",
+        "signature": "array<entity> GetSkitNodeArray_NearPlayers()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 114,
+        "upstream": "Get skit nodes sorted by nearest to average player position with some randomization",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetSkitNodeArray_NearHardpoints",
+        "signature": "array<entity> GetSkitNodeArray_NearHardpoints()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 118,
+        "upstream": "Get skit nodes sorted by nearest to hardpoints with some randomization",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetSkitNodeArray_NearPos",
+        "signature": "array<entity> GetSkitNodeArray_NearPos()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 122,
+        "upstream": "Get skit nodes sorted by nearest to pos with some randomization",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AI_CreateDangerousArea",
+        "signature": "void AI_CreateDangerousArea( entity lifetimeEnt, entity weaponOrProjectile, float radius, int safeTeam, bool affectsNormalArmor, bool affectsHeavyArmor )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 128,
+        "upstream": "Create a known dangerous are that AI should avoid if necessary.\nThe lifetime of the danger is tied to an entity",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AI_CreateDangerousArea_Static",
+        "signature": "void AI_CreateDangerousArea_Static( entity lifetimeEnt, entity weaponOrProjectile, float radius, int safeTeam, bool affectsNormalArmor, bool affectsHeavyArmor, vector staticOrigin )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 133,
+        "upstream": "Same as AI_CreateDangerousArea except the origin is always in a single place",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AI_CreateDangerousArea_DamageDef",
+        "signature": "void AI_CreateDangerousArea_DamageDef( int damageDef, entity lifetimeEnt, int safeTeam, bool affectsNormalArmor, bool affectsHeavyArmor )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 137,
+        "upstream": "Create dangerous area using damage def",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AINFileIsUpToDate",
+        "signature": "bool AINFileIsUpToDate()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 145,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AINExists",
+        "signature": "bool AINExists()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 147,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetAINScriptVersion",
+        "signature": "void SetAINScriptVersion( int version )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 149,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetSpawnerArrayByClassName",
+        "signature": "array<entity> GetSpawnerArrayByClassName( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 153,
+        "upstream": "Get array of spawners matching a class name",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetSpawnerArrayByScriptName",
+        "signature": "array<entity> GetSpawnerArrayByScriptName( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 157,
+        "upstream": "Get array of spawners matching a script name",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetSpawnerByScriptName",
+        "signature": "entity GetSpawnerByScriptName( string name )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/npc.md",
+        "line": 161,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -13318,6 +14491,157 @@
         "source": "respawn/native_server/getent.md",
         "line": 71,
         "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_IsAttached",
+        "signature": "bool Rodeo_IsAttached( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 5,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_Detach",
+        "signature": "void Rodeo_Detach( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 7,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_Allow",
+        "signature": "void Rodeo_Allow( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 9,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_Disallow",
+        "signature": "void Rodeo_Disallow( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 11,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_IsPreviousEntity",
+        "signature": "bool Rodeo_IsPreviousEntity( entity attacker, entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 13,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_SetCooldown",
+        "signature": "void Rodeo_SetCooldown( entity ent, number cooldown )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 15,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Rodeo_OnFinishClimbOnAnimation",
+        "signature": "void Rodeo_OnFinishClimbOnAnimation( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 17,
+        "upstream": "This is to let code know the rodeoPilot has finished climbind on the rodeo and ready to fire",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Leech_IsLeechable",
+        "signature": "bool Leech_IsLeechable( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 23,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Leech_SetLeechable",
+        "signature": "void Leech_SetLeechable( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 25,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Leech_ClearLeechable",
+        "signature": "void Leech_ClearLeechable( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/rodeo.md",
+        "line": 27,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -13640,6 +14964,321 @@
         "refs": [
           {
             "label": "destEnt",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PrecacheParticleSystem",
+        "signature": "int PrecacheParticleSystem( asset particle )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 5,
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetParticleSytemIndex",
+        "signature": "int GetParticleSytemIndex( asset particle )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 7,
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetParticleSystemName",
+        "signature": "string GetParticleSystemName( asset particle )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 9,
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectInWorld",
+        "signature": "void StartParticleEffectInWorld( number particleIndex, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 11,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectInWorldWithControlPoint",
+        "signature": "void StartParticleEffectInWorldWithControlPoint( number particleIndex, vector origin, vector angles, vector controlPoint )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 13,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectInWorld_ReturnEntity",
+        "signature": "entity StartParticleEffectInWorld_ReturnEntity( number particleIndex, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 15,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectOnEntity",
+        "signature": "void StartParticleEffectOnEntity( entity ent, number particleIndex, number attachPoint, number attachID )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 17,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectOnEntityWithControlPoint",
+        "signature": "void StartParticleEffectOnEntityWithControlPoint( entity ent, number particleIndex, number attachPoint, number attachID, number unk1, number unk2 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 19,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectOnEntityWithPos",
+        "signature": "void StartParticleEffectOnEntityWithPos( entity ent, number particleIndex, number attachPoint, number attachID, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 21,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectOnEntityWithPosWithControlPoint",
+        "signature": "void StartParticleEffectOnEntityWithPosWithControlPoint( entity ent, number particleIndex, number attachPoint, number attachID, vector unk2, vector unk3, number unk4, number unk5 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 23,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectOnEntity_ReturnEntity",
+        "signature": "entity StartParticleEffectOnEntity_ReturnEntity( entity ent, number particleIndex, number attachPoint, number attachID )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 25,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StartParticleEffectOnEntityWithPos_ReturnEntity",
+        "signature": "entity StartParticleEffectOnEntityWithPos_ReturnEntity( entity ent, number particleIndex, number attachPoint, number attachID, vector origin, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 27,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectStop",
+        "signature": "void EffectStop( entity effect )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 29,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectSleep",
+        "signature": "void EffectSleep( entity effect )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 31,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectWake",
+        "signature": "void EffectWake( entity effect )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 33,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectSetControlPointVector",
+        "signature": "void EffectSetControlPointVector( entity effect, number unk1, vector origin_maybe )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 35,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectSetControlPointAngles",
+        "signature": "void EffectSetControlPointAngles( entity effect, number unk1, vector angles )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 37,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectSetControlPointEntity",
+        "signature": "void EffectSetControlPointEntity( entity effect, number unk1, entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 39,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EffectAddTrackingForControlPoint",
+        "signature": "void EffectAddTrackingForControlPoint( entity effect, number unk1, entity unk3, number unk4, number unk5 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/particles.md",
+        "line": 41,
+        "refs": [
+          {
+            "label": "entity",
             "type": "entity",
             "target": "entity"
           }
@@ -16351,9 +17990,17 @@
         "name": "GetMapName",
         "kind": "function",
         "signature": "string function GetMapName()",
-        "vm": "未注明",
+        "vm": "SERVER（原版分类）",
         "source": "northstar/usefulfuncs.md",
-        "line": 196
+        "line": 196,
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/misc.md",
+            "line": 53
+          }
+        ],
+        "upstream": "Get the map name of the current map",
+        "refs": []
       },
       {
         "kind": "function",
@@ -16553,6 +18200,892 @@
         "vm": "SERVER（原版分类）",
         "source": "respawn/native_server/gamerules.md",
         "line": 49,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsServer",
+        "signature": "bool IsServer()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 3,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsClient",
+        "signature": "bool IsClient()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsToolsMode",
+        "signature": "bool IsToolsMode()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsFNF",
+        "signature": "bool IsFNF()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsGameFromReload",
+        "signature": "bool IsGameFromReload()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCPULevel",
+        "signature": "int GetCPULevel()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsEnemyTeam",
+        "signature": "bool IsEnemyTeam( int ownTeam, int otherTeam )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 15,
+        "upstream": "Returns if `otherTeam` is an enemy of `ownTeam`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetMaxActivityMode",
+        "signature": "void SetMaxActivityMode( int mode )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 19,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetTeamSkill",
+        "signature": "float GetTeamSkill( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RecordAchievementEvent",
+        "signature": "void RecordAchievementEvent( string s1, number n1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 33,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ServiceEventQueue",
+        "signature": "void ServiceEventQueue()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 35,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetDucking",
+        "signature": "void SetDucking( string s1, string s2, number n1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GrantClientSidePickup_MatchCandy",
+        "signature": "void GrantClientSidePickup_MatchCandy( entity player, int amount, vector origin, int flags, int recieptID )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 39,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NoteMatchState",
+        "signature": "void NoteMatchState( number a1, number a2, number a3, number a4, number a5, number a6, number a7, number a8, number a9 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NoteLobbyState",
+        "signature": "void NoteLobbyState( number a1, string a2 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsHighPerfDevServer",
+        "signature": "bool IsHighPerfDevServer()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 45,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ShouldAwardHappyHourBonus",
+        "signature": "bool ShouldAwardHappyHourBonus( entity player )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 47,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "InPrediction",
+        "signature": "bool InPrediction()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 49,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsFirstTimePredicted",
+        "signature": "bool IsFirstTimePredicted()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 51,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsFastIterationEnabled",
+        "signature": "bool IsFastIterationEnabled()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 57,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "BuildingCubeMaps",
+        "signature": "bool BuildingCubeMaps()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 59,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsTestMap",
+        "signature": "bool IsTestMap()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 61,
+        "upstream": "Returns value of IsTestMap from the level's script list .rson file",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "TryClearParent",
+        "signature": "void TryClearParent( entity parent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 69,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetForceDrawWhileParented",
+        "signature": "void SetForceDrawWhileParented( entity child, bool force )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 71,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetCrosshairTeamColoringDisabled",
+        "signature": "void SetCrosshairTeamColoringDisabled( entity player, bool disabled )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 75,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetHideOnCloak",
+        "signature": "void SetHideOnCloak( entity ent, bool hide )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 77,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "VPKNotifyFile",
+        "signature": "void VPKNotifyFile( string file )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 81,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetWindowHint",
+        "signature": "entity GetWindowHint( vector startPos, number radius, number height, vector dir, number distance, number gravity, number margin, entity ignoreEnt )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 89,
+        "upstream": "Returns the best window hint.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "ScreenFade",
+        "signature": "void ScreenFade( entity player, number r, number g, number b, number fadeTime, number fadeHold, int fadeFlags )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 93,
+        "upstream": "Fade the player's scren.\n\nFade flags start with `FFADE_`",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SetXPForLevel",
+        "signature": "void SetXPForLevel( int a, int b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 101,
+        "upstream": "Sets the XP required for a player to get to a certain level",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetLevelForXP",
+        "signature": "int GetLevelForXP( int n )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 105,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetHealthFrac",
+        "signature": "float GetHealthFrac( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 109,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/misc.md",
+            "line": 121
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "IsMagneticTarget",
+        "signature": "bool IsMagneticTarget( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 111,
+        "upstream": "Returns if an entity is a magnetic target",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/misc.md",
+            "line": 123
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "IsTurret",
+        "signature": "bool IsTurret( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 115,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/misc.md",
+            "line": 127
+          }
+        ],
+        "upstream": "Is entity a turret"
+      },
+      {
+        "kind": "function",
+        "name": "GetImpactEffectTable",
+        "signature": "int GetImpactEffectTable( string weapon )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 135,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsGameFullyInstalled",
+        "signature": "bool IsGameFullyInstalled()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 141,
+        "upstream": "Returns true if the full game is installed. You can't start mp or any sp map but sp_training and sp_crashsite if this is false.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsGamePartiallyInstalled",
+        "signature": "bool IsGamePartiallyInstalled()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 145,
+        "upstream": "Returns true if the game is partially installed. You can't start sp training this is false.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetGameFullyInstalledProgress",
+        "signature": "float GetGameFullyInstalledProgress()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 149,
+        "upstream": "Returns fraction 0.0 to 1.0 of downloading of full game progress.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Script_IsRunningTrialVersion",
+        "signature": "bool Script_IsRunningTrialVersion()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 153,
+        "upstream": "Only call when we have an active user.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ReloadScriptCallbacks",
+        "signature": "void ReloadScriptCallbacks()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 159,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ReloadingScriptsBegin",
+        "signature": "void ReloadingScriptsBegin()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 161,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ReloadingScriptsEnd",
+        "signature": "void ReloadingScriptsEnd()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 163,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerSettingsFieldForClassName",
+        "signature": "var GetPlayerSettingsFieldForClassName( string className, string fieldName, var unknown = 0 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 5,
+        "upstream": "Returns the value for the requested field from the corresponding .set file.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerSettingsFieldForClassName_Health",
+        "signature": "float GetPlayerSettingsFieldForClassName_Health( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 9,
+        "upstream": "Returns the value for the default health field from the corresponding .set file.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerSettingsFieldForClassName_HealthShield",
+        "signature": "float GetPlayerSettingsFieldForClassName_HealthShield( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 13,
+        "upstream": "Returns the value for the default health shield field from the corresponding .set file.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerSettingsFieldForClassName_HealthDoomed",
+        "signature": "float GetPlayerSettingsFieldForClassName_HealthDoomed( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 17,
+        "upstream": "Returns the value for the default health doomed field from the corresponding .set file.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerSettingsFieldForClassName_HealthPerSegment",
+        "signature": "float GetPlayerSettingsFieldForClassName_HealthPerSegment( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetSettingsForPlayer_DodgeTable",
+        "signature": "table GetSettingsForPlayer_DodgeTable( entity player )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 23,
+        "upstream": "Returns a table with all the dodge related active settings for a given player",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "PlayerSettingsNameToIndex",
+        "signature": "int PlayerSettingsNameToIndex( string className )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PlayerSettingsIndexToName",
+        "signature": "string PlayerSettingsIndexToName( int settingsNum )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerSettingsAssetForClassName",
+        "signature": "asset GetPlayerSettingsAssetForClassName( string className, fieldName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 31,
+        "upstream": "Returns the value for the requested field from the corresponding .set file.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Dev_GetPlayerSettingByKeyField_Global",
+        "signature": "var Dev_GetPlayerSettingByKeyField_Global( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 35,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_GetPlayerSettingAssetByKeyField_Global",
+        "signature": "var Dev_GetPlayerSettingAssetByKeyField_Global( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetWeaponInfoFileKeyField_Global",
+        "signature": "var GetWeaponInfoFileKeyField_Global( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetWeaponInfoFileKeyField_WithMods_Global",
+        "signature": "var GetWeaponInfoFileKeyField_WithMods_Global( string weaponName, array<string> modArray, string key )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 43,
+        "upstream": "Given a weapon name, a list of weapon mods to apply, and key, returns the value of that field in that weapons info file.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetWeaponMods_Global",
+        "signature": "array<string> GetWeaponMods_Global( string weaponName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 47,
+        "upstream": "Given a weapon name, returns a list of the mods available on that weapon",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetBodyGroupsForWeaponConfig",
+        "signature": "void SetBodyGroupsForWeaponConfig( entity ent, string weaponName, array<string> modArray )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 51,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Weapon",
+            "type": "entity",
+            "target": "weapon"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetWeaponInfoFileKeyFieldAsset_Global",
+        "signature": "asset GetWeaponInfoFileKeyFieldAsset_Global( string weaponName, string key )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 53,
+        "upstream": "Given a weaon name and key, resolves a string key to its value in that weapons info file. assumes no mods set.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetWeaponInfoFileKeyFieldAsset_WithMods_Global",
+        "signature": "asset GetWeaponInfoFileKeyFieldAsset_WithMods_Global( string weaponName, array<string> modArray, string key )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 57,
+        "upstream": "Given a weapon name, a list of weapon mods to apply and key, returns the value of that field in that weapons info file.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetAISettingHullType",
+        "signature": "int GetAISettingHullType( string aiSettingsName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 64,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_GetAISettingAssetByKeyField_Global",
+        "signature": "var Dev_GetAISettingAssetByKeyField_Global( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 66,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Dev_GetAISettingByKeyField_Global",
+        "signature": "var Dev_GetAISettingByKeyField_Global( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/settings.md",
+        "line": 68,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_Create",
+        "signature": "void SaveGame_Create( string saveName, int saveVersion, int start_point )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 5,
+        "upstream": "Do a save.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_CreateWithCommitDelay",
+        "signature": "void SaveGame_CreateWithCommitDelay( string saveName, int saveVersion, float delay, int trycount )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 9,
+        "upstream": "Do a save.\n\nWill call back `bool CodeCallback_SaveGameIsSafeToCommit()` to validate if it is ok to commit the save file.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_Commit",
+        "signature": "void SaveGame_Commit()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 15,
+        "upstream": "If there is an outstanding save commit, accept it asap.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_Reject",
+        "signature": "void SaveGame_Reject()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 19,
+        "upstream": "If there is an outstanding save commit, reject it asap.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_Load",
+        "signature": "void SaveGame_Load( string saveName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 23,
+        "upstream": "Do a restore.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_IsValid",
+        "signature": "bool SaveGame_IsValid( string saveName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 27,
+        "upstream": "Checks if a file is ok to use.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_GetVersion",
+        "signature": "int SaveGame_GetVersion( string saveName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 31,
+        "upstream": "Return the script version of a save load.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_GetStartPoint",
+        "signature": "int SaveGame_GetStartPoint( string saveName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 35,
+        "upstream": "Return the script start point of a save load.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SaveGame_GetMapName",
+        "signature": "string SaveGame_GetMapName( string saveName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 39,
+        "upstream": "Return the map name of a save load.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ChangeLevel",
+        "signature": "void ChangeLevel( string mapName, LevelTransitionStruct transitionStruct )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 45,
+        "upstream": "Loads a new level. The data in `transitionStruct` can be read in the next level with `GetLevelTransitionStruct()`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetLevelTransitionStruct",
+        "signature": "LevelTransitionStruct ornull GetLevelTransitionStruct()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 49,
+        "upstream": "Reads the transition data set by `ChangeLevel()` on the previous map.\nReturn `null` if this is the first map or the previous map didn't supply any data.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetTimeshiftOfDay_Night",
+        "signature": "void SetTimeshiftOfDay_Night()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 56,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetTimeshiftOfDay_Day",
+        "signature": "void SetTimeshiftOfDay_Day()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 58,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetTimeshiftArmDeviceSkin",
+        "signature": "void SetTimeshiftArmDeviceSkin( int skinIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 60,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetBTLoadoutUnlocked",
+        "signature": "void SetBTLoadoutUnlocked( int loadout )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 64,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetBTLoadoutsUnlockedBitfield",
+        "signature": "void SetBTLoadoutsUnlockedBitfield( int unlockedBits )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 66,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetBTLoadoutsUnlockedBitfield",
+        "signature": "int GetBTLoadoutsUnlockedBitfield()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 68,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsBTLoadoutUnlocked",
+        "signature": "bool IsBTLoadoutUnlocked( int loadout )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sp.md",
+        "line": 70,
         "refs": []
       }
     ]
@@ -18404,6 +20937,15 @@
         "vm": "未注明",
         "source": "northstar/usefulfuncs.md",
         "line": 387
+      },
+      {
+        "kind": "function",
+        "name": "CalculateHashForString",
+        "signature": "int CalculateHashForString( string s )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 21,
+        "refs": []
       }
     ]
   },
@@ -19114,6 +21656,16 @@
         "source": "respawn/native_server/convars.md",
         "line": 41,
         "upstream": "Sets the value of a convar to its internal default value",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SendToConsole",
+        "signature": "void SendToConsole( string cmd )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/misc.md",
+        "line": 29,
+        "upstream": "Execute `cmd` on the local host",
         "refs": []
       }
     ]
@@ -20330,6 +22882,854 @@
             "label": "Player",
             "type": "entity",
             "target": "player"
+          }
+        ]
+      }
+    ]
+  },
+  "audio": {
+    "name": "Audio",
+    "description": "声音的播放、停止及其他音频接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntity",
+        "signature": "void EmitSoundOnEntity( entity ent, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 5,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityNoSave",
+        "signature": "void EmitSoundOnEntityNoSave( entity ent, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 7,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityAfterDelay",
+        "signature": "void EmitSoundOnEntityAfterDelay( entity ent, string sound, number delay )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 9,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityOnlyToPlayerWithSeek",
+        "signature": "void EmitSoundOnEntityOnlyToPlayerWithSeek( entity ent, entity reciever, string sound, number duration_maybe )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 11,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityExceptToPlayerWithSeek",
+        "signature": "void EmitSoundOnEntityExceptToPlayerWithSeek( entity ent, entity reciever, string sound, number duration_maybe )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 13,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityToTeam",
+        "signature": "void EmitSoundOnEntityToTeam( entity ent, string sound, int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 15,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityToEnemies",
+        "signature": "void EmitSoundOnEntityToEnemies( entity ent, string sound, int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 17,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundAtPosition",
+        "signature": "void EmitSoundAtPosition( int team, vector origin, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 19,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundAtPositionOnlyToPlayer",
+        "signature": "void EmitSoundAtPositionOnlyToPlayer( int team, vector origin, entity player, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 21,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundAtPositionExceptToPlayer",
+        "signature": "void EmitSoundAtPositionExceptToPlayer( int team, vector origin, entity player, strign sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 23,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StopSoundOnEntity",
+        "signature": "void StopSoundOnEntity( entity ent, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 25,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StopSoundAtPosition",
+        "signature": "void StopSoundAtPosition( vector pos, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 27,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "FadeOutSoundOnEntity",
+        "signature": "void FadeOutSoundOnEntity( entity ent, string sound, number fadeOut )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 29,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityOnlyToPlayer",
+        "signature": "void EmitSoundOnEntityOnlyToPlayer( entity ent, entity reciever, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 31,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityOnlyToPlayerWithFadeIn",
+        "signature": "void EmitSoundOnEntityOnlyToPlayerWithFadeIn( entity ent, entity reciever, string sound, number fadeIn )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 33,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityExceptToPlayer",
+        "signature": "void EmitSoundOnEntityExceptToPlayer( entity ent, entity exception, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 35,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitSoundOnEntityExceptToPlayerNotPredicted",
+        "signature": "void EmitSoundOnEntityExceptToPlayerNotPredicted( entity ent, entity exception, string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 37,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DoesAliasExist",
+        "signature": "bool DoesAliasExist( string dialogueAlias )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetSoundTags",
+        "signature": "int GetSoundTags( string sound )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetRapidShiftOffset",
+        "signature": "void SetRapidShiftOffset( number offset )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "EmitAISound",
+        "signature": "void EmitAISound( int soundFlags, int contextFlags, vector pos, float radius, float duration )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 49,
+        "upstream": "Create a new sound event that AI can response to.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitAISoundWithOwner",
+        "signature": "void EmitAISoundWithOwner( entity owner, int soundFlags, int contextFlags, vector pos, float radius, float duration )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 53,
+        "upstream": "Create a sound event that AI can respond to, specifying the owner of the sound.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitAISoundToTarget",
+        "signature": "void EmitAISoundToTarget( entity target, int soundFlags, int contextFlags, vector pos, float radius, float duration )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 57,
+        "upstream": "Create a sound event that AI can respond to, specifying who the sound should target.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "EmitAISoundWithOwnerToTarget",
+        "signature": "void EmitAISoundWithOwnerToTarget( entity ownerEnt, entity targetEnt, int soundFlags, int contextFlags, vectorPos, float radius, float duration )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/sounds.md",
+        "line": 61,
+        "upstream": "Create a sound event that AI can respond to, specifying who the sound should target, and the owner of the sound.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      }
+    ]
+  },
+  "asset": {
+    "name": "Asset",
+    "description": "资源预缓存及资源相关接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "WeaponIsPrecached",
+        "signature": "bool WeaponIsPrecached( string weapon )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModelIsPrecached",
+        "signature": "bool ModelIsPrecached( asset model )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PrecacheWeapon",
+        "signature": "void PrecacheWeapon( string weapon )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 9,
+        "upstream": "Precache a weapon.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PrecacheModel",
+        "signature": "void PrecacheModel( asset modelFile )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 13,
+        "upstream": "Precache a model.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PrecacheMaterial",
+        "signature": "void PrecacheMaterial( asset material )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 17,
+        "upstream": "Precache a material",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PrecacheImpactEffectTable",
+        "signature": "void PrecacheImpactEffectTable( string effects )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 21,
+        "upstream": "Precache an impact effects table.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PrecacheParticleSystem",
+        "signature": "int PrecacheParticleSystem( asset particle )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/precaching.md",
+        "line": 25,
+        "upstream": "For more information about particles read the [native particle documentation](./particles.md)",
+        "refs": []
+      }
+    ]
+  },
+  "playlist": {
+    "name": "Playlist",
+    "description": "游戏模式与播放列表配置。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistGamemodesCount",
+        "signature": "int GetCurrentPlaylistGamemodesCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 3,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistGamemodesCount",
+        "signature": "int GetPlaylistGamemodesCount( string playlistName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistGamemodeByIndex",
+        "signature": "string GetCurrentPlaylistGamemodeByIndex( int index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistGamemodeByIndex",
+        "signature": "string GetPlaylistGamemodeByIndex( string playlistName, int modeIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistGamemodeByIndexVar",
+        "signature": "string GetPlaylistGamemodeByIndexVar( string playlistName, int modeIndex, string index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 11,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistGamemodeByIndexVar",
+        "signature": "string GetCurrentPlaylistGamemodeByIndexVar( int modeIndex, string unk1, bool unk2 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistGamemodeByIndexMapsCount",
+        "signature": "int GetCurrentPlaylistGamemodeByIndexMapsCount( int modeIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 15,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistGamemodeByIndexMapsCount",
+        "signature": "int GetPlaylistGamemodeByIndexMapsCount( string playlistName, int modeIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 17,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistGamemodeByIndexMapByIndex",
+        "signature": "string GetCurrentPlaylistGamemodeByIndexMapByIndex( int modeIndex, int mapIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 19,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistGamemodeByIndexMapByIndex",
+        "signature": "string GetPlaylistGamemodeByIndexMapByIndex( string playlistName, int modeIndex, int mapIndex )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistMapsCount",
+        "signature": "int GetCurrentPlaylistMapsCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 23,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsPrivateMatch",
+        "signature": "bool IsPrivateMatch()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 25,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsCoopMatch",
+        "signature": "bool IsCoopMatch()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 27,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetLobbyTeamsShowAsBalanced",
+        "signature": "bool GetLobbyTeamsShowAsBalanced()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetGamemodeVarOrUseValue",
+        "signature": "string GetGamemodeVarOrUseValue( string modeName, string gameModeVar, string useVar )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 31,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistCount",
+        "signature": "int GetPlaylistCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 33,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistName",
+        "signature": "string GetPlaylistName( int index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 35,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistVarOrUseValue",
+        "signature": "string GetPlaylistVarOrUseValue( string playlistName, string plVar, string useVal )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlaylistVarOrUseValueOriginal",
+        "signature": "string GetPlaylistVarOrUseValueOriginal( string playlistName, string plVar, string useVal )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistName",
+        "signature": "string GetCurrentPlaylistName()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Code_GetCurrentPlaylistVar",
+        "signature": "var Code_GetCurrentPlaylistVar( string val )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Code_GetCurrentPlaylistVarOrUseValue",
+        "signature": "string Code_GetCurrentPlaylistVarOrUseValue( string val, string useVal )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 45,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetCurrentPlaylistVarOrUseValueOriginal",
+        "signature": "string GetCurrentPlaylistVarOrUseValueOriginal( string val, string useVal )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 47,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetMaxPlayersForPlaylistName",
+        "signature": "int GetMaxPlayersForPlaylistName( string playlistName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 49,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetMaxTeamsForPlaylistName",
+        "signature": "int GetMaxTeamsForPlaylistName( string playlistName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 51,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetPlaylistVarOverride",
+        "signature": "void SetPlaylistVarOverride( string var, string val )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 53,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ClearPlaylistVarOverrides",
+        "signature": "void ClearPlaylistVarOverrides()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 55,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetCurrentPlaylist",
+        "signature": "void SetCurrentPlaylist( string playlistName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/playlists.md",
+        "line": 57,
+        "refs": []
+      }
+    ]
+  },
+  "persistence": {
+    "name": "Persistence",
+    "description": "持久化数据接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "PersistenceGetEnumCount",
+        "signature": "int PersistenceGetEnumCount( string e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/persistence.md",
+        "line": 3,
+        "upstream": "Get a count of how many distinct values the given enum has.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PersistenceGetEnumIndexForItemName",
+        "signature": "int PersistenceGetEnumIndexForItemName( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/persistence.md",
+        "line": 7,
+        "upstream": "Get a count of how many distinct values the given enum has.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PersistenceGetEnumItemNameForIndex",
+        "signature": "int PersistenceGetEnumItemNameForIndex( string a, number b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/persistence.md",
+        "line": 11,
+        "upstream": "Get a count of how many distinct values the given enum has.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PersistenceEnumValueIsValid",
+        "signature": "bool PersistenceEnumValueIsValid( string a, string b )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/persistence.md",
+        "line": 15,
+        "upstream": "Returns true if the given enum value contains the given value.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PersistenceGetArrayCount",
+        "signature": "int PersistenceGetArrayCount( string e )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/persistence.md",
+        "line": 19,
+        "upstream": "Get a count of how many elements the given item has.",
+        "refs": []
+      }
+    ]
+  },
+  "animation": {
+    "name": "Animation",
+    "description": "动画及录制动画的相关接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "LoadRecordedAnimation",
+        "signature": "var LoadRecordedAnimation( asset recordedAnimPath )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/recordedanimations.md",
+        "line": 3,
+        "upstream": "Loads an anim_recording asset generated by bakery.\n\nCan only load animations from rpaks.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetRecordedAnimationDuration",
+        "signature": "float GetRecordedAnimationDuration( var recordedAnim )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/recordedanimations.md",
+        "line": 9,
+        "upstream": "Returns the duration in seconds of the recorded anim.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetRecordedAnimationStartForRefPoint",
+        "signature": "vector GetRecordedAnimationStartForRefPoint( var recordedAnim, vector refOrg, vector refAng )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/recordedanimations.md",
+        "line": 13,
+        "upstream": "Calculates the position of the first frame of the recorded animation if it were played so that its reference origin/angles line up with the given origin/angles.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
           }
         ]
       }
