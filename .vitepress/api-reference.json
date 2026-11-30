@@ -11305,7 +11305,13 @@
         "vm": "SERVER（原版分类）",
         "source": "respawn/native_server/misc.md",
         "line": 133,
-        "refs": []
+        "refs": [],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/weapons.md",
+            "line": 31
+          }
+        ]
       },
       {
         "kind": "function",
@@ -11319,6 +11325,12 @@
             "label": "entity",
             "type": "entity",
             "target": "entity"
+          }
+        ],
+        "additionalSources": [
+          {
+            "source": "respawn/native_server/weapons.md",
+            "line": 35
           }
         ]
       },
@@ -11486,6 +11498,141 @@
             "target": "entity"
           }
         ]
+      },
+      {
+        "kind": "function",
+        "name": "Explosion",
+        "signature": "void Explosion( vector center, entity attacker, entity inflictor, number damage, number damageHeavyArmor, number innerRadius, number outerRadius, int flags, vector projectileLaunchOrigin, number explosionForce, int scriptDamageFlags, int scriptDamageSourceIdentifier, string impactEffectTableName )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 5,
+        "upstream": "\"Creates an explosion. Does damage in an area, moves physics objects, plays effects.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Explosion_DamageDefSimple",
+        "signature": "void Explosion_DamageDefSimple( int damageDefID, vector center, entity attacker, entity inflictor, vector projectileLaunchOrigin )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 9,
+        "upstream": "Creates an explosion. Does damage in an area, moves physics objects, plays effects.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Explosion_DamageDef",
+        "signature": "void Explosion_DamageDef( int damageDefID, vector center, entity attacker, entity inflictor, number damage, number damageHeavyArmor, vector innerRadius, vector outerRadius, vector projectileLaunchOrigin )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 13,
+        "upstream": "Same as Explosion_DamageDefSimple but specify damage and radius.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RadiusDamage",
+        "signature": "void RadiusDamage( vector center, entity attacker, entity, inflictor, number damage, number damageHeavyArmor, number innerRadius, number outerRadius, int flags, number distanceFromAttacker, number explosionForce, int scriptDamageFlags, int scriptDamageSourceIdentifier )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 17,
+        "upstream": "Does silent, invisible damage in a spherical area.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RadiusDamage_DamageDefSimple",
+        "signature": "void RadiusDamage_DamageDefSimple( int damageDefID, vector center, entity attacker, entity inflictor,  number distanceFromAttacker )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 21,
+        "upstream": "Does silent, invisible damage in a spherical area.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RadiusDamage_DamageDef",
+        "signature": "void RadiusDamage_DamageDef( int damageDefId, vector center, entity attacker, entity inflictor, number damager, number damageHeavyArmor, number innerRadius, number outerRadius, number distanceFromAttacker )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 25,
+        "upstream": "Same as RadiusDamage_DamageDefSimple but specify damage and radius.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetImpactEffectTable",
+        "signature": "int GetImpactEffectTable( string weapon )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/weapons.md",
+        "line": 33,
+        "refs": []
       }
     ]
   },
@@ -16221,6 +16368,26 @@
         "source": "respawn/native_server/damagedef.md",
         "line": 11,
         "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RegisterWeaponDamageSource",
+        "signature": "void RegisterWeaponDamageSource( string weaponRef, string damageSourceName )",
+        "vm": "SERVER",
+        "source": "northstar/customdamagesources.md",
+        "line": 9,
+        "refs": [],
+        "description": "注册新的伤害来源 ID。仅服务端，且不能修改已有 ID；应在 After 服务器回调中注册。"
+      },
+      {
+        "kind": "function",
+        "name": "RegisterWeaponDamageSources",
+        "signature": "void RegisterWeaponDamageSources( table< string, string > newValueTable )",
+        "vm": "SERVER",
+        "source": "northstar/customdamagesources.md",
+        "line": 13,
+        "refs": [],
+        "description": "注册新的伤害来源 ID。仅服务端，且不能修改已有 ID；应在 After 服务器回调中注册。"
       }
     ],
     "types": [
@@ -19250,6 +19417,195 @@
         "line": 15,
         "upstream": "Prints white text in the center of the screen on all clients.",
         "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSCreatePollOnPlayer",
+        "signature": "void NSCreatePollOnPlayer( entity player, string header, array<string> options, float duration )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 20,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSGetPlayerResponse",
+        "signature": "int NSGetPlayerResponse( entity player )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 37,
+        "upstream": "Returns the index of the item from `options` the player voted for. If the player hadn't voted yet it returns a -1.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSSendLargeMessageToPlayer",
+        "signature": "void NSSendLargeMessageToPlayer( entity player, string title, string description, float duration, string image )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 63,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSSendInfoMessageToPlayer",
+        "signature": "void NSSendInfoMessageToPlayer( entity player, string text )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 86,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSSendPopUpMessageToPlayer",
+        "signature": "void function NSSendPopUpMessageToPlayer( entity player, string text )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 109,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSSendAnnouncementMessageToPlayer",
+        "signature": "void NSSendAnnouncementMessageToPlayer( entity player, string title, string description, vector color, int priority, int style )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 132,
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          },
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSCreateStatusMessageOnPlayer",
+        "signature": "void  NSCreateStatusMessageOnPlayer( entity player, string title, string description, string id )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 156,
+        "upstream": "Creates a status message on `player`. `id` is used to identify and edit the message, make sure your id is unique! To generate a unique id, use UniqueString().",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSEditStatusMessageOnPlayer",
+        "signature": "void  NSEditStatusMessageOnPlayer( entity player, string title, string description, string id  )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 160,
+        "upstream": "Allows for editing of the `title` and `description` of a message which was created using `id`.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "NSDeleteStatusMessageOnPlayer",
+        "signature": "void  NSDeleteStatusMessageOnPlayer( entity player, string id  )",
+        "vm": "SERVER",
+        "source": "northstar/serversiderui.md",
+        "line": 164,
+        "upstream": "Deletes the status message which was created with `id`",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
       }
     ]
   },
@@ -19501,6 +19857,22 @@
         "source": "respawn/native_server/netvar.md",
         "line": 113,
         "refs": []
+      },
+      {
+        "kind": "event",
+        "name": "AddClientCommandCallback",
+        "signature": "void AddClientCommandCallback(string, void functionref(entity, array<string> ))",
+        "vm": "未注明",
+        "source": "respawn/clientcommands.md",
+        "line": 5,
+        "upstream": "Registers a function as a callback for a client command. This can only be done once per client command string.\n\n```squirrel\nAddClientCommandCallback(\"commandname\", commandcallback)\n\nvoid CommandCalled(entity player, array<string> args) {\n    print(\"commandname: was called with \" + args);\n}\n```",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
       }
     ]
   },
@@ -19905,6 +20277,203 @@
         "source": "northstar/msinterface.md",
         "line": 84,
         "upstream": "Runs all callbacks that have been registered with `AddConnectToServerCallback`"
+      },
+      {
+        "kind": "function",
+        "name": "GetLobbyType",
+        "signature": "string GetLobbyType()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 13,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerByIndex",
+        "signature": "entity GetPlayerByIndex( number index )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 15,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SendPlayersToPartyScreen",
+        "signature": "void SendPlayersToPartyScreen( var unk1 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 19,
+        "upstream": "Sends a group of players off to the party screen, possibly by allocating a server first",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SendAllPlayersBackToPartyScreen",
+        "signature": "void SendAllPlayersBackToPartyScreen()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 23,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SendTrainingGauntletStatsToBackend",
+        "signature": "void SendTrainingGauntletStatsToBackend( entity player, number numRunsBeforeBeatRequiredTime, number numChallengeRuns, number bestTime )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 29,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "IsMatchmakingServer",
+        "signature": "bool IsMatchmakingServer()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 31,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ShouldSendDevStats",
+        "signature": "bool ShouldSendDevStats()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 33,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CreatePINTelemetryHeader",
+        "signature": "void CreatePINTelemetryHeader( int versionMajor, int versionMinor, table keyValuePairs )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddPINTelemetryEvent",
+        "signature": "void AddPINTelemetryEvent( string eventName, table headerKeyValueParis, table bodyKeyValuePairs )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPINPlatformName",
+        "signature": "string GetPINPlatformName()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 43,
+        "upstream": "Gets the platform name the way PIN likes it.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "BeginPrivateMatchSearchForPlayer",
+        "signature": "void BeginPrivateMatchSearchForPlayer( entity player )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 49,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "MatchmakePlayer",
+        "signature": "void MatchmakePlayer( entity player )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 51,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AbortMatchSearchesForPlayer",
+        "signature": "void AbortMatchSearchesForPlayer( string unk1, entity player )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 53,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetDatacenterName",
+        "signature": "string GetDatacenterName()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 55,
+        "upstream": "Gets the name of this server's datacenter",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "MarkTeamsAsBalanced_On",
+        "signature": "void MarkTeamsAsBalanced_On()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 61,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "MarkTeamsAsBalanced_Off",
+        "signature": "void MarkTeamsAsBalanced_Off()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/stryder.md",
+        "line": 63,
+        "refs": []
       }
     ],
     "types": [
@@ -21666,6 +22235,66 @@
         "source": "respawn/native_server/misc.md",
         "line": 29,
         "upstream": "Execute `cmd` on the local host",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModSettings_AddModTitle",
+        "signature": "void ModSettings_AddModTitle( string modName, int stackPos = 2 )",
+        "vm": "UI",
+        "source": "northstar/modsettings.md",
+        "line": 27,
+        "upstream": "Adds a new category in the settings for your mod\n\n!!! note\n\n    It's mandatory to register a mod before you can add any settings",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModSettings_AddModCategory",
+        "signature": "void ModSettings_AddModCategory( string categoryName )",
+        "vm": "UI",
+        "source": "northstar/modsettings.md",
+        "line": 35,
+        "upstream": "Adds a new category to your mod\n\n!!! note\n\n    It's mandatory to register a category for your mod. A mod may have multiple categories",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModSettings_AddSetting",
+        "signature": "void ModSettings_AddSetting( string conVar, string displayName, string type = \"\", int stackPos = 2 )",
+        "vm": "UI",
+        "source": "northstar/modsettings.md",
+        "line": 43,
+        "upstream": "Adds a basic setting to the last declared category.\n\n**Parameters:**\n\n* `string conVar` - the ConVar this setting modifies\n* `string displayName` - The display string of this setting. This can be a localization token.\n* `string type = \"\"` - Optional type of this ConVar. This guards against users inserting invalid values.\n* `int stackPos = 2`\n\n**Types:**\n\n* `int`\n* `bool`\n* `float`\n* `float2`\n* `float3` / `vector`\n\nother types will default to setting a string for the ConVar.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModSettings_AddEnumSetting",
+        "signature": "void ModSettings_AddEnumSetting( string conVar, string displayName, array<string> values, int stackPos = 2 )",
+        "vm": "UI",
+        "source": "northstar/modsettings.md",
+        "line": 64,
+        "upstream": "Adds a setting to the menu that uses an enum. Users can navigate with buttons next to the input between possible values.\n\n**Parameters:**\n\n* `string conVar` - the ConVar this setting modifies\n* `string displayName` - The display string of this setting. This can be a localization token.\n* `array<string> values` - all possible values of this enum. The ConVar value will be set to the index of the selected value.\n* `int stackPos = 2`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModSettings_AddSliderSetting",
+        "signature": "void ModSettings_AddSliderSetting( string conVar, string displayName, float min = 0.0, float max = 1.0, float stepSize = 0.1, bool forceClamp = false )",
+        "vm": "UI",
+        "source": "northstar/modsettings.md",
+        "line": 75,
+        "upstream": "Adds a ConVar setting to the menu that has a slider.\n\n**Parameters:**\n\n* `string conVar` - the conVar this setting modifies\n* `string displayName` - The display string of this setting. This can be a localization token.\n* `float min = 0.0` - the minimum value of the ConVar\n* `float max = 0.0` - the maximum value of the ConVar\n* `float stepSize = 0.1` - the distance between each possible value.\n* `bool forceClamp = false` - wether to force the value to round to the nearest interval of `stepValue`.\n\n!!! note\n\n    Whenever Mod Settings is used, the value will be clamped to the nearest value available in the slider.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "ModSettings_AddButton",
+        "signature": "void ModSettings_AddButton( string buttonLabel, void functionref() onPress, int stackPos = 2 )",
+        "vm": "UI",
+        "source": "northstar/modsettings.md",
+        "line": 92,
+        "upstream": "Adds a button to the menu that has a custom click callback.\n\n**Parameters:**\n\n* `string conVar` - the conVar this setting modifies\n* `void functionref() onPress` - callback that gets triggered when this button is pressed.\n* `int stackPos`",
         "refs": []
       }
     ]
@@ -23732,6 +24361,1978 @@
             "target": "vector"
           }
         ]
+      }
+    ]
+  },
+  "spawnpoint": {
+    "name": "SpawnPoint",
+    "description": "出生点的查找、评分与设置。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SetRatingMultipliers_Enemy",
+        "signature": "void SpawnPoints_SetRatingMultipliers_Enemy( number a1, number a2, number a3, number a4 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 5,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SetRatingMultipliers_Friendly",
+        "signature": "void SpawnPoints_SetRatingMultipliers_Friendly( number a1, number a2, number a3, number a4 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SetRatingMultiplier_PetTitan",
+        "signature": "void SpawnPoints_SetRatingMultiplier_PetTitan( number muliplier )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_GetPilot",
+        "signature": "array<entity> SpawnPoints_GetPilot()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 11,
+        "upstream": "Get pilot spawn points",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_GetTitan",
+        "signature": "array<entity> SpawnPoints_GetTitan()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 15,
+        "upstream": "Get titan spawn points",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_GetDropPod",
+        "signature": "array<entity> SpawnPoints_GetDropPod()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 19,
+        "upstream": "Get droppod spawn points",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_GetPilotStart",
+        "signature": "array<entity> SpawnPoints_GetPilotStart( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 23,
+        "upstream": "Get pilot start spawn points for a team",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          },
+          {
+            "label": "Player",
+            "type": "entity",
+            "target": "player"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_GetTitanStart",
+        "signature": "array<entity> SpawnPoints_GetTitanStart( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 27,
+        "upstream": "Get titan start spawn points for a team",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_GetDropPodStart",
+        "signature": "array<entity> SpawnPoints_GetDropPodStart( int team )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 31,
+        "upstream": "Get droppod start spawn for a team",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SortPilot",
+        "signature": "void SpawnPoints_SortPilot()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 37,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SortTitan",
+        "signature": "void SpawnPoints_SortTitan()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 39,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SortDropPod",
+        "signature": "void SpawnPoints_SortDropPod()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 41,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SortPilotStart",
+        "signature": "void SpawnPoints_SortPilotStart()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 43,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SortTitanStart",
+        "signature": "void SpawnPoints_SortTitanStart()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 45,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_SortDropPodStart",
+        "signature": "void SpawnPoints_SortDropPodStart()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 47,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_InitRatings",
+        "signature": "void SpawnPoints_InitRatings( entity point, number rating )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 51,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "SpawnPoints_DiscardRatings",
+        "signature": "void SpawnPoints_DiscardRatings()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/spawnpoints.md",
+        "line": 53,
+        "refs": []
+      }
+    ]
+  },
+  "statuseffect": {
+    "name": "StatusEffect",
+    "description": "实体状态效果。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "StatusEffect_AddTimed",
+        "signature": "int StatusEffect_AddTimed( entity ent, int eStatusEffect, float severity01, float duration, float easeOut )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/statuseffects.md",
+        "line": 3,
+        "upstream": "Adds a status effect that will stop automatically after a given time.",
+        "rawSignature": "!!! cpp-function \"int StatusEffect_AddTimed( entity ent, int eStatusEffect, float severity01, float \"duration, float easeOut )",
+        "description": "原文签名引号存在格式错误，已整理排版；参数类型仍待运行验证。",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StatusEffect_AddEndless",
+        "signature": "int StatusEffect_AddEndless( entity ent, int eStatusEffect, float severity01 )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/statuseffects.md",
+        "line": 7,
+        "upstream": "Adds a status effect",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StatusEffect_Stop",
+        "signature": "bool StatusEffect_Stop( entity ent, int effectHandle )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/statuseffects.md",
+        "line": 11,
+        "upstream": "Stops a status effect given its handle (return value of StatusEffect_AddTimed or StatusEffect_AddEndless).",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StatusEffect_StopAll",
+        "signature": "int StatusEffect_StopAll( entity ent, int eStatusEffect )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/statuseffects.md",
+        "line": 15,
+        "upstream": "Stops all status effects of a given type. Returns the number that were stopped.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StatusEffect_Get",
+        "signature": "float StatusEffect_Get( entity ent, int eStatusEffect )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/statuseffects.md",
+        "line": 19,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "StatusEffect_GetAll",
+        "signature": "array<float> StatusEffect_GetAll( entity ent )",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/statuseffects.md",
+        "line": 21,
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      }
+    ]
+  },
+  "time": {
+    "name": "Time",
+    "description": "时间与帧相关接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "Time",
+        "signature": "float Time()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 5,
+        "upstream": "Get ms since the VM has been started",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "TimerStart",
+        "signature": "void TimerStart()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 9,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "TimerStop",
+        "signature": "float TimerStop()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 11,
+        "upstream": "Does what it says on the tin",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetUnixTimestamp",
+        "signature": "int GetUnixTimestamp()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 15,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "FrameTime",
+        "signature": "float FrameTime()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 17,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PlatformTime",
+        "signature": "float PlatformTime()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 19,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IntervalPerTick",
+        "signature": "float IntervalPerTick()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 21,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "FrameCount",
+        "signature": "int FrameCount()",
+        "vm": "SERVER（原版分类）",
+        "source": "respawn/native_server/time.md",
+        "line": 23,
+        "refs": []
+      }
+    ]
+  },
+  "file": {
+    "name": "File",
+    "description": "Safe I/O 文件操作，受 Northstar 的存储目录及限制约束。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "NSSaveFile",
+        "signature": "void NSSaveFile( string file, string data )",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 12,
+        "upstream": "- `string file` The name of the file you want to store, this supports sub folders. Needs to be with the file type (e.g. `/TitanData/tone.txt`).\n\n- `string data` The saved data, this can be any valid String.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSSaveJSONFile",
+        "signature": "void NSSaveJSONFile(string file, table data)",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 20,
+        "upstream": "- `string file` The name of the file you want to store, this supports sub folders. Doesn't have to be `.json` but will use the correct formatting for a `.json`.\n\n- `table data` The table that will be written to the file, this only supports the types specified in the `json_overview`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSLoadFile",
+        "signature": "void function NSLoadFile( string file, void functionref( string ) onSuccess, void functionref() onFailure = null )",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 29,
+        "upstream": "- `string file` This is the name of the file you want to load, it has the same formating as in `NSSaveFile`.\n\n- `void functionref( string ) onSuccess` The function that gets execued when the file is successfully loaded, the parameter `string` is the content of the loaded file.\n\n- `void functionref() onFailure = null` The function that gets execued when the loading was NOT successful, by default the function is just `null`.\n\n!!! note\n    If you are having trouble with functionrefs you can read up on them here: :ref:`functionref_overview`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSGetAllFiles",
+        "signature": "array<string> function NSGetAllFiles( string path = \"\" )",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 42,
+        "upstream": "- `string path = \"\": Gets all files in a specified path, by default its just `<profile>/saves/<mod directory name>`.\n\nReturns: An array with all file names in the specified path.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSDeleteFile",
+        "signature": "void NSDeleteFile(string file)",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 50,
+        "upstream": "`string file` This is the name of the file you want to check exsits, it has the same formating as in `NSSaveFile`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSDoesFileExist",
+        "signature": "bool NSDoesFileExist(string file)",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 57,
+        "upstream": "`string file` This is the name of the file you want to check exsits, it has the same formating as in `NSSaveFile`.\n\nReturns: `true` if the file was found, otherwise it returns `false`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSGetFileSize",
+        "signature": "int NSGetFileSize(string file)",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 64,
+        "upstream": "`string file`: This is the name of the file you want to get the file size from.\n\nReturns: KB size of the specified file.\n\n!!! warning\n    This fucntion will raise an error when the file doesnt exist.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSIsFolder",
+        "signature": "bool NSIsFolder(string path)",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 74,
+        "upstream": "`string file` This is the path you want to check.\n\nReturns: `true` if the path is a folder, otherwise it returns `false`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "NSGetTotalSpaceRemaining",
+        "signature": "int NSGetTotalSpaceRemaining()",
+        "vm": "未注明",
+        "source": "northstar/safeio.md",
+        "line": 80,
+        "upstream": "Returns: Amount of KB you have left to write on.\n\n!!! note\n    The max size of data you can store is `50MB` per mod. Can be overwritten with `-maxfoldersize BYTES` in the launch args.",
+        "refs": []
+      }
+    ]
+  },
+  "dialog": {
+    "name": "Dialog",
+    "description": "客户端对话框相关结构体与操作。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "OpenDialog",
+        "signature": "void OpenDialog( DialogData dialog )",
+        "vm": "未注明",
+        "source": "respawn/dialog.md",
+        "line": 92,
+        "upstream": "Shows the local player the dialog with the data from the struct.\n\n- `DialogData dialog` Instance of a DialogData struct\n\n**Example**\n\n```squirrel\nDialogData dialog\ndialog.message = \"Hello there\"\nOpenDialog( dialog )\n```",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddDialogButton",
+        "signature": "void AddDialogButton( DialogData dialog, string text, void functionref() callback )",
+        "vm": "未注明",
+        "source": "respawn/dialog.md",
+        "line": 106,
+        "upstream": "Add one button to the given struct\n\n- `DialogData dialog` Instance of a DialogData struct\n\n- `string text` The Text that is shown on the button, supports some assets with `%ASSET PATH%`\n\n- `void functionref() callback` Function that is executed when the button is pressed.\n\n**Example**\n\n```squirrel\nvoid function SendDialogWithButton()\n{\n    DialogData dialog\n    dialog.message = \"Hello there\"\n    AddDialogButton(dialog, \"Button 1 %%$r2_ui/menus/loadout_icons/primary_weapon/primary_kraber%%\", void function():() {\n        printt( \"pressed button 1\" )\n    })\n    OpenDialog( dialog )\n}\n```",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddDialogFooter",
+        "signature": "void AddDialogFooter( DialogData dialog, string text )",
+        "vm": "未注明",
+        "source": "respawn/dialog.md",
+        "line": 130,
+        "upstream": "Adds a footer to the dialog struct\n\n- `DialogData dialog` Instance of a DialogData struct\n\n- `string text` The Text that is shown on the button, supports some assets with `%ASSET PATH%`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsDialogActive",
+        "signature": "bool IsDialogActive( DialogData dialogData )",
+        "vm": "未注明",
+        "source": "respawn/dialog.md",
+        "line": 139,
+        "upstream": "- `DialogData dialog` Instance of a DialogData struct\n\n- Returns: `true` if the dialog with that struct is currently open, otherwise it returns `false`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "OpenErrorDialog",
+        "signature": "void OpenErrorDialog( string errorDetails )",
+        "vm": "未注明",
+        "source": "respawn/dialog.md",
+        "line": 145,
+        "upstream": "- `string errorDetails` User facing information about the error",
+        "refs": []
+      }
+    ],
+    "types": [
+      {
+        "kind": "struct",
+        "name": "DialogData",
+        "signature": "DialogData",
+        "source": "respawn/dialog.md",
+        "upstream": "",
+        "fields": [
+          {
+            "signature": "var menu",
+            "upstream": "The instance of the menu"
+          },
+          {
+            "signature": "string header",
+            "upstream": "The headline of the dialog"
+          },
+          {
+            "signature": "string message",
+            "upstream": "The body of text under the headline, it supports newline with `\\n`"
+          },
+          {
+            "signature": "DialogMessageRuiData &ruiMessage",
+            "upstream": "Stores relevant RUI data"
+          },
+          {
+            "signature": "array<int> messageColor = [161, 161, 161, 255]",
+            "upstream": "The colour of the message body, in the format of RGBA"
+          },
+          {
+            "signature": "string image",
+            "upstream": "Path to the asset of the image displayed on the left of the text body"
+          },
+          {
+            "signature": "string rightImage = $\"\"",
+            "upstream": "Path to the asset of the image displayed on the right of the text body"
+          },
+          {
+            "signature": "bool forceChoice = false",
+            "upstream": "unknown"
+          },
+          {
+            "signature": "bool noChoice = false",
+            "upstream": "unknown"
+          },
+          {
+            "signature": "bool noChoiceWithNavigateBack = false",
+            "upstream": "unknown"
+          },
+          {
+            "signature": "bool showSpinner = false",
+            "upstream": "Sets the left image as an animated spinner"
+          },
+          {
+            "signature": "bool showPCBackButton = false",
+            "upstream": "Shows an additional button below all other buttons that closes the dialog for the client when pressed, works the same as pressing the `esc` button"
+          },
+          {
+            "signature": "float inputDisableTime = 0",
+            "upstream": "How long it takes before the client is able to press a button"
+          },
+          {
+            "signature": "table<int,bool> coloredButton",
+            "upstream": "The int is the index of the Button"
+          },
+          {
+            "signature": "bool darkenBackground = false",
+            "upstream": "Darkens the colour of the dialog window slightly"
+          },
+          {
+            "signature": "bool useFullMessageHeight = false",
+            "upstream": "Creates a larger dialog window even if there is no text or buttons to fill that space"
+          },
+          {
+            "signature": "array<DialogButtonData> buttonData",
+            "upstream": "Stores the information added by the `AddDialogButton` function"
+          },
+          {
+            "signature": "array<DialogFooterData> footerData",
+            "upstream": "Stores the information added by the `AddDialogFooter` function"
+          }
+        ]
+      },
+      {
+        "kind": "struct",
+        "name": "DialogMessageRuiData",
+        "signature": "DialogMessageRuiData",
+        "source": "respawn/dialog.md",
+        "upstream": "",
+        "fields": [
+          {
+            "signature": "string message = \"\"",
+            "upstream": ""
+          },
+          {
+            "signature": "vector style1Color = <1.0, 1.0, 1.0>",
+            "upstream": ""
+          },
+          {
+            "signature": "vector style2Color = <0.5, 0.5, 0.5>",
+            "upstream": ""
+          },
+          {
+            "signature": "vector style3Color = <0.5, 0.5, 0.5>",
+            "upstream": ""
+          },
+          {
+            "signature": "float style1FontScale = 1.0",
+            "upstream": ""
+          },
+          {
+            "signature": "float style2FontScale = 1.0",
+            "upstream": ""
+          },
+          {
+            "signature": "float style3FontScale = 1.0",
+            "upstream": ""
+          }
+        ]
+      },
+      {
+        "kind": "struct",
+        "name": "DialogButtonData",
+        "signature": "DialogButtonData",
+        "source": "respawn/dialog.md",
+        "upstream": "",
+        "fields": [
+          {
+            "signature": "string label",
+            "upstream": ""
+          },
+          {
+            "signature": "void functionref() activateFunc",
+            "upstream": ""
+          },
+          {
+            "signature": "string focusMessage",
+            "upstream": ""
+          },
+          {
+            "signature": "bool startFocused",
+            "upstream": ""
+          }
+        ]
+      },
+      {
+        "kind": "struct",
+        "name": "DialogFooterData",
+        "signature": "DialogFooterData",
+        "source": "respawn/dialog.md",
+        "upstream": "",
+        "fields": [
+          {
+            "signature": "string label",
+            "upstream": ""
+          },
+          {
+            "signature": "void functionref() activateFunc",
+            "upstream": ""
+          }
+        ]
+      }
+    ]
+  },
+  "hud": {
+    "name": "HUD",
+    "description": "菜单和 HUD 元素相关接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "AddMenu",
+        "signature": "var AddMenu( string blockName, asset resourceFile, void functionref() initFunc = null, string displayName = \"\" )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 57,
+        "upstream": "Register a normal HUD menu. The init function will be called once all menus are registered and created.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AddMenu_WithCreateFunc",
+        "signature": "var AddMenu_WithCreateFunc( string blockName, asset resourceFile, void functionref() initFunc, var functionref( ... ) createMenuFunc )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 61,
+        "upstream": "Registers a normal HUD menu with a custom function to create the menu. The create function needs to be native since scripts can't create HUD elements.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AddPanel",
+        "signature": "var AddPanel( var menu, string panelName, void functionref() initFunc = null )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 65,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddSubmenu",
+        "signature": "var AddSubmenu( blockName, asset resourceFile, void functionref() initFunc = null )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 67,
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "AdvanceMenu",
+        "signature": "void AdvanceMenu( string name )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 71,
+        "upstream": "Push a menu to the stack / open a menu",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "OpenSubmenu",
+        "signature": "void OpenSubmenu( var menu, bool updateMenuPos = true )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 75,
+        "upstream": "if `updateMenuPos` is not `null`, the menu is required to have a `ButtonFrame` element that is the main content reference.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetMenu",
+        "signature": "var GetMenu( string name )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 81,
+        "upstream": "Get the menu reference",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetPanel",
+        "signature": "var GetPanel( string name )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 85,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetActiveMenu",
+        "signature": "var GetActiveMenu()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 87,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetAllMenuPanels",
+        "signature": "array<var> GetAllMenuPanels( var menu )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 89,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseActiveMenu",
+        "signature": "void CloseActiveMenu( bool cancelled = false, bool openStackMenu = true )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 93,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseAllMenus",
+        "signature": "void CloseAllMenus()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 95,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseAllDialogs",
+        "signature": "void CloseAllDialogs()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 97,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseAllToTargetMenu",
+        "signature": "void CloseAllToTargetMenu( var menu )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 99,
+        "upstream": "Close until the menu is the most recent opened.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseSubmenu",
+        "signature": "void CloseSubmenu( bool openStackMenu = true )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 103,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CleanupInGameMenus",
+        "signature": "void CleanupInGameMenus()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 105,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddMenuEventHandler",
+        "signature": "void AddMenuEventHandler( var menu, int event, void functionref() func )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 109,
+        "upstream": "Accepted events:\n\n* `eUIEvent.MENU_OPEN`\n\n* `eUIEvent.MENU_CLOSE`\n\n* `eUIEvent.MENU_SHOW`\n\n* `eUIEvent.MENU_HIDE`\n\n* `eUIEvent.MENU_NAVIGATE_BACK`\n\n* `eUIEvent.MENU_TAB_CHANGED`\n\n* `eUIEvent.MENU_ENTITLEMENTS_CHANGED`\n\n* `eUIEvent.MENU_INPUT_MODE_CHANGED`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddPanelEventHandler",
+        "signature": "void AddPanelEventHandler( var panel, int event, void functionref() func )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 129,
+        "upstream": "Accepted events:\n\n* `eUIEvent.PANEL_SHOW`\n\n* `eUIEvent.PANEL_HIDE`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddButtonEventHandler",
+        "signature": "void AddButtonEventHandler( var button, int event, void functionref( var ) func )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 137,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddEventHandlerToButton",
+        "signature": "void AddEventHandlerToButton( var menu, string buttonName, int event, void functionref( var ) func )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 139,
+        "upstream": "Add an event handler to an element.\n\nIf you have a reference to the element, use `Hud_AddEventHandler`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddEventHandlerToButtonClass",
+        "signature": "void AddEventHandlerToButtonClass( var menu, string classname, int event, void functionref( var ) func )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 145,
+        "upstream": "Add a event handler for every element of a class",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetTopNonDialogMenu",
+        "signature": "var GetTopNonDialogMenu()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 149,
+        "upstream": "Get the last openend menu that isn't a dialog",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "IsDialog",
+        "signature": "bool IsDialog( var menu )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 153,
+        "upstream": "Returns `true` if the menu is a dialog.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseAllInGameMenus",
+        "signature": "CloseAllInGameMenus()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 163,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "OpenSubmenu",
+        "signature": "OpenSubmenu( var menu, bool updateMenuPos = true )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 165,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "CloseSubmenu",
+        "signature": "CloseSubmenu( bool openStackMenu = true )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 167,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "PrintMenuStack",
+        "signature": "void PrintMenuStack()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 172,
+        "upstream": "Debugging",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddMenuElementsByClassname",
+        "signature": "void AddMenuElementsByClassname( var menu, string classname )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 176,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "FocusDefaultMenuItem",
+        "signature": "void FocusDefaultMenuItem( var menu )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 178,
+        "upstream": "Set the default focus element to be focused",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "FocusDefault",
+        "signature": "void FocusDefault( var menu )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 182,
+        "upstream": "Like `FocusDefaultMenuItem` but excludes some menus.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddMenuFooterOption",
+        "signature": "void AddMenuFooterOption( var menu, int input, string gamepadLabel, string mouseLabel = \"\", void functionref( var ) activateFunc = null, bool functionref() conditionCheckFunc = null, void functionref( InputDef ) updateFunc = null )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 198,
+        "upstream": "Adds a footer to a menu.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "AddPanelFooterOption",
+        "signature": "void AddPanelFooterOption( var panel, int input, string gamepadLabel, string mouseLabel = \"\", void functionref( var ) activateFunc = null, bool functionref() conditionCheckFunc = null, void functionref( InputDef ) updateFunc = null )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 202,
+        "upstream": "Adds a footer to a panel",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "UpdateFooterOptions",
+        "signature": "void UpdateFooterOptions()",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 206,
+        "upstream": "Update the footers of the active menu.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "SetFooterText",
+        "signature": "void SetFooterText( var menu, int index, string text )",
+        "vm": "未注明",
+        "source": "respawn/hud_menus.md",
+        "line": 210,
+        "upstream": "Change the text of a specific footer.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetHudName",
+        "signature": "string Hud_GetHudName( var menu )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 7,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetParentMenu",
+        "signature": "var GetParentMenu( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 9,
+        "upstream": "Returns a reference to the menu the passed element is parented to",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetParent",
+        "signature": "var Hud_GetParent( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 13,
+        "upstream": "Returns the next higher parent of the element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_HasChild",
+        "signature": "bool Hud_HasChild( var elem, string childName )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 17,
+        "upstream": "Returns `true` if the element has a child named like `childName`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetChild",
+        "signature": "var Hud_GetChild( var elem, string childName )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 21,
+        "upstream": "Returns the child element of the passed element named like `childName`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetElementsByClassname",
+        "signature": "array<var> GetElementsByClassname( var elem, string className )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 25,
+        "upstream": "Returns all children that have the given class",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetElem",
+        "signature": "var GetElem( var menu, string elementName )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 29,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetScriptID",
+        "signature": "var Hud_GetScriptID( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 31,
+        "upstream": "Returns the script ID of the element declared in the .menu file",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "GetFocus",
+        "signature": "var GetFocus()",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 35,
+        "upstream": "Returns the currently focused element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetPos",
+        "signature": "void Hud_SetPos( var elem, int x, int y )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 41,
+        "upstream": "Set the position of the element **relative** to the base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetPos",
+        "signature": "var Hud_GetPos( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 45,
+        "upstream": "Returns an array of type `int[2]` as a `var`. The position is **relative** to the element's base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetX",
+        "signature": "void Hud_SetX( var elem, int x )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 49,
+        "upstream": "Only change the x position relative to the base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetY",
+        "signature": "void Hud_SetY( var elem, int y )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 53,
+        "upstream": "Only change the y position relative to the base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetX",
+        "signature": "int Hud_GetX( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 57,
+        "upstream": "Returns the x position of the element relative to it's base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetY",
+        "signature": "int Hud_GetY( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 61,
+        "upstream": "Returns the y position of the element relative to it's base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_ReturnToBasePos",
+        "signature": "void Hud_ReturnToBasePos( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 65,
+        "upstream": "Set the position of this element to it's base position.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBasePos",
+        "signature": "var Hud_GetBasePos( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 69,
+        "upstream": "Returns an orray of type `int[2]` as a `var`. Base position is always `[0,0]`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseX",
+        "signature": "int Hud_GetBaseX( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 73,
+        "upstream": "Returns the base x of this element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseY",
+        "signature": "var Hud_GetBaseY( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 77,
+        "upstream": "Returns the base y of this element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetAbsPos",
+        "signature": "var Hud_GetAbsPos( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 81,
+        "upstream": "Returns an array of type `int[2]` as a `var`. Absolute coordinates on the screen of this element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetAbsX",
+        "signature": "int Hud_GetAbsX( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 85,
+        "upstream": "Returns the absolute x position on the screen of this element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetAbsY",
+        "signature": "int Hud_GetAbsY( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 89,
+        "upstream": "Returns the absolute y position of the screen of this element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetRotation",
+        "signature": "float Hud_GetRotation( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 117,
+        "upstream": "Returns the angles of the element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetRotation",
+        "signature": "void Hud_SetRotation( var elem, float angles )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 121,
+        "upstream": "Set the angles of the element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetPinSibling",
+        "signature": "void Hud_SetPinSibling( var elem, string sibling_name )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 125,
+        "upstream": "Only change the sibling pinned to",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_Show",
+        "signature": "void Hud_Show( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 131,
+        "upstream": "Make this element visible",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_Hide",
+        "signature": "void Hud_Hide( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 135,
+        "upstream": "Make this element invisible",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsVisible",
+        "signature": "bool Hud_IsVisible( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 139,
+        "upstream": "Returns `true` if the element is visible",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetVisible",
+        "signature": "void Hud_SetVisible( var elem, bool visible )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 143,
+        "upstream": "Set if the element is visible",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetColor",
+        "signature": "void Hud_SetColor( var elem, int r, int g, int b, int alpha )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 147,
+        "upstream": "Set the color of the element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetAlpha",
+        "signature": "void Hud_SetAlpha( var elem, int alpha )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 159,
+        "upstream": "Change the opacity of the element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseColor",
+        "signature": "var Hud_GetBaseColor( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 163,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseAlpha",
+        "signature": "var Hud_GetBaseAlpha( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 165,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetPanelAlpha",
+        "signature": "void Hud_SetPanelAlpha( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 167,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_FadeOverTime",
+        "signature": "void Hud_FadeOverTime( var elem, int fadeTarget, float fadeTime )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 169,
+        "upstream": "Change the opacity of the element over time",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_FadeOverTimeDelayed",
+        "signature": "void Hud_FadeOverTimeDelayed( var elem, int target, float delay, float accel )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 173,
+        "upstream": "Change the opacity of the element over time after a delay",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetWidth",
+        "signature": "int Hud_GetWidth( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 179,
+        "upstream": "Returns the current width of the element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetWidth",
+        "signature": "void Hud_SetWidth( var elem, int width )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 183,
+        "upstream": "Set the width of an element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseWidth",
+        "signature": "int Hud_GetBaseWidth( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 187,
+        "upstream": "Returns the width an element got initialized with.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetHeight",
+        "signature": "int Hud_GetHeight( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 191,
+        "upstream": "Returns the current height of an element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetHeight",
+        "signature": "void Hud_SetHeight( var elem, int height )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 195,
+        "upstream": "Set the height of an element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseHeight",
+        "signature": "int Hud_GetBaseHeight( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 199,
+        "upstream": "Returns the height an element got initialized with.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetSize",
+        "signature": "var Hud_GetSize( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 203,
+        "upstream": "Returns an array of type `int[2]` as a `var`. The first index is width and the second height of the element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetSize",
+        "signature": "void Hud_SetSize( var elem, int x, int y )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 207,
+        "upstream": "Set width and height of the element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetBaseSize",
+        "signature": "var Hud_GetBaseSize( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 211,
+        "upstream": "Returns the width and height values the element got initialized with as an array of type `int[2]` as `var`.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetScaleX",
+        "signature": "void Hud_SetScaleX( var elem, float xStretch )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 221,
+        "upstream": "Set the width of the element calculated with a factor.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetScaleY",
+        "signature": "void Hud_SetScaleY( var elem, float yStretch )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 225,
+        "upstream": "Set the height of the element calculated with a factor.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_ReturnToBaseSize",
+        "signature": "void Hud_ReturnToBaseSize( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 229,
+        "upstream": "Return to base width and height",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetText",
+        "signature": "void Hud_SetText( var elem, string text )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 235,
+        "upstream": "Set the text content of this element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetText",
+        "signature": "string Hud_GetText( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 239,
+        "upstream": "Returns the current text of the element. Useful for text inputs",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RHud_SetText",
+        "signature": "void RHud_SetText( var elem, string text )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 243,
+        "upstream": "Set the text of an rui, if the element contains an rui that takes string input.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetUTF8Text",
+        "signature": "void Hud_SetUTF8Text( var elem, string text )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 247,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetUTF8Text",
+        "signature": "string Hud_GetUTF8Text( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 249,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsLocked",
+        "signature": "bool Hud_IsLocked( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 253,
+        "upstream": "Returns `true` if the element is locked.\n\nLocked elements are visible, can be focused and selected but don't trigger events and play a locked sound if they are selected",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetLocked",
+        "signature": "void Hud_SetLocked( var elem, bool locked )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 259,
+        "upstream": "Set this element locked status",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsEnabled",
+        "signature": "bool Hud_IsEnabled( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 263,
+        "upstream": "Returns `true` if the element is enabled\n\nDisabled elements are visible but can't be focused or selected and don't trigger events.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetEnabled",
+        "signature": "void Hud_SetEnabled( var elem, bool enabled )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 269,
+        "upstream": "Set this element to be enabled / disabled",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsFocused",
+        "signature": "bool Hud_IsFocused( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 273,
+        "upstream": "Returns `true` if this element is focused\n\nFocused elements will be selected when pressing enter",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetFocused",
+        "signature": "void Hud_SetFocused( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 279,
+        "upstream": "Set the element to be focused",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsSelected",
+        "signature": "bool Hud_IsSelected( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 283,
+        "upstream": "Returns `true` if this element is selected",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetSelected",
+        "signature": "void Hud_SetSelected( var elem, bool selected )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 287,
+        "upstream": "Set this element to be selected / not unselected",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SelectAll",
+        "signature": "void Hud_SelectAll( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 291,
+        "upstream": "Select this element and all children",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsLabel",
+        "signature": "bool Hud_IsLabel( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 295,
+        "upstream": "Returns `true` if the element is a label",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_IsRuiPanel",
+        "signature": "bool Hud_IsRuiPanel( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 301,
+        "upstream": "Returns `true` if this element can contain ruis",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetRui",
+        "signature": "var Hud_GetRui( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 305,
+        "upstream": "Returns the rui instance of this element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetNavUp",
+        "signature": "void Hud_SetNavUp( var elem, var navTo )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 311,
+        "upstream": "Set the element that will be selected when navigating up (arrow up) from this selected element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetNavDown",
+        "signature": "void Hud_SetNavDown( var elem, var navTo )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 315,
+        "upstream": "Set the element that will be selected when navigating up (arrow up) from this selected element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetNavLeft",
+        "signature": "void Hud_SetNavLeft( var elem, var navTo )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 319,
+        "upstream": "Set the element that will be selected when navigating left (arrow left) from this selected element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetNavRight",
+        "signature": "void Hud_SetNavRight( var elem, var navTo )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 323,
+        "upstream": "Set the element that will be selected when navigating right (arrow right) from this selected element.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_HandleEvent",
+        "signature": "void Hud_HandleEvent( var elem, int event )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 329,
+        "upstream": "Fire the specified event for the element",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_AddEventHandler",
+        "signature": "var Hud_AddEventHandler( var elem, int event, var functionref( var button ) )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 333,
+        "upstream": "Handle an event for the element\n\nAccepted events:\n\n* `UIE_CLICK`\n\n* `UIE_GET_FOCUS`\n\n* `UIE_LOSE_FOCUS`\n\n* `UIE_CHANGE`",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetNew",
+        "signature": "void Hud_SetNew( var elem, bool isNew )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 349,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetImage",
+        "signature": "void Hud_SetImage( var elem, asset image )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 351,
+        "upstream": "Set the image displayed by the element, if the elements controlName allows for it.",
+        "refs": [
+          {
+            "label": "asset",
+            "type": "asset",
+            "target": "asset"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "Hud_EnableKeyBindingIcons",
+        "signature": "void Hud_EnableKeyBindingIcons( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 355,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_RunAnimationScript",
+        "signature": "void Hud_RunAnimationScript( var elem, string animation )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 357,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SliderControl_SetStepSize",
+        "signature": "void Hud_SliderControl_SetStepSize( var elem, float size )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 361,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SliderControl_SetMin",
+        "signature": "void Hud_SliderControl_SetMin( var elem, float min )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 363,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SliderControl_SetMax",
+        "signature": "void Hud_SliderControl_SetMax( var elem, float max )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 365,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SliderControl_GetCurrentValue",
+        "signature": "float Hud_SliderControl_GetCurrentValue( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 367,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetBarProgress",
+        "signature": "void Hud_SetBarProgress( var elem, float progress )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 371,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetGamemodeIdx",
+        "signature": "void Hud_SetGamemodeIdx( var elem, int index )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 375,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_SetPlaylistVarName",
+        "signature": "void Hud_SetPlaylistVarName( var elem, string playlist )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 377,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_DialogList_AddListItem",
+        "signature": "void Hud_DialogList_AddListItem( var elem, string val, string enum_ )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 381,
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "Hud_GetListPanelSelectedItem",
+        "signature": "string Hud_GetListPanelSelectedItem( var elem )",
+        "vm": "未注明",
+        "source": "respawn/hud_script.md",
+        "line": 383,
+        "refs": []
+      }
+    ]
+  },
+  "topology": {
+    "name": "Topology",
+    "description": "RUI 拓扑及其相关接口。",
+    "entries": [
+      {
+        "kind": "function",
+        "name": "RuiTopology_CreatePlane",
+        "signature": "void RuiTopology_CreatePlane( vector origin, vector angles, vector right, vector down, bool doClipping )",
+        "vm": "未注明",
+        "source": "respawn/topology.md",
+        "line": 20,
+        "upstream": "This creates a simple topology at the specified origin relative to the parent position.\n\nThe parameters `right` and `down` specify the dimensions of the topology relative to the origin. For example, passing `<GetScreenSize()[0],0,0>` and `<0,GetScreenSize()[1],0>` will create a topology that covers the entire screen. Note that in this example the origin is the top left corner. The unit used is pixels.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RuiTopology_CreateSphere",
+        "signature": "void RuiTopology_CreateSphere( vector origin, vector angles, vector right, vector down, COCKPIT_RUI_RADIUS, COCKPIT_RUI_WIDTH, COCKPIT_RUI_HEIGHT, float subDiv  )",
+        "vm": "未注明",
+        "source": "respawn/topology.md",
+        "line": 26,
+        "upstream": "Similar to `RuiTopology_CreatePlane` but creates an arched sphere instead of a plane. Unlike in `RuiTopology_CreatePlane`, **right and down are angles and not relative positions**. The width and height are instead controlled by their respective parameters.",
+        "refs": [
+          {
+            "label": "vector",
+            "type": "vector",
+            "target": "vector"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RuiTopology_Destroy",
+        "signature": "void RuiTopology_Destroy( var topology )",
+        "vm": "未注明",
+        "source": "respawn/topology.md",
+        "line": 30,
+        "upstream": "This destroys the passed topology. However, ruis that are already drawn on top of it do **not** get destroyed.",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RuiTopology_SetParent",
+        "signature": "void RuiTopology_SetParent( var topology, entity anchor, string attachName = \"\" )",
+        "vm": "未注明",
+        "source": "respawn/topology.md",
+        "line": 34,
+        "upstream": "Parents the given topology to the anchor entity. The topology moves and rotates relative to the parent.\n\nSet the position of the topology to `<0,0,0>` to render at the parent's position.",
+        "refs": [
+          {
+            "label": "entity",
+            "type": "entity",
+            "target": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "RuiTopology_UpdatePos",
+        "signature": "void RuiTopology_UpdatePos( topo, updateOrg, right, down )",
+        "vm": "未注明",
+        "source": "respawn/topology.md",
+        "line": 40,
+        "upstream": "Update the position and dimensions of the topology",
+        "refs": []
+      },
+      {
+        "kind": "function",
+        "name": "RuiTopology_ShareWithCode",
+        "signature": "void RuiTopology_ShareWithCode( topology, ruiCode )",
+        "vm": "未注明",
+        "source": "respawn/topology.md",
+        "line": 44,
+        "refs": []
       }
     ]
   }
