@@ -4,7 +4,7 @@ const groups = [['event','事件','events'],['method','对象方法','methods'],
 const anchor=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const pathFor=id=>'/development/'+id;
 const visibleParent=id=>{let p=objects[id].parent;while(p&&objects[p].hidden)p=objects[p].parent;return p};
-const link=(id,name,label)=>'['+(label||name||objects[id].name)+']('+pathFor(id)+'.md'+(name?'#'+anchor(name):'')+')';
+const link=(id,name,label)=>'['+(label||name||objects[id].name)+']('+pathFor(id)+'.md'+(name?'#'+entryAnchorFor(id,name):'')+')';
 const vms=vm=>vm==='SERVER / CLIENT'?['SERVER','CLIENT']:['SERVER','CLIENT','UI'].includes(vm)?[vm]:[];
 function entriesFor(id,seen=new Set()){
   if(seen.has(id))throw Error('Cyclic parent '+id);seen.add(id);
@@ -15,10 +15,39 @@ function entriesFor(id,seen=new Set()){
     if(remaining.length)own.push({...e,vm:remaining.join(' / ')});
   }return own;
 }
+// Reserve the page title and section headings before allocating any API IDs.
+// The same registry drives headings and all generated deep links.
+const anchorCache = new Map();
+function anchorsFor(id) {
+  if (anchorCache.has(id)) return anchorCache.get(id);
+  const o = objects[id];
+  const used = new Set([anchor(o.name), ...groups.map(g=>g[2]), 'types']);
+  const entries = new Map(), types = new Map();
+  function allocate(base, suffix) {
+    let candidate=base;
+    if(used.has(candidate)) candidate=base+'-'+suffix;
+    let n=2; while(used.has(candidate)) candidate=base+'-'+suffix+'-'+n++;
+    used.add(candidate); return candidate;
+  }
+  const all=entriesFor(id);
+  for(const [kind] of groups) {
+    for(const e of all.filter(e=>e.kind===kind)) {
+      const base=anchor(e.name), key=kind+':'+base;
+      if(!entries.has(key)) entries.set(key,allocate(base,kind));
+    }
+  }
+  for(const [i,t] of (o.types||[]).entries()) types.set(i,allocate(anchor(t.name),'type'));
+  const result={entries,types}; anchorCache.set(id,result); return result;
+}
+function entryAnchorFor(id,name) {
+  const a=anchorsFor(id).entries, base=anchor(name);
+  for(const [kind] of groups) if(a.has(kind+':'+base)) return a.get(kind+':'+base);
+  throw Error('Unknown API anchor: '+id+'/'+name);
+}
 function clean(s=''){
   let fence=false;
   return s.split('\n').map(l=>{
-    if(/^\s*```/.test(l)){fence=!fence;return l}
+    if(/^\s*```/.test(l)){const opening=!fence;fence=!fence;return opening?l.replace(/^(\s*```\s*)squirrel\b/i,'$1cpp'):l}
     if(fence)return l;
     return l.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/:doc:`([^`]+)`/g,'`$1`').replace(/^\s*!!!\s*(note|warning|tip|danger|info|important).*$/,'**$1:**').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\{/g,'&#123;').replace(/\}/g,'&#125;');
   }).join('\n').trim();
@@ -42,16 +71,34 @@ export function renderApi(id){
   const o=objects[id];if(!o)throw Error('Unknown object '+id);
   const out=[o.description,''];const parent=visibleParent(id);if(parent)out.push('父对象：'+link(parent),'');
   if(id==='damageinfo')out.push('获取伤害信息：'+link('player','AddCallback_OnPlayerKilled')+' · '+link('entity','AddDamageCallback'),'');
-  const all=entriesFor(id);
+  const all=entriesFor(id), ids=anchorsFor(id);
   for(const [kind,label,slug] of groups){
     out.push('## '+label+' {#'+slug+'}','');const grouped=new Map();
     for(const e of all.filter(e=>e.kind===kind)){const k=anchor(e.name);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
-    out.push(grouped.size?[...grouped.values()].map(es=>{const k=anchor(es[0].name);const prior=groups.slice(0,groups.findIndex(g=>g[0]===kind)).some(([g])=>all.some(e=>e.kind===g&&anchor(e.name)===k));return renderEntry(es,id,prior?k+'-'+kind:k)}).join('\n---\n\n'):'暂无此类接口。','');
+    out.push(grouped.size?[...grouped.values()].map(es=>{return renderEntry(es,id,ids.entries.get(kind+':'+anchor(es[0].name)))}).join('\n---\n\n'):'暂无此类接口。','');
   }
-  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const t of o.types){out.push('### '+t.name+' {#'+anchor(t.name)+'}','',clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):''));out.push('','---','')}}
+  if(o.types?.length){out.push('## 数据类型 {#types}','');for(const [i,t] of o.types.entries()){out.push('### '+t.name+' {#'+ids.types.get(i)+'}','',clean(t.upstream),'','```cpp',t.signature,'```','');for(const f of t.fields)out.push('- `'+f.signature.replaceAll('`','')+'`'+(f.upstream?' — '+clean(f.upstream).replace(/\n+/g,' '):''));out.push('','---','')}}
   return out.join('\n');
 }
 function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}
 export const apiSidebar=[{text:'API Reference',link:'/development/'},...Object.keys(objects).filter(k=>!objects[k].hidden&&!visibleParent(k)).map(item)];
 export function apiReferencePlugin(md){md.core.ruler.before('block','eaststar_api_reference',state=>{state.src=state.src.replace(/^<!-- eaststar-api:([a-z]+) -->[ \t]*$/gm,(_,id)=>renderApi(id))})}
-for(const [id,o] of Object.entries(objects)){for(const e of o.entries){if(!e.signature||!groups.some(([k])=>k===e.kind))throw Error('Invalid entry '+id);for(const r of e.refs||[])if(!objects[r.target])throw Error('Invalid reference '+r.target)}if(!o.hidden)renderApi(id)}
+for(const [id,o] of Object.entries(objects)){for(const e of o.entries){if(!e.signature||!groups.some(([k])=>k===e.kind))throw Error('Invalid entry '+id);for(const r of e.refs||[])if(!objects[r.target])throw Error('Invalid reference '+r.target)}if(!o.hidden)validatePage(id)}
+
+// Preflight includes the actual H1 (previously omitted), all section headings,
+// generated entries, type headings, and any extra headings in imported notes.
+export function validatePage(id) {
+  const o=objects[id], markdown='# '+o.name+'\n\n'+renderApi(id);
+  const seen=new Set(); let fence=false;
+  for(const line of markdown.split('\n')){
+    if(/^\s*```/.test(line)){fence=!fence;continue}
+    if(fence)continue;
+    const h=line.match(/^#{1,6}\s+(.+)$/);
+    if(!h)continue;
+    const explicit=h[1].match(/\{#([^}]+)\}\s*$/);
+    const key=explicit?explicit[1]:anchor(h[1]);
+    if(seen.has(key))throw Error('Duplicate heading ID '+key+' in '+id);
+    seen.add(key);
+  }
+  return seen;
+}
