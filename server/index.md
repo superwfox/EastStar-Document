@@ -61,7 +61,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\EastStar\prepare-dedic
 ## 专用服务器食用方法
 
 - **常用操作**：`Tab` 补全命令、`：` 开头与游戏内玩家聊天、`/config` 配置模式、`Ctrl+C` 关服。
-- **同机游玩（调试模式）**：若在同一台电脑同时开客户端，请使用 `EastStarClient.exe` 启动（或为启动项追加 `-multiple`），否则会告知只允许一个实例存在。
+- **同机游玩（调试模式）**：若在同一台电脑同时开客户端，请使用 `EastStar Client.exe` 启动（或为启动项追加 `-multiple`），否则会告知只允许一个实例存在。
 ### 配置模式
 
 在 Windows 专用服终端输入 `/config` 并回车。用 ↑ / ↓ 选择选项，按 Enter 或空格切换，按 Esc 返回终端。
@@ -72,8 +72,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\EastStar\prepare-dedic
 | 向玩家分发 TPS | 开启 | 向玩家发送服务端 TPS，供开启了 TPS 显示的客户端在计分板上查看。 |
 | 对局举报 | 开启 | 玩家可在游戏控制台用 `!report <玩家名> <原因>` 提交对局举报，可以按 Tab 补全玩家名。 |
 | 上传 TTDM 对局 | 关闭 | 开启后从下一场支持的对局开始采集，结算时上传数据。此功能需要服务器具备对局数据上传权限。 |
+| 反作弊 | 开启 | 服务端识别魔法子弹、暴力自瞄和持续锁定，首次记录会在聊天中提示。 |
 
 切换后，启动器会将设置保存到专用服目录下的 `eaststar-dedicated-<端口>.cfg`。下次用相同端口启动时会自动读取。
 
+已登记专用服在同局记录同一类异常 5 次，或在首次提示后收到针对该玩家的一条有效举报时，会提交全网封禁。封禁确认后，服务器踢出该玩家并公告原因。
 
 ::::

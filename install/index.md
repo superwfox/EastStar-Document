@@ -30,7 +30,7 @@ EastStar可以让你同时游玩官服和EastStar，无需隔离环境。
 :::
 
 
-旧版文件曾散放在游戏根目录时，建议先解压新版，再双击解压目录里的 `sweep.bat`。按提示输入游戏根目录，核对待清理的文件后输入 `Y`。旧 `R2Northstar` 里的 Mod 和插件会保留，脚本会列出名称和安装新版后的迁移命令。
+旧版文件曾散放在游戏根目录，或安装目录里还有白图标的旧快捷方式时，建议先解压新版，再双击解压目录里的 `sweep.bat`。核对待归档的项目后输入 `Y`，旧启动组件和实验目录会被移到游戏目录旁的 `EastStar-Sweep-*` 备份，可按原路径移回。旧 `R2Northstar` 里的 Mod 和插件会保留，脚本会列出名称和安装新版后的迁移命令。
 
 将解压之后的 `EastStar` 文件夹放到游戏根目录。已经使用这个目录结构的玩家，关闭游戏后把新版解压到同一位置并覆盖同名文件即可。
 
@@ -40,8 +40,7 @@ EastStar可以让你同时游玩官服和EastStar，无需隔离环境。
 Titanfall 2/
 ├── Titanfall2.exe
 └── EastStar/
-    ├── EastStarClient.exe
-    ├── EastStar Client.lnk
+    ├── EastStar Client.exe
     ├── NorthstarLauncher.exe
     ├── EastStarDedicatedServerStart.bat
     ├── EastStarDedicatedServerStart.ps1
@@ -58,7 +57,7 @@ Titanfall 2/
 ```
 
 ::: success 【√】 安装完成！
-您可以右键点击 `EastStarClient.exe`，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
+双击带金色图标的 `EastStar Client.exe` 启动。您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
 :::
 
 ::::
