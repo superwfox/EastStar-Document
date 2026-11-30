@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress';
 import container from 'markdown-it-container';
+import { apiReferencePlugin, apiSidebar } from './api-reference.mjs';
 
 function isInsideSwitch(tokens) {
   let depth = 0;
@@ -91,6 +92,7 @@ export default defineConfig({
     config: (md) => {
       md.use(container, 'steps');
       md.use(eaststarSwitchPlugin);
+      md.use(apiReferencePlugin);
 
       md.use(container, 'success', {
         render(tokens, idx) {
@@ -111,6 +113,7 @@ export default defineConfig({
   },
 
   themeConfig: {
+    sidebar: { '/development/': apiSidebar },
     socialLinks: [
       {
         icon: 'github',

@@ -1,0 +1,503 @@
+{
+  "entity": {
+    "name": "Entity",
+    "description": "基础游戏实体。脚本使用 `entity` 类型；具体的原生类决定实际可用的方法。",
+    "entries": [
+      {
+        "kind": "event",
+        "name": "AddEntityCallback_OnDamaged",
+        "signature": "void AddEntityCallback_OnDamaged( entity ent, void functionref( entity ent, var damageInfo ) callbackFunc )",
+        "vm": "SERVER（待运行验证）",
+        "description": "注册指定实体的受伤回调。需要修改伤害时，应确认回调所处的处理阶段。",
+        "params": [
+          [
+            "ent",
+            "entity",
+            "entity",
+            "目标实体"
+          ],
+          [
+            "callbackFunc",
+            "void functionref( entity, var )",
+            null,
+            "回调函数"
+          ]
+        ],
+        "callback": [
+          [
+            "ent",
+            "entity",
+            "entity",
+            "受伤实体"
+          ],
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ]
+        ],
+        "example": "AddEntityCallback_OnDamaged( ent, OnDamaged )\n\nvoid function OnDamaged( entity ent, var damageInfo )\n{\n    printt( DamageInfo_GetDamage( damageInfo ) )\n}",
+        "source": "callbacks",
+        "related": [
+          [
+            "damageinfo",
+            "DamageInfo_GetDamage"
+          ],
+          [
+            "damageinfo",
+            "DamageInfo_SetDamage"
+          ]
+        ]
+      },
+      {
+        "kind": "method",
+        "name": "GetOrigin",
+        "signature": "vector GetOrigin()",
+        "vm": "SERVER / CLIENT",
+        "description": "读取实体的世界坐标。",
+        "returns": [
+          "vector",
+          null,
+          "世界坐标"
+        ],
+        "example": "vector position = ent.GetOrigin()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "GetHealth",
+        "signature": "int GetHealth()",
+        "vm": "SERVER / CLIENT",
+        "description": "读取实体当前生命值。",
+        "returns": [
+          "int",
+          null,
+          "当前生命值"
+        ],
+        "example": "int health = ent.GetHealth()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "GetMaxHealth",
+        "signature": "int GetMaxHealth()",
+        "vm": "SERVER / CLIENT",
+        "description": "读取实体生命值上限。",
+        "returns": [
+          "int",
+          null,
+          "最大生命值"
+        ],
+        "example": "int maxHealth = ent.GetMaxHealth()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "GetOwner",
+        "signature": "entity GetOwner()",
+        "vm": "SERVER / CLIENT",
+        "description": "查询实体的所有者。调用其他实体方法前应确认结果有效。",
+        "returns": [
+          "entity",
+          "entity",
+          "所有者实体"
+        ],
+        "example": "entity owner = ent.GetOwner()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "IsPlayer",
+        "signature": "bool IsPlayer()",
+        "vm": "SERVER / CLIENT",
+        "description": "判断实体是否为玩家。",
+        "returns": [
+          "bool",
+          null,
+          "是否为玩家"
+        ],
+        "example": "bool isPlayer = ent.IsPlayer()",
+        "source": "entities",
+        "related": [
+          [
+            "player",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "GetEntHeight",
+        "signature": "float function GetEntHeight( entity ent )",
+        "vm": "待核实",
+        "description": "取得实体高度。",
+        "params": [
+          [
+            "ent",
+            "entity",
+            "entity",
+            "目标实体"
+          ]
+        ],
+        "returns": [
+          "float",
+          null,
+          "高度；具体计算与单位待核实"
+        ],
+        "example": "float height = GetEntHeight( ent )",
+        "source": "useful"
+      }
+    ]
+  },
+  "player": {
+    "name": "Player",
+    "parent": "entity",
+    "description": "玩家实体。原生类为 `CPlayer` / `C_Player`，脚本类型为 `entity`。本页直接展开已收录的基础实体方法，不需要返回 Entity 页面查找。",
+    "entries": [
+      {
+        "kind": "event",
+        "name": "AddCallback_OnPlayerKilled",
+        "signature": "void AddCallback_OnPlayerKilled( void functionref( entity victim, entity attacker, var damageInfo ) callbackFunc )",
+        "vm": "SERVER（待运行验证）",
+        "description": "注册玩家死亡回调，回调提供死亡玩家、攻击者和伤害记录。死亡通知不等于伤害结算前的修改入口。",
+        "params": [
+          [
+            "callbackFunc",
+            "void functionref( entity, entity, var )",
+            null,
+            "回调函数"
+          ]
+        ],
+        "callback": [
+          [
+            "victim",
+            "entity",
+            "player",
+            "死亡玩家"
+          ],
+          [
+            "attacker",
+            "entity",
+            "entity",
+            "攻击者；不保证有效"
+          ],
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "与此次死亡关联的伤害记录"
+          ]
+        ],
+        "example": "AddCallback_OnPlayerKilled( OnPlayerKilled )\n\nvoid function OnPlayerKilled( entity victim, entity attacker, var damageInfo )\n{\n    printt( DamageInfo_GetDamage( damageInfo ) )\n}",
+        "source": "callbacks",
+        "related": [
+          [
+            "damageinfo",
+            null
+          ],
+          [
+            "damageinfo",
+            "DamageInfo_GetDamage"
+          ],
+          [
+            "entity",
+            "AddEntityCallback_OnDamaged"
+          ]
+        ]
+      },
+      {
+        "kind": "event",
+        "name": "AddCallback_OnPlayerRespawned",
+        "signature": "void AddCallback_OnPlayerRespawned( void functionref( entity ) callbackFunc )",
+        "vm": "SERVER（待运行验证）",
+        "description": "注册玩家重生回调。",
+        "params": [
+          [
+            "callbackFunc",
+            "void functionref( entity )",
+            null,
+            "回调函数"
+          ]
+        ],
+        "callback": [
+          [
+            "player",
+            "entity",
+            "player",
+            "重生的玩家"
+          ]
+        ],
+        "example": "AddCallback_OnPlayerRespawned( OnRespawned )\n\nvoid function OnRespawned( entity player )\n{\n    printt( player.GetPlayerName() )\n}",
+        "source": "callbacks"
+      },
+      {
+        "kind": "method",
+        "name": "GetPlayerName",
+        "signature": "string GetPlayerName()",
+        "vm": "SERVER / CLIENT",
+        "description": "获取玩家账户名。",
+        "returns": [
+          "string",
+          null,
+          "账户名"
+        ],
+        "example": "string name = player.GetPlayerName()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "GetLevel",
+        "signature": "int GetLevel()",
+        "vm": "SERVER / CLIENT",
+        "description": "获取玩家账户等级。",
+        "returns": [
+          "int",
+          null,
+          "等级"
+        ],
+        "example": "int level = player.GetLevel()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "GetXP",
+        "signature": "int GetXP()",
+        "vm": "SERVER / CLIENT",
+        "description": "获取玩家账户经验值。",
+        "returns": [
+          "int",
+          null,
+          "经验值"
+        ],
+        "example": "int xp = player.GetXP()",
+        "source": "entities"
+      },
+      {
+        "kind": "method",
+        "name": "GetGen",
+        "signature": "int GetGen()",
+        "vm": "SERVER / CLIENT",
+        "description": "获取玩家账户世代等级。",
+        "returns": [
+          "int",
+          null,
+          "世代等级"
+        ],
+        "example": "int gen = player.GetGen()",
+        "source": "entities"
+      },
+      {
+        "kind": "function",
+        "name": "GetPlayerArray",
+        "signature": "array function GetPlayerArray()",
+        "vm": "SERVER（上游有示例；其他 VM 待核实）",
+        "description": "查询玩家实体集合。",
+        "returns": [
+          "array",
+          "player",
+          "玩家实体数组"
+        ],
+        "example": "foreach ( entity player in GetPlayerArray() )\n{\n    printt( player.GetPlayerName() )\n}",
+        "source": "useful"
+      },
+      {
+        "kind": "function",
+        "name": "GetLocalClientPlayer",
+        "signature": "entity function GetLocalClientPlayer()",
+        "vm": "CLIENT",
+        "description": "获取本地客户端对应的玩家实体。",
+        "returns": [
+          "entity",
+          "player",
+          "本地玩家实体"
+        ],
+        "example": "entity player = GetLocalClientPlayer()",
+        "source": "useful"
+      }
+    ]
+  },
+  "damageinfo": {
+    "name": "DamageInfo",
+    "description": "伤害记录。原生实现为 userdata，脚本使用 `var` 接收；本页的读写接口是全局函数，不是实例方法。可从玩家死亡或实体受伤回调取得。",
+    "related": [
+      [
+        "player",
+        "AddCallback_OnPlayerKilled"
+      ],
+      [
+        "entity",
+        "AddEntityCallback_OnDamaged"
+      ]
+    ],
+    "entries": [
+      {
+        "kind": "function",
+        "name": "DamageInfo_GetDamage",
+        "signature": "float DamageInfo_GetDamage( var damageInfo )",
+        "vm": "SERVER",
+        "description": "读取记录中的伤害数值。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ]
+        ],
+        "returns": [
+          "float",
+          null,
+          "伤害数值"
+        ],
+        "example": "float damage = DamageInfo_GetDamage( damageInfo )",
+        "source": "damage"
+      },
+      {
+        "kind": "function",
+        "name": "DamageInfo_GetAttacker",
+        "signature": "entity DamageInfo_GetAttacker( var damageInfo )",
+        "vm": "SERVER",
+        "description": "读取攻击者实体。使用返回实体前应检查其有效性。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ]
+        ],
+        "returns": [
+          "entity",
+          "entity",
+          "攻击者实体"
+        ],
+        "example": "entity attacker = DamageInfo_GetAttacker( damageInfo )",
+        "source": "damage"
+      },
+      {
+        "kind": "function",
+        "name": "DamageInfo_GetWeapon",
+        "signature": "entity DamageInfo_GetWeapon( var damageInfo )",
+        "vm": "SERVER",
+        "description": "查询造成伤害的武器实体。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ]
+        ],
+        "returns": [
+          "entity",
+          "entity",
+          "武器实体；独立 Weapon 页面待扩展"
+        ],
+        "example": "entity weapon = DamageInfo_GetWeapon( damageInfo )",
+        "source": "damage"
+      },
+      {
+        "kind": "function",
+        "name": "DamageInfo_GetDamageWeaponName",
+        "signature": "string DamageInfo_GetDamageWeaponName( var damageInfo )",
+        "vm": "SERVER",
+        "description": "读取伤害来源的武器名称，即使武器实体已经不存在也可用于查询。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ]
+        ],
+        "returns": [
+          "string",
+          null,
+          "武器名称"
+        ],
+        "example": "string weaponName = DamageInfo_GetDamageWeaponName( damageInfo )",
+        "source": "damage"
+      },
+      {
+        "kind": "function",
+        "name": "DamageInfo_GetDeathPackage",
+        "signature": "string DamageInfo_GetDeathPackage( var damageInfo )",
+        "vm": "SERVER",
+        "description": "读取伤害记录中的死亡动画包。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ]
+        ],
+        "returns": [
+          "string",
+          null,
+          "死亡动画包标识"
+        ],
+        "example": "string packageName = DamageInfo_GetDeathPackage( damageInfo )",
+        "source": "damage"
+      },
+      {
+        "kind": "function",
+        "name": "DamageInfo_SetDamage",
+        "signature": "void DamageInfo_SetDamage( var damageInfo, float damage )",
+        "vm": "SERVER",
+        "description": "设置伤害记录中的数值。能否影响实际结算取决于调用时机；不要假定死亡回调可以撤销死亡。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ],
+          [
+            "damage",
+            "float",
+            null,
+            "新的伤害数值"
+          ]
+        ],
+        "example": "DamageInfo_SetDamage( damageInfo, 25.0 )",
+        "source": "damage",
+        "related": [
+          [
+            "entity",
+            "AddEntityCallback_OnDamaged"
+          ]
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "DamageInfo_SetDeathPackage",
+        "signature": "void DamageInfo_SetDeathPackage( var damageInfo, string package )",
+        "vm": "SERVER",
+        "description": "指定此次伤害致死时所用的死亡动画包。具体可用标识和生效时机待运行验证。",
+        "params": [
+          [
+            "damageInfo",
+            "var",
+            "damageinfo",
+            "伤害记录"
+          ],
+          [
+            "package",
+            "string",
+            null,
+            "死亡动画包标识"
+          ]
+        ],
+        "source": "damage",
+        "related": [
+          [
+            "entity",
+            "AddEntityCallback_OnDamaged"
+          ]
+        ]
+      }
+    ]
+  }
+}
