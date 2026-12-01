@@ -55,7 +55,7 @@ Titanfall 2/
         ├── mods/
         └── plugins/
 ```
-
+![alt text](image-1.png)
 ::: success 【√】 安装完成！
 双击带金色图标的 `EastStar Client.exe` 启动。您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
 :::
