@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs';
-const objects = JSON.parse(readFileSync(new URL('./api-reference.json', import.meta.url), 'utf8'));
+import objects from './api-reference.json' with { type: 'json' };
 const groups = [['event','事件','events'],['method','对象方法','methods'],['function','全局函数','functions']];
 const anchor=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const pathFor=id=>'/development/'+id;
@@ -63,6 +62,10 @@ function renderEntry(es,id,entryAnchor=anchor(es[0].name)){
     const refs=(a.refs||[]).filter(r=>objects[r.target]&&!objects[r.target].hidden&&r.target!==id&&!a.callback?.some(row=>row[0]===r.label));
     if(refs.length)out.push('**相关对象：** '+[...new Map(refs.map(r=>[r.label+'|'+r.target,r])).values()].map(r=>'`'+r.label+'` → '+link(r.target)).join(' · '),'');
     if(a.example&&!a.compact)out.push('**示例**','','```cpp',a.example,'```','');
+    if (a.sourceAudit.vm) {
+      const sources = [a.sourceAudit, ...(a.sourceAudit.additionalSources || [])];
+      out.push('源码依据 · ' + sources.map(source => `[${source.vm}](${source.url})`).join(' · '), '');
+    }
     const related=(a.related||[]).filter(([t,n])=>objects[t]&&!objects[t].hidden&&(!n||entriesFor(t).some(x=>x.name===n)));
     if(related.length)out.push('**相关接口：** '+related.map(([t,n])=>link(t,n)).join(' · '),'');
   }return out.join('\n');
@@ -81,8 +84,24 @@ export function renderApi(id){
   return out.join('\n');
 }
 function hasContent(id){return entriesFor(id).length>0 || !!objects[id].types?.length || Object.keys(objects).some(k=>!objects[k].hidden&&visibleParent(k)===id&&hasContent(k))}
-function item(id){return {text:objects[id].name,link:pathFor(id),collapsed:id!=='entity',items:[...groups.map(([,label,slug])=>({text:label,link:pathFor(id)+'#'+slug})),...Object.keys(objects).filter(k=>!objects[k].hidden&&visibleParent(k)===id&&hasContent(k)).map(item),...(objects[id].types?.length?[{text:'数据类型',link:pathFor(id)+'#types'}]:[])]}}
-export const apiSidebar=[{text:'API Reference',link:'/development/'},...Object.keys(objects).filter(k=>!objects[k].hidden&&!visibleParent(k)&&hasContent(k)).map(item)];
+function item(id) {
+  const object = objects[id];
+  return {
+    text: object.sidebarTitle ? object.sidebarTitle + ' · ' + object.name : object.name,
+    link: pathFor(id),
+    collapsed: id !== 'entity',
+    items: [
+      ...groups.map(([, label, slug]) => ({ text: label, link: pathFor(id) + '#' + slug })),
+      ...Object.keys(objects).filter(k => !objects[k].hidden && visibleParent(k) === id && hasContent(k)).map(item),
+      ...(object.types?.length ? [{ text: '数据类型', link: pathFor(id) + '#types' }] : [])
+    ]
+  };
+}
+export const apiSidebar = [
+  { text: '开发入门', link: '/development/getting-started' },
+  { text: 'API 参考', link: '/development/' },
+  ...Object.keys(objects).filter(k => !objects[k].hidden && !visibleParent(k) && hasContent(k)).map(item)
+];
 export function apiReferencePlugin(md){md.core.ruler.before('block','eaststar_api_reference',state=>{state.src=state.src.replace(/^<!-- eaststar-api:([a-z]+) -->[ \t]*$/gm,(_,id)=>renderApi(id))})}
 for(const [id,o] of Object.entries(objects)){for(const e of o.entries){if(!e.signature||!groups.some(([k])=>k===e.kind))throw Error('Invalid entry '+id);for(const r of e.refs||[])if(!objects[r.target])throw Error('Invalid reference '+r.target)}if(!o.hidden)validatePage(id)}
 

@@ -51,10 +51,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\EastStar\prepare-dedic
 
 ![EastStar 专用服终端](./image.png)
 
-@tab 在搭载 ARM 架构芯片的 Mac 上运行
-上述步骤生成的 `EastStar-Dedicated-Slim` 文件夹可直接复制到 Mac 上，配合 **Wine + GPTK** 双层转译启动 `NorthstarLauncher.exe -dedicated -port 37015`（将 `37015` 换成开服码里的端口。启动前设置环境变量 `EASTSTAR_SERVER_ID` 与 `EASTSTAR_SERVER_KEY`，对应开服码 `ID:端口:Key` 中的 ID 与 Key）。
+@tab 在 Apple Silicon Mac 上运行
 
-请放心，实测即使在最差劲的 A18 Pro 机器上也可以获得 **75 TPS** 的表现，已经超过 **60 TPS** 的性能基线。
+1. [下载 macOS 运行时 ZIP](https://github.com/superwfox/EastStar-Runtime-MacOS/releases/download/macos-dfc8fcd4c948/EastStar-Runtime-MacOS.zip) 并解压。把在 Windows 上生成的 `EastStar-Dedicated-Slim` 整个文件夹放到 `Start.command` 旁边，保留原目录名。
+2. 双击 `Start.command`。首次启动需要联网，脚本会自动准备运行环境。如果 macOS 提示安装 Rosetta，按提示完成后再双击一次。
+
+   运行时需要 Python 3.9 或更新版本。若终端显示 `xcode-select: note: install requested for command line developer tools`，在 macOS 弹窗中点「安装」，等命令行工具装完后再双击 `Start.command`。如果仍提示版本不足，用 `python3 --version` 检查当前版本。
+
+3. Slim 里已有的 `token.json` 会自动复用。首次开服时，按终端提示粘贴开服码 `ID:端口:Key`。开服码不会回显，游戏启动后窗口底部会显示实时状态。
+
+按 `Ctrl+C` 正常关服。双击 `Stop.command` 可一并关闭虚拟机。直接关闭终端窗口后，服务器会继续运行。再双击 `Start.command` 就能接回控制台。
+
+原 Windows 服的加入密码需要在 Mac 控制台用 `/password` 重新设置。Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.com/superwfox/EastStar-Runtime-MacOS/blob/main/README.md#开服)。
 
 :::
 
@@ -64,17 +72,20 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\EastStar\prepare-dedic
 - **同机游玩（调试模式）**：若在同一台电脑同时开客户端，请使用 `EastStar Client.exe` 启动（或为启动项追加 `-multiple`），否则会告知只允许一个实例存在。
 ### 配置模式
 
-在 Windows 专用服终端输入 `/config` 并回车。用 ↑ / ↓ 选择选项，按 Enter 或空格切换，按 Esc 返回终端。
+打开 `EastStarDedicatedServerStart.bat` 启动的 Windows 专用服终端，输入 `/config` 并回车。用 ↑ / ↓ 选择选项，按 Enter 或空格切换，按 Esc 返回终端。
 
 | 选项 | 默认 | 开启后的效果 |
 | --- | --- | --- |
 | 低 TPS 自动重启 | 开启 | 最近 60 秒的平均 TPS 降至目标 TPS 的 90% 或更低时，预约在本局结算后重启。例如目标为 60 TPS 时，平均值降至 54 TPS 就会预约。 |
 | 向玩家分发 TPS | 开启 | 向玩家发送服务端 TPS，供开启了 TPS 显示的客户端在计分板上查看。 |
 | 对局举报 | 开启 | 玩家可在游戏控制台用 `!report <玩家名> <原因>` 提交对局举报，可以按 Tab 补全玩家名。 |
-| 上传 TTDM 对局 | 关闭 | 开启后从下一场支持的对局开始采集，结算时上传数据。此功能需要服务器具备对局数据上传权限。 |
+| 上传 TTDM 对局 | 关闭 | 从下一场支持的对局开始采集，结算时上传数据。关闭后停止当前对局的录制。服务器须具备对局数据上传权限。 |
 | 反作弊 | 开启 | 服务端识别魔法子弹、暴力自瞄和持续锁定，首次记录会在聊天中提示。 |
+| 启用密码 | 关闭 | 同步到主服后，玩家加入时须输入密码。如果尚未设置密码，首次开启时会弹出密码输入框。 |
 
 切换后，启动器会将设置保存到专用服目录下的 `eaststar-dedicated-<端口>.cfg`。下次用相同端口启动时会自动读取。
+
+在终端输入 `/password` 并回车，可设置或更换密码并启用。密码由当前 Windows 用户加密保存在本机。旧服已有的密码会沿用，配置菜单会显示实际启用状态。
 
 已登记专用服在同局记录同一类异常 5 次，或在首次提示后收到针对该玩家的一条有效举报时，会提交全网封禁。封禁确认后，服务器踢出该玩家并公告原因。
 

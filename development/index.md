@@ -1,11 +1,23 @@
 ---
-title: API Reference
+title: API 参考
 ---
-# API Reference
+# API 参考
 
 按对象查阅 EastStar Squirrel Mod 接口。事件、对象方法、全局函数分区，适用的继承方法自动展开。
 
-> 仅公开已有中文用途说明且在 Northstar 源码或原生函数注册清单中取得佐证的函数。脚本调用证据不等于 EastStar 运行时测试，也不能单独证明所有 VM 或参数语义。其余条目保留在内部数据中待审校，不代表接口不存在。
+第一次写 Mod，可以先跟着 [开发入门](./getting-started.md) 完成一个服务端示例，再回这里查函数签名。
+
+> 公开条目有中文用途说明，并经过脚本定义、调用记录或原生注册清单佐证。标有「源码依据」的条目可按 VM 查看本次核对所用的源码。其他条目的 VM 标注来自上游资料，部分仍在核对。运行时行为请在目标版本中验证。
+
+## 常用接口
+
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 检查实体能否访问、是否存活 | [IsValid](./entity.md#isvalid) · [IsAlive](./entity.md#isalive) |
+| 遍历玩家、获取本机玩家 | [GetPlayerArray](./player.md#getplayerarray) · [GetLocalClientPlayer](./player.md#getlocalclientplayer) |
+| 处理玩家连接、离开和重生 | [Player 事件](./player.md#events) |
+| 读取对局状态、在开局时执行代码 | [GetGameState](./game.md#getgamestate) · [AddCallback_GameStateEnter](./game.md#addcallback-gamestateenter) |
+| 读取 Mod 配置或游戏控制台变量 | [ConVar 全局函数](./convar.md#functions) |
 
 ## 对象
 

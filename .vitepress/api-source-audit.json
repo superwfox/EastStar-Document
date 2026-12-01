@@ -26,5 +26,5 @@
   },
   "publicRecords": 129,
   "publicPages": 38,
-  "notes": "Partial positive-evidence audit; not a full repository scan or runtime verification."
+  "notes": "Counts describe the original NorthstarMods audit. The later review of common Entity, Player, Game and ConVar APIs records VM-specific evidence in api-reference.json. Neither review includes runtime verification."
 }

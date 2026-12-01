@@ -1,6 +1,7 @@
 {
   "entity": {
     "name": "Entity",
+    "sidebarTitle": "实体",
     "description": "基础游戏实体。脚本使用 `entity` 类型。",
     "native": "CBaseEntity",
     "entries": [
@@ -205,16 +206,23 @@
           }
         ],
         "example": "vector position = ent.GetOrigin()",
-        "compact": "vector value = ent.GetOrigin()",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
           "line": 1200,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1200",
-          "receiver": "titan",
-          "sample": "vector origin = titan.GetOrigin() + Vector( 0, 0, 600 )"
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1200",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_damage_indicator.gnut",
+              "line": 491,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_damage_indicator.gnut#L491"
+            }
+          ]
         }
       },
       {
@@ -232,18 +240,26 @@
             "target": "vector"
           }
         ],
-        "compact": "vector value = ent.EyeAngles()",
-        "description": "读取实体视线朝向角度，用于视线、瞄准及方向逻辑。",
+        "description": "读取实体的视角，以角度向量表示。适用于需要朝向角度的逻辑。",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
           "line": 185,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L185",
-          "receiver": "attackedEnt",
-          "sample": "vector entAngles = attackedEnt.EyeAngles()"
-        }
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L185",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_player.gnut",
+              "line": 458,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_player.gnut#L458"
+            }
+          ]
+        },
+        "example": "vector viewAngles = player.EyeAngles()"
       },
       {
         "name": "EyePosition",
@@ -455,24 +471,31 @@
         "source": "respawn/entities.md",
         "line": 115,
         "upstream": "Returns `true` if this entity is a player",
-        "description": "判断实体是否是玩家，用于在调用玩家专属方法前进行类型检查。",
-        "example": "bool isPlayer = ent.IsPlayer()",
+        "description": "判断有效的实体是否为玩家。处理可以接收多类实体的回调时，可以先用 IsValid 检查引用，再判断类型。",
+        "example": "if ( IsValid( ent ) && ent.IsPlayer() )\n    printt( ent.GetPlayerName() )",
         "related": [
           [
             "player",
             null
           ]
         ],
-        "compact": "bool value = ent.IsPlayer()",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
           "line": 250,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L250",
-          "receiver": "ent",
-          "sample": "if ( ent.IsPlayer() )"
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L250",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_minimap.gnut",
+              "line": 393,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_minimap.gnut#L393"
+            }
+          ]
         }
       },
       {
@@ -630,17 +653,24 @@
         "line": 155,
         "upstream": "Returns the max health of this entity",
         "description": "读取实体生命值上限，用于计算生命比例或限制治疗量。",
-        "example": "int maxHealth = ent.GetMaxHealth()",
-        "compact": "int value = ent.GetMaxHealth()",
+        "example": "int maxHealth = player.GetMaxHealth()",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
           "line": 44,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L44",
-          "receiver": "player",
-          "sample": "if ( player.GetHealth() == player.GetMaxHealth() )"
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L44",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_screenfade.gnut",
+              "line": 190,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_screenfade.gnut#L190"
+            }
+          ]
         }
       },
       {
@@ -652,17 +682,24 @@
         "line": 159,
         "upstream": "Returns the current health",
         "description": "读取实体当前生命值，用于生命状态判断和 HUD 显示。",
-        "example": "int health = ent.GetHealth()",
-        "compact": "int value = ent.GetHealth()",
+        "example": "int health = player.GetHealth()",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut",
           "line": 44,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L44",
-          "receiver": "player",
-          "sample": "if ( player.GetHealth() == player.GetMaxHealth() )"
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_health_regen.gnut#L44",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_screenfade.gnut",
+              "line": 189,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_screenfade.gnut#L189"
+            }
+          ]
         }
       },
       {
@@ -776,18 +813,26 @@
         "source": "respawn/entities.md",
         "line": 185,
         "upstream": "Returns the team of this entity",
-        "compact": "int value = ent.GetTeam()",
         "description": "取得实体所属阵营编号。",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
           "line": 212,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L212",
-          "receiver": "attacker",
-          "sample": "if ( attacker.GetTeam() != ent.GetTeam() )"
-        }
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L212",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut",
+              "line": 357,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut#L357"
+            }
+          ]
+        },
+        "example": "int team = player.GetTeam()"
       },
       {
         "name": "GetAngles",
@@ -5141,6 +5186,74 @@
         "line": 31,
         "refs": [],
         "availability": "unverified"
+      },
+      {
+        "name": "IsValid",
+        "kind": "function",
+        "signature": "bool IsValid( entity ent )",
+        "vm": "SERVER / CLIENT",
+        "source": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+        "line": 471,
+        "editorial": "reviewed",
+        "availability": "unverified",
+        "description": "检查实体引用当前是否有效。使用回调传来的实体或继续访问跨帧保存的实体之前，先检查它是否仍有效。",
+        "example": "if ( !IsValid( ent ) )\n    return\nvector position = ent.GetOrigin()",
+        "related": [
+          [
+            "entity",
+            "IsAlive"
+          ]
+        ],
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "line": 471,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L471",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "native/eaststar_player_report.nut",
+              "line": 23,
+              "vm": "CLIENT",
+              "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_player_report.nut#L23"
+            }
+          ]
+        }
+      },
+      {
+        "name": "IsAlive",
+        "kind": "function",
+        "signature": "bool function IsAlive( entity ent )",
+        "vm": "SERVER / CLIENT",
+        "source": "mods/Northstar.CustomServers/mod/scripts/vscripts/_utility_shared.nut",
+        "line": 561,
+        "editorial": "reviewed",
+        "availability": "unverified",
+        "description": "检查实体是否仍存活。空引用、已经失效的实体和死亡实体都会返回 false。",
+        "example": "if ( IsAlive( player ) )\n    printt( player.GetHealth() )",
+        "related": [
+          [
+            "entity",
+            "IsValid"
+          ]
+        ],
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_utility_shared.nut",
+          "line": 561,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_utility_shared.nut#L561",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut",
+              "line": 511,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut#L511"
+            }
+          ]
+        }
       }
     ]
   },
@@ -6473,6 +6586,7 @@
   },
   "player": {
     "name": "Player",
+    "sidebarTitle": "玩家",
     "description": "玩家实体（`CPlayer` / `C_Player`），下方对象方法包含可用的继承接口。",
     "native": "CPlayer",
     "parent": "combatcharacter",
@@ -6672,11 +6786,26 @@
         "source": "respawn/entities.md",
         "line": 1302,
         "upstream": "Returns the player account name",
-        "description": "获取玩家账户名称，用于身份展示和日志。",
-        "example": "string name = player.GetPlayerName()",
-        "compact": "string value = player.GetPlayerName()",
+        "description": "读取玩家在游戏中显示的名字，可用于界面或日志。",
+        "example": "string playerName = player.GetPlayerName()",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "native/eaststar_ttdm_recorder.nut",
+          "line": 105,
+          "vm": "SERVER",
+          "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_ttdm_recorder.nut#L105",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "native/eaststar_player_report.nut",
+              "line": 17,
+              "vm": "CLIENT",
+              "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_player_report.nut#L17"
+            }
+          ]
+        }
       },
       {
         "name": "GetPlayerGameStat",
@@ -8527,11 +8656,11 @@
       {
         "name": "AddCallback_OnPlayerRespawned",
         "kind": "event",
-        "signature": "void AddCallback_OnPlayerRespawned( void functionref( entity ) callbackFunc )",
-        "vm": "未注明",
+        "signature": "void function AddCallback_OnPlayerRespawned( void functionref( entity ) callbackFunc )",
+        "vm": "SERVER",
         "source": "respawn/callbacks.md",
         "line": 26,
-        "description": "注册玩家重生回调，参数为重生玩家，可用于初始化装备和状态。",
+        "description": "在服务端注册玩家重生回调。回调接收重生的玩家，可用来初始化本次出生的装备和状态。",
         "refs": [
           {
             "label": "entity",
@@ -8547,16 +8676,15 @@
             "重生的玩家"
           ]
         ],
-        "example": "AddCallback_OnPlayerRespawned( OnRespawned )\n\nvoid function OnRespawned( entity player )\n{\n    printt( player.GetPlayerName() )\n}",
+        "example": "AddCallback_OnPlayerRespawned( OnPlayerRespawned )",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
-          "kind": "script-call",
-          "path": "Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut",
-          "line": 16,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/gamemodes/_gamemode_chamber.nut#L16",
-          "receiver": null,
-          "sample": "AddCallback_OnPlayerRespawned( UpdateLoadout )"
+          "kind": "script-definition",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_codecallbacks_common.gnut",
+          "line": 402,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_codecallbacks_common.gnut#L402"
         }
       },
       {
@@ -8652,8 +8780,8 @@
       {
         "name": "AddCallback_OnClientConnected",
         "kind": "event",
-        "signature": "void AddCallback_OnClientConnected( void functionref( entity player ) callbackFunc )",
-        "vm": "未注明",
+        "signature": "void function AddCallback_OnClientConnected( void functionref( entity player ) callbackFunc )",
+        "vm": "SERVER",
         "source": "respawn/callbacks.md",
         "line": 32,
         "refs": [
@@ -8663,23 +8791,31 @@
             "target": "player"
           }
         ],
-        "description": "注册玩家连接完成事件，用于初始化玩家状态或发送提示。",
+        "description": "在服务端注册玩家连接完成回调。回调接收玩家实体，可用来初始化该玩家的状态。",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
-          "kind": "script-call",
-          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
-          "line": 469,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L469",
-          "receiver": null,
-          "sample": "AddCallback_OnClientConnected( SendNewDamageSourceIDsConnected )"
-        }
+          "kind": "script-definition",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_codecallbacks_common.gnut",
+          "line": 441,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_codecallbacks_common.gnut#L441"
+        },
+        "callback": [
+          [
+            "player",
+            "entity",
+            "player",
+            "连接完成的玩家"
+          ]
+        ],
+        "example": "AddCallback_OnClientConnected( OnPlayerConnected )"
       },
       {
         "name": "AddCallback_OnClientDisconnected",
         "kind": "event",
-        "signature": "void AddCallback_OnClientDisconnected( void functionref( entity player ) callbackFunc )",
-        "vm": "未注明",
+        "signature": "void function AddCallback_OnClientDisconnected( void functionref( entity player ) callbackFunc )",
+        "vm": "SERVER",
         "source": "respawn/callbacks.md",
         "line": 33,
         "refs": [
@@ -8689,9 +8825,25 @@
             "target": "player"
           }
         ],
-        "description": "注册玩家断开连接事件，用于清理以玩家为索引的数据和状态。",
+        "description": "在服务端注册玩家断开连接回调。可在回调中清理以玩家实体为键的临时状态。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "callback": [
+          [
+            "player",
+            "entity",
+            "player",
+            "断开连接的玩家"
+          ]
+        ],
+        "example": "AddCallback_OnClientDisconnected( OnPlayerDisconnected )",
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_codecallbacks_common.gnut",
+          "line": 447,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_codecallbacks_common.gnut#L447"
+        }
       },
       {
         "name": "AddCallback_OnPlayerAssist",
@@ -10698,7 +10850,7 @@
         "source": "northstar/usefulfuncs.md",
         "line": 142,
         "upstream": "!!! note\n    this function only exists on clients",
-        "description": "获取本地客户端的玩家实体，仅适用于客户端逻辑。",
+        "description": "取得本机客户端对应的玩家实体。初始化或切换地图时先检查实体有效性，再访问玩家数据。",
         "refs": [
           {
             "label": "返回",
@@ -10706,27 +10858,26 @@
             "target": "player"
           }
         ],
-        "example": "entity player = GetLocalClientPlayer()",
+        "example": "entity player = GetLocalClientPlayer()\nif ( !IsValid( player ) )\n    return",
         "editorial": "translated",
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut",
-          "line": 391,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_message_utils.gnut#L391",
-          "receiver": null,
-          "sample": "EmitSoundOnEntity( GetLocalClientPlayer(), \"menu_accept\" )"
+          "path": "native/eaststar_player_report.nut",
+          "line": 22,
+          "vm": "CLIENT",
+          "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_player_report.nut#L22"
         }
       },
       {
         "name": "GetPlayerArray",
         "kind": "function",
         "signature": "array<entity> function GetPlayerArray()",
-        "vm": "SERVER（原版分类）",
+        "vm": "SERVER / CLIENT",
         "source": "northstar/usefulfuncs.md",
         "line": 147,
         "upstream": "!!! note\n    A cleaner way to get a player:",
-        "description": "返回所有玩家实体组成的数组，用于遍历当前玩家。",
+        "description": "返回当前脚本上下文可枚举的玩家实体数组。遍历列表时，可以按需筛选阵营、类型或存活状态。",
         "refs": [
           {
             "label": "返回",
@@ -10744,12 +10895,21 @@
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut",
-          "line": 713,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.Custom/mod/scripts/vscripts/sh_damage_types.nut#L713",
-          "receiver": null,
-          "sample": "foreach ( player in GetPlayerArray() )"
-        }
+          "path": "native/eaststar_ttdm_recorder.nut",
+          "line": 86,
+          "vm": "SERVER",
+          "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_ttdm_recorder.nut#L86",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "native/eaststar_player_report.nut",
+              "line": 15,
+              "vm": "CLIENT",
+              "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_player_report.nut#L15"
+            }
+          ]
+        },
+        "example": "foreach ( entity player in GetPlayerArray() )\n{\n    if ( IsValid( player ) )\n        printt( player.GetPlayerName() )\n}"
       },
       {
         "name": "GetPlayerByIndex",
@@ -11373,6 +11533,7 @@
   },
   "weapon": {
     "name": "Weapon",
+    "sidebarTitle": "武器",
     "description": "原生实体类：`CWeaponX`。脚本使用 `entity` 类型。",
     "native": "CWeaponX",
     "parent": "combatweapon",
@@ -13470,6 +13631,7 @@
   },
   "prop": {
     "name": "Prop",
+    "sidebarTitle": "道具",
     "description": "原生实体类：`CDynamicProp`。脚本使用 `entity` 类型。",
     "native": "CDynamicProp",
     "parent": "animating",
@@ -13508,6 +13670,7 @@
   },
   "scriptprop": {
     "name": "ScriptProp",
+    "sidebarTitle": "脚本道具",
     "description": "原生实体类：`CScriptProp`。脚本使用 `entity` 类型。",
     "native": "CScriptProp",
     "parent": "prop",
@@ -13562,6 +13725,7 @@
   },
   "projectile": {
     "name": "Projectile",
+    "sidebarTitle": "投射物",
     "description": "原生实体类：`CProjectile`。脚本使用 `entity` 类型。",
     "native": "CProjectile",
     "parent": "prop",
@@ -13826,6 +13990,7 @@
   },
   "grenade": {
     "name": "Grenade",
+    "sidebarTitle": "手雷",
     "description": "原生实体类：`CBaseGrenade`。脚本使用 `entity` 类型。",
     "native": "CBaseGrenade",
     "parent": "projectile",
@@ -13990,6 +14155,7 @@
   },
   "missile": {
     "name": "Missile",
+    "sidebarTitle": "导弹",
     "description": "原生实体类：`CMissile`。脚本使用 `entity` 类型。",
     "native": "CMissile",
     "parent": "projectile",
@@ -14170,6 +14336,7 @@
   },
   "titansoul": {
     "name": "TitanSoul",
+    "sidebarTitle": "泰坦魂",
     "description": "原生实体类：`CTitanSoul`。脚本使用 `entity` 类型。",
     "native": "CTitanSoul",
     "parent": "entity",
@@ -14498,6 +14665,7 @@
   },
   "npc": {
     "name": "NPC",
+    "sidebarTitle": "非玩家角色",
     "description": "原生实体类：`CAI_BaseNPC`。脚本使用 `entity` 类型。",
     "native": "CAI_BaseNPC",
     "parent": "combatcharacter",
@@ -16112,6 +16280,7 @@
   },
   "titan": {
     "name": "Titan",
+    "sidebarTitle": "泰坦",
     "description": "原生实体类：`CNPC_Titan`。脚本使用 `entity` 类型。 泰坦魂对象的获取取决于玩家是否正在驾驶泰坦，另见 [TitanSoul](/development/titansoul.md)。",
     "native": "CNPC_Titan",
     "parent": "npc",
@@ -17049,6 +17218,7 @@
   },
   "dropship": {
     "name": "Dropship",
+    "sidebarTitle": "运输舰",
     "description": "原生实体类：`CNPC_Dropship`。脚本使用 `entity` 类型。",
     "native": "CNPC_Dropship",
     "parent": "npc",
@@ -17067,6 +17237,7 @@
   },
   "drone": {
     "name": "Drone",
+    "sidebarTitle": "无人机",
     "description": "原生实体类：`CNPC_Drone`。脚本使用 `entity` 类型。",
     "native": "CNPC_Drone",
     "parent": "npc",
@@ -17087,6 +17258,7 @@
   },
   "sentryturret": {
     "name": "SentryTurret",
+    "sidebarTitle": "哨戒炮",
     "description": "原生实体类：`CNPC_SentryTurret`。脚本使用 `entity` 类型。",
     "native": "CNPC_SentryTurret",
     "parent": "npc",
@@ -17132,6 +17304,7 @@
   },
   "firstpersonproxy": {
     "name": "FirstPersonProxy",
+    "sidebarTitle": "第一人称代理",
     "description": "原生实体类：`CFirstPersonProxy`。脚本使用 `entity` 类型。",
     "native": "CFirstPersonProxy",
     "parent": "animating",
@@ -17139,6 +17312,7 @@
   },
   "decoy": {
     "name": "PlayerDecoy",
+    "sidebarTitle": "玩家诱饵",
     "description": "原生实体类：`CPlayerDecoy`。脚本使用 `entity` 类型。",
     "native": "CPlayerDecoy",
     "parent": "animating",
@@ -17205,6 +17379,7 @@
   },
   "turret": {
     "name": "Turret",
+    "sidebarTitle": "炮塔",
     "description": "原生实体类：`CTurret`。脚本使用 `entity` 类型。",
     "native": "CTurret",
     "parent": "animating",
@@ -17320,6 +17495,7 @@
   },
   "titancockpit": {
     "name": "TitanCockpit",
+    "sidebarTitle": "泰坦驾驶舱",
     "description": "原生实体类：`CTitan_Cockpit`。脚本使用 `entity` 类型。",
     "native": "CTitan_Cockpit",
     "parent": "entity",
@@ -17368,6 +17544,7 @@
   },
   "particle": {
     "name": "ParticleSystem",
+    "sidebarTitle": "粒子系统",
     "description": "原生实体类：`CParticleSystem`。脚本使用 `entity` 类型。",
     "native": "CParticleSystem",
     "parent": "entity",
@@ -17745,6 +17922,7 @@
   },
   "vortex": {
     "name": "VortexSphere",
+    "sidebarTitle": "漩涡护盾",
     "description": "原生实体类：`CVortexSphere`。脚本使用 `entity` 类型。",
     "native": "CVortexSphere",
     "parent": "entity",
@@ -17907,6 +18085,7 @@
   },
   "explosion": {
     "name": "Explosion",
+    "sidebarTitle": "爆炸",
     "description": "原生实体类：`CEnvExplosion`。脚本使用 `entity` 类型。",
     "native": "CEnvExplosion",
     "parent": "entity",
@@ -17914,6 +18093,7 @@
   },
   "damageinfo": {
     "name": "DamageInfo",
+    "sidebarTitle": "伤害信息",
     "description": "伤害记录；脚本通过 `var` 接收，读写接口为全局函数。",
     "entries": [
       {
@@ -19238,6 +19418,7 @@
   },
   "damagehistory": {
     "name": "DamageHistory",
+    "sidebarTitle": "伤害历史",
     "description": "已结算的伤害历史，修改历史数据不会改变游戏结算。",
     "entries": [
       {
@@ -19731,6 +19912,7 @@
   },
   "game": {
     "name": "Game",
+    "sidebarTitle": "游戏规则",
     "description": "游戏状态、规则及事件。 编译条件 `SERVER`、`CLIENT`、`UI`、`MP`、`SP`、`DEV` 可通过 `#if` 等指令组合；依赖常量由 mod.json 的 Dependencies 声明。",
     "entries": [
       {
@@ -20027,11 +20209,35 @@
       {
         "name": "AddCallback_GameStateEnter",
         "kind": "event",
-        "signature": "void AddCallback_GameStateEnter( int gameState, void functionref() callbackFunc )",
-        "vm": "未注明",
+        "signature": "void function AddCallback_GameStateEnter( int gameState, void functionref() callbackFunc )",
+        "vm": "SERVER / CLIENT",
         "source": "respawn/callbacks.md",
         "line": 137,
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "注册进入某个对局状态时执行的回调。gameState 取 eGameState 的值，回调没有参数。通常在 Mod 初始化时注册。",
+        "example": "AddCallback_GameStateEnter( eGameState.Playing, OnMatchPlaying )\n\nvoid function OnMatchPlaying()\n{\n    printt( \"Match is playing\" )\n}",
+        "related": [
+          [
+            "game",
+            "GetGameState"
+          ]
+        ],
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_utility.gnut",
+          "line": 1215,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_utility.gnut#L1215",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Custom/mod/scripts/vscripts/gamemodes/cl_gamemode_gg.gnut",
+              "line": 33,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Custom/mod/scripts/vscripts/gamemodes/cl_gamemode_gg.gnut#L33"
+            }
+          ]
+        }
       },
       {
         "name": "GM_SetObserverFunc",
@@ -21089,11 +21295,29 @@
         "kind": "function",
         "name": "GameRules_GetGameMode",
         "signature": "string GameRules_GetGameMode()",
-        "vm": "SERVER（原版分类）",
+        "vm": "SERVER / CLIENT",
         "source": "respawn/native_server/gamerules.md",
         "line": 3,
         "refs": [],
-        "availability": "unverified"
+        "availability": "unverified",
+        "description": "读取当前对局的游戏模式 ID，例如 ttdm。可用来选择特定模式下的逻辑。",
+        "example": "string mode = GameRules_GetGameMode()",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "native/eaststar_ttdm_recorder.nut",
+          "line": 30,
+          "vm": "SERVER",
+          "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_ttdm_recorder.nut#L30",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut",
+              "line": 1056,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut#L1056"
+            }
+          ]
+        }
       },
       {
         "kind": "function",
@@ -22348,11 +22572,46 @@
         "line": 70,
         "refs": [],
         "availability": "unverified"
+      },
+      {
+        "name": "GetGameState",
+        "kind": "function",
+        "signature": "int function GetGameState()",
+        "vm": "SERVER / CLIENT",
+        "source": "mods/Northstar.CustomServers/mod/scripts/vscripts/_utility_shared.nut",
+        "line": 1179,
+        "editorial": "reviewed",
+        "availability": "unverified",
+        "description": "读取当前对局状态。用 eGameState 中的值作比较，例如 eGameState.Playing。",
+        "example": "bool playing = GetGameState() == eGameState.Playing",
+        "related": [
+          [
+            "game",
+            "AddCallback_GameStateEnter"
+          ]
+        ],
+        "sourceAudit": {
+          "kind": "script-definition",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/_utility_shared.nut",
+          "line": 1179,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/_utility_shared.nut#L1179",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut",
+              "line": 210,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_gamestate.gnut#L210"
+            }
+          ]
+        }
       }
     ]
   },
   "rui": {
     "name": "RUI",
+    "sidebarTitle": "渲染界面",
     "description": "游戏渲染界面。",
     "entries": [
       {
@@ -23063,6 +23322,7 @@
   },
   "network": {
     "name": "Network",
+    "sidebarTitle": "游戏联网",
     "description": "网络与客户端命令。",
     "entries": [
       {
@@ -23420,6 +23680,7 @@
   },
   "http": {
     "name": "HTTP",
+    "sidebarTitle": "网络请求",
     "description": "异步 HTTP 请求及 JSON。",
     "entries": [
       {
@@ -23743,6 +24004,7 @@
   },
   "server": {
     "name": "Server",
+    "sidebarTitle": "服务器",
     "description": "服务器浏览与认证。",
     "entries": [
       {
@@ -24376,6 +24638,7 @@
   },
   "chat": {
     "name": "Chat",
+    "sidebarTitle": "聊天",
     "description": "聊天消息和回调。",
     "entries": [
       {
@@ -25427,6 +25690,7 @@
   },
   "string": {
     "name": "String",
+    "sidebarTitle": "字符串",
     "description": "字符串。",
     "entries": [
       {
@@ -25632,6 +25896,7 @@
   },
   "mover": {
     "name": "Mover",
+    "sidebarTitle": "移动实体",
     "description": "移动实体。",
     "entries": [
       {
@@ -25921,6 +26186,7 @@
   },
   "trace": {
     "name": "TraceResults",
+    "sidebarTitle": "射线检测结果",
     "description": "碰撞检测和射线追踪相关接口。",
     "entries": [
       {
@@ -26239,26 +26505,44 @@
   },
   "convar": {
     "name": "ConVar",
+    "sidebarTitle": "控制台变量",
     "description": "控制台变量的读取和设置。",
     "entries": [
       {
         "kind": "function",
         "name": "GetConVarString",
         "signature": "string GetConVarString( string cv )",
-        "vm": "SERVER（原版分类）",
+        "vm": "SERVER / UI",
         "source": "respawn/native_server/convars.md",
         "line": 5,
         "upstream": "Gets the value of a convar as a string",
         "refs": [],
         "description": "按名称读取控制台变量的字符串值。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "example": "string mode = GetConVarString( \"ns_private_match_last_mode\" )",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/lobby/_private_lobby.gnut",
+          "line": 17,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/lobby/_private_lobby.gnut#L17",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut",
+              "line": 284,
+              "vm": "UI",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut#L284"
+            }
+          ]
+        }
       },
       {
         "kind": "function",
         "name": "GetConVarInt",
         "signature": "int GetConVarInt( string cv )",
-        "vm": "SERVER（原版分类）",
+        "vm": "SERVER / CLIENT / UI",
         "source": "respawn/native_server/convars.md",
         "line": 9,
         "upstream": "Gets the value of a convar as an integer",
@@ -26268,38 +26552,102 @@
         "availability": "unverified",
         "sourceAudit": {
           "kind": "script-call",
-          "path": "Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut",
           "line": 1110,
-          "url": "https://github.com/R2Northstar/NorthstarMods/blob/426ce10ac4bcd25df9e52442dc77598ec035bce6/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1110",
-          "receiver": null,
-          "sample": "int max_activity_mode = GetConVarInt( \"max_activity_mode\" )"
-        }
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_base_gametype.gnut#L1110",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/cl_flyout.gnut",
+              "line": 67,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/cl_flyout.gnut#L67"
+            },
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut",
+              "line": 284,
+              "vm": "UI",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut#L284"
+            }
+          ]
+        },
+        "example": "int activityMode = GetConVarInt( \"max_activity_mode\" )"
       },
       {
         "kind": "function",
         "name": "GetConVarFloat",
         "signature": "float GetConVarFloat( string cv )",
-        "vm": "SERVER（原版分类）",
+        "vm": "SERVER / CLIENT / UI",
         "source": "respawn/native_server/convars.md",
         "line": 13,
         "upstream": "Gets the value of a convar as a float",
         "refs": [],
         "description": "按名称读取控制台变量的浮点值。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "example": "float spawnRating = GetConVarFloat( \"spawnpoint_last_spawn_rating\" )",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/spawn.nut",
+          "line": 348,
+          "vm": "SERVER",
+          "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.CustomServers/mod/scripts/vscripts/mp/spawn.nut#L348",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/client/rui/cl_weapon_status.gnut",
+              "line": 371,
+              "vm": "CLIENT",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/client/rui/cl_weapon_status.gnut#L371"
+            },
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut",
+              "line": 287,
+              "vm": "UI",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut#L287"
+            }
+          ]
+        }
       },
       {
         "kind": "function",
         "name": "GetConVarBool",
         "signature": "bool GetConVarBool( string cv )",
-        "vm": "SERVER（原版分类）",
+        "vm": "SERVER / CLIENT / UI",
         "source": "respawn/native_server/convars.md",
         "line": 17,
         "upstream": "Gets the value of a convar as a boolean",
         "refs": [],
-        "description": "按名称读取控制台变量的布尔值。",
+        "description": "按名称读取控制台变量的布尔值，常用来判断一个功能开关是否启用。",
         "editorial": "translated",
-        "availability": "unverified"
+        "availability": "unverified",
+        "example": "bool enabled = GetConVarBool( \"ns_eaststar_share_tps\" )",
+        "sourceAudit": {
+          "kind": "script-call",
+          "path": "native/eaststar_scoreboard_tps.nut",
+          "line": 15,
+          "vm": "SERVER",
+          "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_scoreboard_tps.nut#L15",
+          "additionalSources": [
+            {
+              "kind": "script-call",
+              "path": "native/eaststar_scoreboard_tps.nut",
+              "line": 93,
+              "vm": "CLIENT",
+              "url": "https://github.com/superwfox/EastStar/blob/0c5400ea47187076999bc929a59d61bcb143b1fa/native/eaststar_scoreboard_tps.nut#L93"
+            },
+            {
+              "kind": "script-call",
+              "path": "mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut",
+              "line": 1153,
+              "vm": "UI",
+              "url": "https://github.com/R2Northstar/Northstar/blob/1320095352372a20fce273709b1ab1c71a00a17f/mods/Northstar.Client/mod/scripts/vscripts/ui/menu_mod_settings.nut#L1153"
+            }
+          ]
+        }
       },
       {
         "kind": "function",
@@ -28263,6 +28611,7 @@
   },
   "asset": {
     "name": "Asset",
+    "sidebarTitle": "游戏资源",
     "description": "资源预缓存及资源相关接口。",
     "entries": [
       {
@@ -29149,6 +29498,7 @@
   },
   "time": {
     "name": "Time",
+    "sidebarTitle": "时间",
     "description": "时间与帧相关接口。",
     "entries": [
       {
@@ -29261,6 +29611,7 @@
   },
   "file": {
     "name": "File",
+    "sidebarTitle": "文件",
     "description": "Safe I/O 文件操作，受 Northstar 的存储目录及限制约束。",
     "entries": [
       {
@@ -29438,6 +29789,7 @@
   },
   "dialog": {
     "name": "Dialog",
+    "sidebarTitle": "对话框",
     "description": "客户端对话框相关结构体与操作。",
     "entries": [
       {
@@ -29693,6 +30045,7 @@
   },
   "hud": {
     "name": "HUD",
+    "sidebarTitle": "抬头显示",
     "description": "菜单和 HUD 元素相关接口。",
     "entries": [
       {
