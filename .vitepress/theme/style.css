@@ -51,128 +51,92 @@
   }
 }
 
-/* 首页 Feature · EastStar 机甲面板 */
-.VPFeatures .VPFeature.VPLink {
-  --eaststar-feature-frame: #ffc400;
-  --eaststar-feature-panel: #10111b;
-  --eaststar-feature-shape: polygon(
-    16px 0, 46% 0, calc(46% - 5px) 6px,
-    64% 6px, calc(64% + 5px) 0, 100% 0,
-    calc(100% - 16px) 100%, 55% 100%,
-    calc(55% + 5px) calc(100% - 6px),
-    37% calc(100% - 6px), calc(37% - 5px) 100%, 0 100%
-  );
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  height: 100%;
-  padding: 2px;
-  border: 0;
-  border-radius: 0;
-  background: var(--eaststar-feature-frame);
-  clip-path: var(--eaststar-feature-shape);
-  transition: background-color 0.2s;
+
+/* 金属徽章与原生 Hero 的间距；其他 Banner 保持原样 */
+.eaststar-metal-banner + .VPHero { margin-top: 0; padding-top: 12px; }
+@media (min-width: 640px) {
+  .eaststar-metal-banner + .VPHero { padding-top: 24px; }
 }
 
-.VPFeatures .VPFeature.VPLink > .box {
-  position: relative;
-  min-height: 132px;
-  padding: 24px 24px 26px;
-  color: #f8f5ed;
-  background:
-    linear-gradient(145deg, transparent 80%, rgba(255, 196, 0, 0.13) 80%, rgba(255, 196, 0, 0.13) 82%, transparent 82%),
-    linear-gradient(145deg, transparent 85%, #1d2030 85%),
-    linear-gradient(145deg, #1b1e2b 0%, var(--eaststar-feature-panel) 30%, var(--eaststar-feature-panel) 100%);
-  clip-path: var(--eaststar-feature-shape);
-  transition: background-color 0.2s;
+/* 首页 Feature · 抛光黄金 / 黑曜石 */
+.VPHome .VPFeatures .VPFeature.VPLink {
+  --es-gold: linear-gradient(155deg,#fff4ca 0%,#e6bc64 12%,#825017 34%,#f3cf7a 49%,#a37129 71%,#ffdf91 91%,#956321 100%);
+  --es-panel: linear-gradient(151deg,#242329 0%,#0c0c10 28%,#030305 66%,#121116 100%);
+  --es-cut: polygon(12px 0, 44% 0, calc(44% - 4px) 5px, 62% 5px, calc(62% + 4px) 0, 100% 0, calc(100% - 12px) 100%, 56% 100%, calc(56% + 4px) calc(100% - 5px), 38% calc(100% - 5px), calc(38% - 4px) 100%, 0 100%);
+  position:relative;
+  display:block;
+  box-sizing:border-box;
+  height:100%;
+  padding:1px;
+  border:0;
+  border-radius:0;
+  background:var(--es-gold);
+  clip-path:var(--es-cut);
+  transition:transform .2s ease,filter .2s ease;
 }
-
-.VPFeatures .VPFeature .title {
-  padding-right: 48px;
-  font-size: 18px;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-  color: #ffc400;
+.VPHome .VPFeatures .VPFeature.VPLink > .box {
+  position:relative;
+  min-height:140px;
+  height:100%;
+  padding:24px 22px 22px;
+  color:#f8f5ed;
+  background:var(--es-panel);
+  clip-path:var(--es-cut);
+  box-shadow:inset 0 1px 0 #fff2,inset 0 -1px 0 #000;
+  overflow:hidden;
 }
-
-.VPFeatures .VPFeature .details {
-  color: #d5d7df;
+.VPHome .VPFeatures .VPFeature .title {
+  padding-right:35px;
+  font-size:19px;
+  font-weight:750;
+  letter-spacing:.035em;
+  color:#f0cf8a;
 }
-
-.VPFeatures .VPFeature .link-text-value {
-  color: #ffc400;
+.VPHome .VPFeatures .VPFeature .details {
+  color:#d8d5d1;
+  font-size:14px;
+  line-height:1.75;
 }
-
-/* 可点击：右上角三道金色机甲斜纹 */
-.VPFeatures a.VPFeature > .box::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  right: 23px;
-  width: 39px;
-  height: 12px;
-  background: repeating-linear-gradient(125deg, #ffc400 0 6px, transparent 6px 11px);
-  pointer-events: none;
+.VPHome .VPFeatures .VPFeature .link-text-value { color:#f0cf8a; }
+.VPHome .VPFeatures a.VPFeature > .box::after {
+  content:"";
+  position:absolute;
+  right:19px;top:18px;
+  width:28px;height:9px;
+  background:repeating-linear-gradient(125deg,#e6bd69 0 5px,transparent 5px 9px);
+  pointer-events:none;
 }
-
-.VPFeatures a.VPFeature.VPLink:hover,
-.VPFeatures a.VPFeature.VPLink:focus-visible {
-  --eaststar-feature-frame: #fff1ad;
+.VPHome .VPFeatures a.VPFeature > .box::before {
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 18%,#fff0c407 39%,#fff0c41a 43%,transparent 62%);
+  transform:translateX(-105%);
+  transition:transform .55s ease;
+  pointer-events:none;
 }
-
-.VPFeatures a.VPFeature.VPLink:hover > .box,
-.VPFeatures a.VPFeature.VPLink:focus-visible > .box {
-  --eaststar-feature-panel: #242432;
+.VPHome .VPFeatures a.VPFeature:hover,
+.VPHome .VPFeatures a.VPFeature:focus-visible { transform:translateY(-3px);filter:brightness(1.25); }
+.VPHome .VPFeatures a.VPFeature:hover > .box::before,
+.VPHome .VPFeatures a.VPFeature:focus-visible > .box::before { transform:translateX(105%); }
+.VPHome .VPFeatures a.VPFeature:focus-visible > .box { box-shadow:inset 0 0 0 2px #ffda8b; }
+.VPHome .VPFeatures div.VPFeature.VPLink {
+  --es-gold:linear-gradient(155deg,#ae9360,#5c4826 40%,#a68a55 65%,#62502d);
+  --es-panel:linear-gradient(150deg,#252427,#151518 45%,#101013);
+  cursor:not-allowed;
 }
-
-/* 无 link 的原生 Feature 是 div；警戒封条只用于非链接卡片 */
-.VPFeatures div.VPFeature.VPLink {
-  --eaststar-feature-frame: #8e7435;
-  --eaststar-feature-panel: #171820;
-  cursor: not-allowed;
+.VPHome .VPFeatures div.VPFeature .title { color:#baa77d; }
+.VPHome .VPFeatures div.VPFeature .details { color:#aaa6a2; }
+.VPHome .VPFeatures div.VPFeature > .box::before,
+.VPHome .VPFeatures div.VPFeature > .box::after {
+  content:"";position:absolute;pointer-events:none;top:24px;right:17px;width:34px;height:7px;
+  background:repeating-linear-gradient(135deg,#ae9156 0 5px,#27201a 5px 9px);
+  border:1px solid #856c3e;
 }
-
-.VPFeatures div.VPFeature .title {
-  color: #c4ae74;
-}
-
-.VPFeatures div.VPFeature .details {
-  color: #aeb0bc;
-}
-
-/* 非链接卡片：两条错位交叉的机甲警戒封条 */
-.VPFeatures div.VPFeature > .box::before,
-.VPFeatures div.VPFeature > .box::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  box-sizing: border-box;
-  border: 1px solid #8e7435;
-  background: repeating-linear-gradient(
-    135deg,
-    #c9a44a 0 8px,
-    #211b14 8px 14px
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 235, 170, 0.18),
-    0 1px 3px rgba(0, 0, 0, 0.45);
-  transform-origin: center;
-}
-
-/* 底层封条：短一些，刻意错开中心 */
-.VPFeatures div.VPFeature > .box::before {
-  top: 22px;
-  right: 17px;
-  width: 49px;
-  height: 10px;
-  transform: rotate(31deg);
-  opacity: 0.85;
-}
-
-/* 上层封条：斜向交叉，保留不对称轮廓 */
-.VPFeatures div.VPFeature > .box::after {
-  top: 19px;
-  right: 13px;
-  width: 61px;
-  height: 11px;
-  transform: rotate(-24deg);
+.VPHome .VPFeatures div.VPFeature > .box::before { transform:rotate(30deg); }
+.VPHome .VPFeatures div.VPFeature > .box::after { transform:rotate(-26deg); }
+@media(prefers-reduced-motion:reduce){
+  .VPHome .VPFeatures .VPFeature.VPLink,
+  .VPHome .VPFeatures a.VPFeature > .box::before {transition:none;}
+  .VPHome .VPFeatures a.VPFeature:hover,
+  .VPHome .VPFeatures a.VPFeature:focus-visible {transform:none;}
 }

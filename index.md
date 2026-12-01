@@ -1,6 +1,7 @@
 ---
 layout: home
 banner: /images/banner.png
+metalBadge: true
 
 hero:
   name: EastStar
