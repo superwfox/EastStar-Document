@@ -7,32 +7,52 @@ banner: /images/temp.png
 navbar: false
 ---
 
+:::warning 注意
+此文档使用能工智人技术生成，如果你发现了错误，可以[点我反馈](https://github.com/superwfox/EastStar-Document/issues/new)。
+:::
 
 请确保您已经安装 泰坦陨落2；
-EastStar可以让你同时游玩官服和EastStar，无需隔离环境。
+EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN，无需隔离环境。
 
-:::: steps
+::::: steps
 
 ## 下载客户端
 
 前往 [下载页面](https://github.com/superwfox/EastStar/releases/latest)，获取最新版本的 EastStar 客户端。
 
+:::tip 宝宝指南
+页面打开可能需要网络代理（梯子），打开后 请下载 `Assets` 下 `EastStar.release.vX.XX.X.zip`,其他的SHA、SourceCode文件均为自动编译产物没有作用。
+:::
+
 如果您没有代理能力，可以前往[QQ群文件](https://qm.qq.com/q/bg0fiK1Yl2)下载整合包。
 
 ## 安装客户端
 
-通过 Steam 或 EA App 找到 Titanfall 2 的安装目录。
+:::: details 通过 Steam 或 EA App 找到 Titanfall 2 的安装目录。
 
-::: tip 以 Steam 为例：
+::: switch
 
-1. 右键点击 Titanfall 2。
-2. 选择管理 -> 点击浏览本地文件。
+@tab Steam
+
+1. 在 Steam 的「库」中右键点击 **Titanfall 2**。
+2. 选择 **管理 → 浏览本地文件**，打开游戏根目录。
+
+@tab EA App
+
+1. 在 EA App 的「游戏库」中找到 **Titanfall 2**，点击游戏卡片右上角的 **⋯**。
+2. 选择 **查看属性（View Properties）**，点击 **打开文件夹（Open Folder）**。
+
 :::
+::::
 
+将解压之后的 `EastStar` 文件夹放到游戏根目录。
 
-旧版文件曾散放在游戏根目录，或安装目录里还有白图标的旧快捷方式时，建议先解压新版，再双击解压目录里的 `sweep.bat`。核对待归档的项目后输入 `Y`，旧启动组件和实验目录会被移到游戏目录旁的 `EastStar-Sweep-*` 备份，可按原路径移回。旧 `R2Northstar` 里的 Mod 和插件会保留，脚本会列出名称和安装新版后的迁移命令。
-
-将解压之后的 `EastStar` 文件夹放到游戏根目录。已经使用这个目录结构的玩家，关闭游戏后把新版解压到同一位置并覆盖同名文件即可。
+如果您之前安装过其他的启动器，感觉文件夹里乱七八糟，可以使用解压目录里的 `sweep.bat`。
+:::details sweep.bat 功能说明：
+`sweep.bat` 会核对游戏根目录的文件，确保只留下核心游戏文件，你可以查看输出结果；
+输入 `Y`，多余文件会被移到游戏目录旁的 `EastStar-Sweep-*` ，可按原路径移回。旧 `R2Northstar` 里的 Mod 和插件会保留，
+脚本也会列出名称和安装新版后的迁移命令。
+:::
 
 完成安装后目录应该如下所示：
 
@@ -54,10 +74,42 @@ Titanfall 2/
         ├── LEGAL.txt
         ├── mods/
         └── plugins/
+└── ···
 ```
+:::tip 如图所示
 ![alt text](image-1.png)
-::: success 【√】 安装完成！
-双击带金色图标的 `EastStar Client.exe` 启动。您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
 :::
 
-::::
+:::::
+
+## 安装完成！ 了解其他操作：
+
+双击金色图标的 `EastStar Client.exe` 启动。
+
+您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
+
+### 更新 EastStar
+
+EastStar会倾听社区的声音，作出更适合国内泰批体质的改进。
+
+更新也非常简单：
+
+1. 在 [同样的位置下载](#下载客户端) 下载文件。
+2. 解压后直接拖动到游戏根目录，覆盖后即更新完毕。
+
+### 迁移 Mod
+
+:::tip 了解一个小知识：
+一般 类似 R2XXX 的目录即启动器目录。目录当中会存放 `mod`、`plugin`、 等等内容。
+
+使用XXX启动器，则只会加载这部分内容，所以就需要去修改对应的目录。
+:::
+
+EastStar Mod的存放位置一本固定为 `Titanfall2/EastStar/R2Northstar/mods`
+
+其他的启动器也会在 `R2XXX/mods`下
+
+![alt text](PixPin_2026-12-03_14-57-24.png)
+> 如图 在 `Titanfall2/EastStar/R2Northstar/mods` 下存放了3个Mod
+
+
