@@ -45,9 +45,9 @@ EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN�
 :::
 ::::
 
-将解压之后的 `EastStar` 文件夹放到游戏根目录。
+将解压后的 `EastStar` 文件夹放到游戏根目录。在 Windows 上，还要将新版 LTS ZIP 里的 `bin` 合并到游戏根目录的 `bin`。如果已有其他启动器的同名 `bin/x64_retail/wsock32.dll`，请先备份该文件。
 
-如果您之前安装过其他的启动器，感觉文件夹里乱七八糟，可以使用解压目录里的 `sweep.bat`。
+如果您之前安装过其他的启动器，感觉文件夹里乱七八糟，可以先使用解压目录里的 `sweep.bat`，再将解压内容放到游戏根目录。
 :::details sweep.bat 功能说明：
 `sweep.bat` 会核对游戏根目录的文件，确保只留下核心游戏文件，你可以查看输出结果；
 输入 `Y`，多余文件会被移到游戏目录旁的 `EastStar-Sweep-*` ，可按原路径移回。旧 `R2Northstar` 里的 Mod 和插件会保留，
@@ -59,21 +59,22 @@ EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN�
 ```text
 Titanfall 2/
 ├── Titanfall2.exe
-└── EastStar/
-    ├── EastStar Client.exe
-    ├── NorthstarLauncher.exe
-    ├── EastStarDedicatedServerStart.bat
-    ├── EastStarDedicatedServerStart.ps1
-    ├── EastStarDedicatedServerStart.cs
-    ├── prepare-dedicated.ps1
-    ├── sweep.bat
-    ├── sweep.ps1
-    ├── bin/x64_dedi/
-    └── R2Northstar/
-        ├── Northstar.dll
-        ├── LEGAL.txt
-        ├── mods/
-        └── plugins/
+├── bin/x64_retail/wsock32.dll
+├── EastStar/
+│   ├── EastStar Client.exe
+│   ├── NorthstarLauncher.exe
+│   ├── EastStarDedicatedServerStart.bat
+│   ├── EastStarDedicatedServerStart.ps1
+│   ├── EastStarDedicatedServerStart.cs
+│   ├── prepare-dedicated.ps1
+│   ├── sweep.bat
+│   ├── sweep.ps1
+│   ├── bin/x64_dedi/
+│   └── R2Northstar/
+│       ├── Northstar.dll
+│       ├── LEGAL.txt
+│       ├── mods/
+│       └── plugins/
 └── ···
 ```
 :::tip 如图所示
@@ -90,7 +91,7 @@ Titanfall 2/
 
 ### 通过 EA App 启动或接受邀请
 
-如果您希望从 EA App 直接启动 EastStar，或在游戏关闭时让 EA 的游戏邀请启动 EastStar，请先确认游戏根目录下有 Northstar 启动组件 `bin/x64_retail/wsock32.dll`。 [Northstar v1.31.16 发布包](https://github.com/R2Northstar/Northstar/releases/tag/v1.31.16)
+如果您希望从 EA App 直接启动 EastStar，或在游戏关闭时让 EA 的游戏邀请启动 EastStar，请确认已将新版 LTS ZIP 中的 `bin` 合并到游戏根目录。所需的 Northstar 启动组件位于 `bin/x64_retail/wsock32.dll`，随新版安装包提供。
 
 在 EA App 的游戏库中，打开 **Titanfall 2 → ⋯ → 查看属性 → 高级启动选项**。直接粘贴下面这一行，路径无需加引号。
 
