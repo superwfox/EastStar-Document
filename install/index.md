@@ -88,6 +88,16 @@ Titanfall 2/
 
 您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
 
+### 通过 EA App 启动或接受邀请
+
+如果您希望从 EA App 直接启动 EastStar，或在游戏关闭时让 EA 的游戏邀请启动 EastStar，请先确认游戏根目录下有 Northstar 启动组件 `bin/x64_retail/wsock32.dll`。 [Northstar v1.31.16 发布包](https://github.com/R2Northstar/Northstar/releases/tag/v1.31.16)
+
+在 EA App 的游戏库中，打开 **Titanfall 2 → ⋯ → 查看属性 → 高级启动选项**。直接粘贴下面这一行，路径无需加引号。
+
+```text
+-northstar -profile=EastStar/R2Northstar -eaststar-menu -multiple
+```
+
 ### 更新 EastStar
 
 EastStar会倾听社区的声音，作出更适合国内泰批体质的改进。
