@@ -96,15 +96,20 @@ Titanfall 2/
 ---
 
 
-### 1. 通过 EA App 启动或接受邀请
+### 1. 通过 EA App / Steam 启动或接受邀请
 
-如果您希望从 EA App 直接启动 EastStar，或在游戏关闭时让 EA 的游戏邀请启动 EastStar，请确认已将新版 LTS ZIP 中的 `bin` 合并到游戏根目录。所需的 Northstar 启动组件位于 `bin/x64_retail/wsock32.dll`，随新版安装包提供。
+如果您希望从 EA App 或 Steam 直接启动 EastStar，或在游戏关闭时让 EA 的游戏邀请启动 EastStar
+> 请先确认已将新版 LTS ZIP 中的 `bin` 合并到游戏根目录。所需的 Northstar 启动组件位于 `bin/x64_retail/wsock32.dll`，随新版安装包提供。
 
-在 EA App 的游戏库中，打开 **Titanfall 2 → ⋯ → 查看属性 → 高级启动选项**。直接粘贴下面这一行，路径无需加引号。
+按您的购买平台设置启动选项，直接粘贴下方参数即可，路径无需加引号：
+
+- **EA App**：在游戏库中打开 **Titanfall 2 → ⋯ → 查看属性 → 高级启动选项**。
+- **Steam**：在游戏库中右键 **Titanfall 2 → 属性 → 通用 → 启动选项**。
 
 ```text
 -northstar -profile=EastStar/R2Northstar -eaststar-menu -multiple
 ```
+
 ---
 ### 2. 更新 EastStar
 
