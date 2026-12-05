@@ -113,6 +113,9 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: { src: '/favicon.webp', alt: '' },
+    siteTitle: 'EastStar 文档<small>（返回主页）</small>',
+    outline: { label: '要点速览：' },
     sidebar: { '/development/': apiSidebar },
     socialLinks: [
       {

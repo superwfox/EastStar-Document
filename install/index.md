@@ -7,15 +7,13 @@ banner: /images/banner.png
 metalBadge: true
 ---
 
-# 安装 EastStar
-
 :::warning 注意
 此文档使用能工智人技术生成，如果你发现了错误，可以[点我反馈](https://github.com/superwfox/EastStar-Document/issues/new)。
 :::
 
-请确保您已经安装 泰坦陨落2；
+# 请确保您已经安装 泰坦陨落2；
 
-EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN，无需隔离环境。
+> EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN，无需隔离环境。
 
 ::::: steps
 
