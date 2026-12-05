@@ -81,6 +81,12 @@ Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.co
 
 ::::
 
+### 升级已有 Slim 专用服
+
+关服后，下载 `EastStar.dedicated-upgrade.*.zip`，解压到现有 `EastStar-Dedicated-Slim` 根目录，也就是 `EastStarDedicatedServerStart.bat` 所在的目录。合并文件夹并覆盖同名文件。 [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)
+
+升级包更新专服启动器、DLL、内置 Mod 和终端脚本。开服码、启动参数、`/config` 设置、`autoexec_ns_server.cfg`、第三方 Mod 和插件都保留在原目录。首次开服或更换游戏底包版本时，按上面的步骤制作 Slim。
+
 ## 专用服务器食用方法
 
 ### 配置模式
@@ -151,5 +157,11 @@ Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.co
    已登记专用服在同局记录同一类异常 5 次，或在首次提示后收到针对该玩家的一条有效举报时，会提交全网封禁。封禁确认后，服务器踢出该玩家并公告原因。
 
    :::
+
+10. ::: details 手感增强（默认开启）
+
+    专用服加载多人地图时自动应用内置预设，包括滑行、蹬墙、攀爬、空中加速、铁驭计量表倍率和铁驭碰撞。切换后重启专用服即可生效，无需编辑 `autoexec_ns_server.cfg` 或 `ns_startup_args_dedi.txt`。
+
+    :::
 
 :::::
