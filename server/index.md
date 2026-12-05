@@ -16,7 +16,7 @@ outline: [2, 3]
 
 上架至 EastStar 服务器列表非常简单！ 请在 [官方入口](https://eaststar.top/#host) 申请。
 你会在这里填写 端口 还有你所使用的 域名/IP。
-审核将在 10 分钟内进行（工作时间：7:30 - 22:00，美国作息的朋友请等我起床）。
+> 审核将在 10 分钟内进行（工作时间：7:30 - 22:00，美国作息的朋友请等我起床）。
 
 ::::: steps
 
@@ -24,7 +24,9 @@ outline: [2, 3]
 
 纯服务端无需渲染游戏画面，精简后的体积约为 **5 GiB**，方便直接上传到云主机。
 
-请先按 [安装教程](/install/) 准备好EastStar。
+1. 请先按 [安装教程](/install/) 准备好EastStar。
+
+2. 准备好之后输入下面的命令一键搞定：
 
 ::: tip 服务端文件制作
 在《泰坦陨落 2》游戏根目录 `Shift + 右键` → **在此处打开 PowerShell**：
@@ -39,13 +41,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\EastStar\prepare-dedic
 
 ## 启动专用服务器
 
-后拿到的开服码（格式为 `ID:端口:Key`）。
+你需要先在 [官方入口](https://eaststar.top/#host) 拿到开服码（格式为 `ID:端口:Key`）。
 
-开服码格式示例（仅展示格式，无法用于登记）：
-
-```text
-00000000000000000000000000000000:37015:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-```
+> 开服码格式示例（仅展示格式，无法用于登记）：
+> ```text
+> 00000000000000000000000000000000:37015:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+> ```
 
 :::: switch
 
@@ -81,7 +82,9 @@ Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.co
 
 ::: warning macOS 升级注意事项
 
-关服后，下载 `EastStar.dedicated-upgrade.*.zip`，解压到单独的文件夹。在 Finder 中按住 **⌥ Option**，把解压后的项目拖到现有的 `EastStar-Dedicated-Slim` 根目录，逐个确认冲突。 [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)
+关服后，下载 `EastStar.dedicated-upgrade.*.zip`，解压到单独的文件夹。
+
+在 Finder 中按住 **⌥ Option**，把解压后的项目拖到现有的 `EastStar-Dedicated-Slim` 根目录，逐个确认冲突。 [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)（Github链接 可能需要代理）
 
 - 遇到同名文件夹，选择 **合并**。
 - 遇到同名的升级文件，选择 **替换**。
@@ -95,14 +98,17 @@ Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.co
 
 ### 升级已有 Slim 专用服
 
-关服后，下载 `EastStar.dedicated-upgrade.*.zip`。在 Windows 上，可以直接解压到现有 `EastStar-Dedicated-Slim` 根目录，也就是 `EastStarDedicatedServerStart.bat` 所在的目录，合并文件夹并覆盖同名文件。 [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)
+关服后，下载 `EastStar.dedicated-upgrade.*.zip`。在 Windows 上，可以直接解压到现有 `EastStar-Dedicated-Slim` 根目录，也就是 `EastStarDedicatedServerStart.bat` 所在的目录，合并文件夹并覆盖同名文件。 
+> [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)（Github链接 可能需要代理）
 
 升级包更新专服启动器、DLL、内置 Mod 和终端脚本。开服码、启动参数、`/config` 设置、`autoexec_ns_server.cfg`、第三方 Mod 和插件都保留在原目录。首次开服或更换游戏底包版本时，按上面的步骤制作 Slim。
 
 ## 专用服务器食用方法
 
 ### 配置模式
-打开 `EastStarDedicatedServerStart.bat` 启动的 Windows 专用服终端，输入 `/config` 并回车。用 ↑ / ↓ 选择选项，按 Enter 或空格切换，按 Esc 返回终端。
+打开 `EastStarDedicatedServerStart.bat` 启动的 Windows 专用服终端，输入 `/config` 并回车。
+
+用 ↑ / ↓ 选择选项，按 Enter 或空格切换，按 Esc 返回终端。
 
 切换后，启动器会将设置保存到专用服目录下的 `eaststar-dedicated-<端口>.cfg`。下次用相同端口启动时会自动读取。
 

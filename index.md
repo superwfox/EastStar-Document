@@ -6,7 +6,7 @@ metalBadge: true
 hero:
   name: EastStar
   text: 项目文档
-  tagline: 泰坦陨落社区服务器维基百科
+  tagline: 泰坦陨落中国社区服务器维基百科
 
 features:
   - title: 安装

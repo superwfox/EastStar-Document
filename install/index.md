@@ -12,19 +12,16 @@ navbar: false
 :::
 
 请确保您已经安装 泰坦陨落2；
+
 EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN，无需隔离环境。
 
 ::::: steps
 
 ## 下载客户端
 
-前往 [下载页面](https://github.com/superwfox/EastStar/releases/latest)，获取最新版本的 EastStar 客户端。
+点击 [下载页面](https://cnb.cool/EastStarCNB/EastStar/-/releases/latest/download/EastStar.release.zip) 获取最新版本的 EastStar 客户端。
 
-:::tip 宝宝指南
-页面打开可能需要网络代理（梯子），打开后 请下载 `Assets` 下 `EastStar.release.vX.XX.X.zip`,其他的SHA、SourceCode文件均为自动编译产物没有作用。
-:::
-
-如果您没有代理能力，可以前往[QQ群文件](https://qm.qq.com/q/bg0fiK1Yl2)下载整合包。
+> 备选方案 ： 可以前往[QQ群文件](https://qm.qq.com/q/bg0fiK1Yl2)下载整合包。
 
 ## 安装客户端
 
@@ -45,9 +42,9 @@ EastStar可以让你同时游玩 官服、EastStar、NorthStar还有NorthStarCN�
 :::
 ::::
 
-将解压后的 `EastStar` 文件夹放到游戏根目录。在 Windows 上，还要将新版 LTS ZIP 里的 `bin` 合并到游戏根目录的 `bin`。如果已有其他启动器的同名 `bin/x64_retail/wsock32.dll`，请先备份该文件。
+将解压后的 2个文件夹（`EastStar`、`bin`） 放到 **游戏根目录**。
 
-如果您之前安装过其他的启动器，感觉文件夹里乱七八糟，可以先使用解压目录里的 `sweep.bat`，再将解压内容放到游戏根目录。
+> 如果您之前安装过其他的启动器，感觉文件夹里乱七八糟，可以先使用解压目录里的 `sweep.bat`，再将解压内容放到游戏根目录。
 :::details sweep.bat 功能说明：
 `sweep.bat` 会核对游戏根目录的文件，确保只留下核心游戏文件，你可以查看输出结果；
 输入 `Y`，多余文件会被移到游戏目录旁的 `EastStar-Sweep-*` ，可按原路径移回。旧 `R2Northstar` 里的 Mod 和插件会保留，
@@ -83,13 +80,23 @@ Titanfall 2/
 
 :::::
 
-## 安装完成！ 了解其他操作：
 
-双击金色图标的 `EastStar Client.exe` 启动。
+### 双击金色图标的 `EastStar Client.exe` 启动 EastStar。
 
-您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
+> 您也可以右键点击它，选择 **发送到 → 桌面快捷方式**，或者固定到任务栏，方便使用。
 
-### 通过 EA App 启动或接受邀请
+:::success
+ 安装完成！ 
+
+ [【了解如何开服？】](../server/)
+:::
+
+
+了解其他操作：
+---
+
+
+### 1. 通过 EA App 启动或接受邀请
 
 如果您希望从 EA App 直接启动 EastStar，或在游戏关闭时让 EA 的游戏邀请启动 EastStar，请确认已将新版 LTS ZIP 中的 `bin` 合并到游戏根目录。所需的 Northstar 启动组件位于 `bin/x64_retail/wsock32.dll`，随新版安装包提供。
 
@@ -98,8 +105,8 @@ Titanfall 2/
 ```text
 -northstar -profile=EastStar/R2Northstar -eaststar-menu -multiple
 ```
-
-### 更新 EastStar
+---
+### 2. 更新 EastStar
 
 EastStar会倾听社区的声音，作出更适合国内泰批体质的改进。
 
@@ -108,7 +115,8 @@ EastStar会倾听社区的声音，作出更适合国内泰批体质的改进。
 1. 在 [同样的位置下载](#下载客户端) 下载文件。
 2. 解压后直接拖动到游戏根目录，覆盖后即更新完毕。
 
-### 迁移 Mod
+---
+### 3. 迁移 Mod
 
 :::tip 了解一个小知识：
 一般 类似 R2XXX 的目录即启动器目录。目录当中会存放 `mod`、`plugin`、 等等内容。
