@@ -83,7 +83,19 @@ Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.co
 
 ### 升级已有 Slim 专用服
 
-关服后，下载 `EastStar.dedicated-upgrade.*.zip`，解压到现有 `EastStar-Dedicated-Slim` 根目录，也就是 `EastStarDedicatedServerStart.bat` 所在的目录。合并文件夹并覆盖同名文件。 [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)
+关服后，下载 `EastStar.dedicated-upgrade.*.zip`。在 Windows 上，可以直接解压到现有 `EastStar-Dedicated-Slim` 根目录，也就是 `EastStarDedicatedServerStart.bat` 所在的目录，合并文件夹并覆盖同名文件。 [下载专服升级包](https://github.com/superwfox/EastStar/releases/latest)
+
+::: warning macOS 升级注意事项
+
+先将升级包解压到单独的文件夹。在 Finder 中按住 **⌥ Option**，把解压后的项目拖到现有的 `EastStar-Dedicated-Slim` 根目录，逐个确认冲突。
+
+- 遇到同名文件夹，选择 **合并**。
+- 遇到同名的升级文件，选择 **替换**。
+- 如果同名文件夹只提供 **替换**，请选 **停止**，打开两边的同名文件夹，再按住 **⌥ Option** 复制其中的项目。替换整个文件夹可能丢失原有游戏文件和本地配置。 [Apple Finder 合并说明](https://support.apple.com/en-euro/guide/mac-help/mh26885/mac)
+
+![macOS Finder 的同名文件夹提示，选择右侧的「合并」](./slim-macos-merge.png)
+
+:::
 
 升级包更新专服启动器、DLL、内置 Mod 和终端脚本。开服码、启动参数、`/config` 设置、`autoexec_ns_server.cfg`、第三方 Mod 和插件都保留在原目录。首次开服或更换游戏底包版本时，按上面的步骤制作 Slim。
 
@@ -160,7 +172,11 @@ Finder 无法双击启动时，参见 [macOS 运行时 README](https://github.co
 
 10. ::: details 手感增强（默认开启）
 
-    专用服加载多人地图时自动应用内置预设，包括滑行、蹬墙、攀爬、空中加速、铁驭计量表倍率和铁驭碰撞。切换后重启专用服即可生效，无需编辑 `autoexec_ns_server.cfg` 或 `ns_startup_args_dedi.txt`。
+    专用服在多人地图初始化前应用内置预设，调整滑铲、连跳、跑墙和攀爬，将铁驭空中加速设为 `650`、铁驭状态下的计量表充能增量乘以 `1.15`，并关闭铁驭之间的碰撞。
+
+    开关按端口保存，重启专用服后生效。关闭后，服务器继续使用原有配置，无需为此编辑 `autoexec_ns_server.cfg` 或 `ns_startup_args_dedi.txt`。
+
+    [完整说明](/development/aitdm-tuning)
 
     :::
 

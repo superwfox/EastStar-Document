@@ -99,6 +99,7 @@ function item(id) {
 }
 export const apiSidebar = [
   { text: '开发入门', link: '/development/getting-started' },
+  { text: '消耗战手感与节奏参数', link: '/development/aitdm-tuning' },
   { text: 'API 参考', link: '/development/' },
   ...Object.keys(objects).filter(k => !objects[k].hidden && !visibleParent(k) && hasContent(k)).map(item)
 ];
