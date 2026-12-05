@@ -20,18 +20,17 @@ export default {
   Layout() {
     const { frontmatter } = useData()
 
+    const renderBanner = () => {
+      const { banner, metalBadge, hero } = frontmatter.value
+      if (!banner) return null
+      return metalBadge
+        ? h(EastStarBadge, { key: banner, src: banner })
+        : h(PixelBanner, { key: banner, src: banner, alt: 'EastStar', contained: Boolean(hero) })
+    }
+
     return h(DefaultTheme.Layout, null, {
-      'home-hero-before': () =>
-        frontmatter.value.banner && frontmatter.value.metalBadge
-          ? h(EastStarBadge, { key: frontmatter.value.banner, src: frontmatter.value.banner })
-          : frontmatter.value.banner
-          ? h(PixelBanner, {
-              key: frontmatter.value.banner,
-              src: frontmatter.value.banner,
-              alt: 'EastStar',
-              contained: Boolean(frontmatter.value.hero)
-            })
-          : null
+      'home-hero-before': renderBanner,
+      'doc-before': renderBanner
     })
   }
 } satisfies Theme

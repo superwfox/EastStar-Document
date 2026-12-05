@@ -1,9 +1,11 @@
 ---
-layout: home
+layout: doc
 title: 搭建 EastStar 服务器
 description: EastStar 专用服务器搭建与启动指南
 outline: [2, 3]
 ---
+
+# 搭建 EastStar 服务器
 
 :::warning 注意
 此文档使用能工智人技术生成，如果你发现了错误，[可以点我反馈](https://github.com/superwfox/EastStar-Document/issues/new)。
